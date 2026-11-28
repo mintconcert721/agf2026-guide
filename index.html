@@ -1236,7 +1236,9 @@ function renderControls(){
 
 function renderBooths(){
   const shown = booths.filter(passes);
-  const withInfo = shown.filter(hasInfo), without = shown.filter(b => !hasInfo(b));
+  /* 최신 소식이 있는 부스는 정보가 없어도 카드로 보여 준다 (별도 사이트에서만 해당) */
+  const showCard = b => hasInfo(b) || updItems(b.code).length > 0;
+  const withInfo = shown.filter(showCard), without = shown.filter(b => !showCard(b));
   document.getElementById('cards').innerHTML = withInfo.length ? withInfo.map(card).join('') : `<p class="empty">조건에 맞는 부스 중 공개된 내용이 있는 곳이 없습니다.</p>`;
   document.getElementById('quiet').hidden = without.length === 0;
   document.getElementById('quiet-list').innerHTML = without.map(b => {
@@ -1865,7 +1867,7 @@ show(location.hash.slice(1));
 <script>
 /* 별도 사이트 전용: 오프라인 저장 등록, 사진 미리 받기, 설치 안내, 새 버전 알림, 최신 소식 */
 (() => {
-  const BUILD = '20261128-194726', IMG_MB = 60;
+  const BUILD = '20261128-201101', IMG_MB = 60;
   const IMG_CACHE = 'agf-img-v1', SHELL_CACHE = 'agf-shell-v1';
   const RUN_URL = 'https://github.com/mintconcert721/agf2026-guide/actions/workflows/collect.yml';
   const bar = document.getElementById('pwa');
