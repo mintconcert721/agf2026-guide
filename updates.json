@@ -1,10 +1,273 @@
 {
- "generated_at": "2026-11-28T19:54:20+09:00",
+ "generated_at": "2026-11-28T19:59:09+09:00",
  "booths": {
   "A17": {
    "items": [],
-   "checked_at": "2026-11-28T19:54:20+09:00",
+   "checked_at": "2026-11-28T19:59:09+09:00",
    "status": "no_news"
+  },
+  "A02": {
+   "items": [],
+   "checked_at": "2026-11-28T19:59:09+09:00",
+   "status": "no_news"
+  },
+  "A11": {
+   "items": [],
+   "checked_at": "2026-11-28T19:59:09+09:00",
+   "status": "no_news"
+  },
+  "A12": {
+   "items": [],
+   "checked_at": "2026-11-28T19:59:09+09:00",
+   "status": "no_news"
+  },
+  "A15": {
+   "items": [],
+   "checked_at": "2026-11-28T19:59:09+09:00",
+   "status": "no_news"
+  },
+  "A25": {
+   "items": [
+    {
+     "id": "fbefda63f171",
+     "date": "2026-11-28",
+     "kind": "goods",
+     "summary": "AGF 판매 제품 리스트 공개, 일부 제외하고 특별 할인가 적용",
+     "url": "https://broad-fibula-299.notion.site/4021c2ec54b280c3aec0e996707c95a5",
+     "source": "노션 정리",
+     "via": "notion",
+     "first_seen": "2026-11-28T19:59:09+09:00"
+    },
+    {
+     "id": "0d9b7bab4578",
+     "date": "2026-11-28",
+     "kind": "gift",
+     "summary": "스태커배틀 부스 이벤트 공개, 평소보다 풍성한 경품 준비",
+     "url": "https://broad-fibula-299.notion.site/4021c2ec54b280c3aec0e996707c95a5",
+     "source": "노션 정리",
+     "via": "notion",
+     "first_seen": "2026-11-28T19:59:09+09:00"
+    }
+   ],
+   "checked_at": "2026-11-28T19:59:09+09:00",
+   "status": "ok"
+  },
+  "A33": {
+   "items": [],
+   "checked_at": "2026-11-28T19:59:09+09:00",
+   "status": "no_news"
+  },
+  "A34": {
+   "items": [
+    {
+     "id": "bd83300d51c5",
+     "date": "2026-11-28",
+     "kind": "gift",
+     "summary": "온라인: 12/4 12시~12/7 14:59 로그인 시 AGF 기념 스티커 지급(글로벌 서버)",
+     "url": "https://broad-fibula-299.notion.site/3ff1c2ec54b280c18514f5d2247b8029",
+     "source": "노션 정리",
+     "via": "notion",
+     "first_seen": "2026-11-28T19:59:09+09:00"
+    },
+    {
+     "id": "bed2cde0d846",
+     "date": "2026-11-28",
+     "kind": "gift",
+     "summary": "현장 참여 시 교환 코드 증정: 부스트 드링크, 젬, 코인. 선착순 2,000장, 한국 서버 전용",
+     "url": "https://broad-fibula-299.notion.site/3ff1c2ec54b280c18514f5d2247b8029",
+     "source": "노션 정리",
+     "via": "notion",
+     "first_seen": "2026-11-28T19:59:09+09:00"
+    },
+    {
+     "id": "04e567e4dafa",
+     "date": "2026-11-28",
+     "kind": "schedule",
+     "summary": "초대권 추첨 이벤트: 공식 X 팔로우+재게시, 11/29까지, 12/1 당첨 발표",
+     "url": "https://broad-fibula-299.notion.site/3ff1c2ec54b280c18514f5d2247b8029",
+     "source": "노션 정리",
+     "via": "notion",
+     "first_seen": "2026-11-28T19:59:09+09:00"
+    }
+   ],
+   "checked_at": "2026-11-28T19:59:09+09:00",
+   "status": "ok"
+  },
+  "A35": {
+   "items": [
+    {
+     "id": "e7158c94a080",
+     "date": "2026-11-28",
+     "kind": "gift",
+     "summary": "크리스마스 룰렛 이벤트: 미션 3개 완료 시 룰렛 1회, 굿즈 증정",
+     "url": "https://broad-fibula-299.notion.site/4101c2ec54b2800daf37dadcae84383f",
+     "source": "노션 정리",
+     "via": "notion",
+     "first_seen": "2026-11-28T19:59:09+09:00"
+    },
+    {
+     "id": "52088c574b14",
+     "date": "2026-11-28",
+     "kind": "notice",
+     "summary": "미션: SNS 팔로우, 게임 다운로드, 해시태그 방문 인증 업로드",
+     "url": "https://broad-fibula-299.notion.site/4101c2ec54b2800daf37dadcae84383f",
+     "source": "노션 정리",
+     "via": "notion",
+     "first_seen": "2026-11-28T19:59:09+09:00"
+    },
+    {
+     "id": "d0986d1b2496",
+     "date": "2026-11-28",
+     "kind": "cosplay",
+     "summary": "이벤트 참여 시 코스어와 체키 촬영 기회 제공",
+     "url": "https://broad-fibula-299.notion.site/4101c2ec54b2800daf37dadcae84383f",
+     "source": "노션 정리",
+     "via": "notion",
+     "first_seen": "2026-11-28T19:59:09+09:00"
+    }
+   ],
+   "checked_at": "2026-11-28T19:59:09+09:00",
+   "status": "ok"
+  },
+  "B02": {
+   "items": [
+    {
+     "id": "416bc7320550",
+     "date": "2026-11-28",
+     "kind": "notice",
+     "summary": "애니플러스 콜라보 라인업 추가: 마도카 마기카, 리본 히어로, 러브라이브 니지가사키, 카오스 제로 나이트메어 등",
+     "url": "https://broad-fibula-299.notion.site/4101c2ec54b280a5bcb8ddf81282ae8b",
+     "source": "노션 정리",
+     "via": "notion",
+     "first_seen": "2026-11-28T19:59:09+09:00"
+    },
+    {
+     "id": "e2c9ac29018d",
+     "date": "2026-11-28",
+     "kind": "goods",
+     "summary": "초 가구야 공주, 걸즈 밴드 크라이, 홀로라이브 상품 미리보기 공개",
+     "url": "https://broad-fibula-299.notion.site/4101c2ec54b280a5bcb8ddf81282ae8b",
+     "source": "노션 정리",
+     "via": "notion",
+     "first_seen": "2026-11-28T19:59:09+09:00"
+    },
+    {
+     "id": "6c6383d0a254",
+     "date": "2026-11-28",
+     "kind": "goods",
+     "summary": "니케·블루 아카이브 굿스마일 상품, 타피오카·JS코퍼레이션·나라홈데코 상품 공개",
+     "url": "https://broad-fibula-299.notion.site/4101c2ec54b280a5bcb8ddf81282ae8b",
+     "source": "노션 정리",
+     "via": "notion",
+     "first_seen": "2026-11-28T19:59:09+09:00"
+    }
+   ],
+   "checked_at": "2026-11-28T19:59:09+09:00",
+   "status": "ok"
+  },
+  "B03": {
+   "items": [
+    {
+     "id": "93f79711feec",
+     "date": "2026-11-28",
+     "kind": "goods",
+     "summary": "코믹팝, 블루 아카이브 『세미나』 신규 일러스트 굿즈 선보임",
+     "url": "https://broad-fibula-299.notion.site/4251c2ec54b280419477c3a70c8ce8a9",
+     "source": "노션 정리",
+     "via": "notion",
+     "first_seen": "2026-11-28T19:59:09+09:00"
+    },
+    {
+     "id": "79db4329e0f6",
+     "date": "2026-11-28",
+     "kind": "gift",
+     "summary": "3만원당 홀로그램 엽서 랜덤 1장, 10만원 이상 시 일러스트 보드 1개(1인 1개)",
+     "url": "https://broad-fibula-299.notion.site/4251c2ec54b280419477c3a70c8ce8a9",
+     "source": "노션 정리",
+     "via": "notion",
+     "first_seen": "2026-11-28T19:59:09+09:00"
+    },
+    {
+     "id": "3516bc885df9",
+     "date": "2026-11-28",
+     "kind": "schedule",
+     "summary": "12/4~6 09:30~18:00, KINTEX 제1전시장 3홀 B03 부스 운영",
+     "url": "https://broad-fibula-299.notion.site/4251c2ec54b280419477c3a70c8ce8a9",
+     "source": "노션 정리",
+     "via": "notion",
+     "first_seen": "2026-11-28T19:59:09+09:00"
+    }
+   ],
+   "checked_at": "2026-11-28T19:59:09+09:00",
+   "status": "ok"
+  },
+  "B04": {
+   "items": [
+    {
+     "id": "4c1708ad682a",
+     "date": "2026-11-28",
+     "kind": "goods",
+     "summary": "봇치더록! 2027 애니메이트 페어 일러스트 선행 판매 굿즈 공개",
+     "url": "https://broad-fibula-299.notion.site/40b1c2ec54b2802db38bce9f71b4dfdf",
+     "source": "노션 정리",
+     "via": "notion",
+     "first_seen": "2026-11-28T19:59:09+09:00"
+    },
+    {
+     "id": "2f6dc8966f2c",
+     "date": "2026-11-28",
+     "kind": "gift",
+     "summary": "봇치더록! 콜라보 자판기 캔 메뉴 판매 및 포토존 운영 예정",
+     "url": "https://broad-fibula-299.notion.site/40b1c2ec54b2802db38bce9f71b4dfdf",
+     "source": "노션 정리",
+     "via": "notion",
+     "first_seen": "2026-11-28T19:59:09+09:00"
+    }
+   ],
+   "checked_at": "2026-11-28T19:59:09+09:00",
+   "status": "ok"
+  },
+  "C25": {
+   "items": [
+    {
+     "id": "2a684723ae4a",
+     "date": "2026-11-28",
+     "kind": "goods",
+     "summary": "니케 DORO 몽글몽글 가습기, AGF2026에서 최초 공개 및 판매",
+     "url": "https://broad-fibula-299.notion.site/4011c2ec54b28052850dc1774c03dfcb",
+     "source": "노션 정리",
+     "via": "notion",
+     "first_seen": "2026-11-28T19:59:09+09:00"
+    },
+    {
+     "id": "09bcb865326b",
+     "date": "2026-11-28",
+     "kind": "notice",
+     "summary": "가습기는 C25 GNFTOYZ&솜꼬리 부스와 A17 니케 공식부스에서 판매",
+     "url": "https://broad-fibula-299.notion.site/4011c2ec54b28052850dc1774c03dfcb",
+     "source": "노션 정리",
+     "via": "notion",
+     "first_seen": "2026-11-28T19:59:09+09:00"
+    }
+   ],
+   "checked_at": "2026-11-28T19:59:09+09:00",
+   "status": "ok"
+  },
+  "D02": {
+   "items": [
+    {
+     "id": "e9319b95f228",
+     "date": "2026-11-28",
+     "kind": "notice",
+     "summary": "노션 정리에 새 안내 이미지 2장이 추가됐습니다",
+     "url": "https://broad-fibula-299.notion.site/4101c2ec54b28041b376f3314cd9f7c9",
+     "source": "노션 정리",
+     "via": "notion",
+     "first_seen": "2026-11-28T19:59:09+09:00"
+    }
+   ],
+   "checked_at": "2026-11-28T19:59:09+09:00",
+   "status": "ok"
   }
  }
 }
