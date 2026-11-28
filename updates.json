@@ -1,4 +1,10 @@
 {
- "generated_at": null,
- "booths": {}
+ "generated_at": "2026-11-28T19:54:20+09:00",
+ "booths": {
+  "A17": {
+   "items": [],
+   "checked_at": "2026-11-28T19:54:20+09:00",
+   "status": "no_news"
+  }
+ }
 }
