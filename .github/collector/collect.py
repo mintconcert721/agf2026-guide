@@ -613,6 +613,7 @@ def main(argv=None, client=None):
     ap.add_argument('--model', default=MODEL_DEFAULT)
     ap.add_argument('--max-cost', type=float, default=1.5)
     ap.add_argument('--scheduled', action='store_true')
+    ap.add_argument('--no-search', action='store_true', help='Notion check only (cheap runs)')
     ap.add_argument('--dry-run', action='store_true', help='Notion check only, no Claude calls, writes nothing')
     a = ap.parse_args(argv)
 
@@ -662,7 +663,7 @@ def main(argv=None, client=None):
         log('::warning::notion check failed:', type(e).__name__, str(e)[:200])
 
     # 2. Web search for the main booths
-    targets = [c for c in MAIN if c in booths and (not only or c == only)]
+    targets = [] if a.no_search else [c for c in MAIN if c in booths and (not only or c == only)]
     if not a.dry_run and targets:
         def run(code):
             if meter.over():
@@ -711,7 +712,7 @@ def main(argv=None, client=None):
     runs_path = os.path.join(os.path.dirname(STATE), 'runs.json')
     runs = load_json(runs_path, [])
     runs = (runs if isinstance(runs, list) else [])[-39:] + [{
-        'at': stamp, 'model': a.model, 'only': only, 'cost_usd': round(meter.usd, 4), 'calls': meter.calls,
+        'at': stamp, 'model': a.model, 'only': only, 'search': not a.no_search, 'cost_usd': round(meter.usd, 4), 'calls': meter.calls,
         'searches': meter.searches, 'fetches': meter.fetches, 'tokens_in': meter.tin, 'tokens_out': meter.tout,
         'new_items': total_new, 'notion_changed': sorted(changes),
         'booths': {c: dict(detail.get(c) or {}, status=status[c], new=len(found.get(c) or [])) for c in sorted(status)},
