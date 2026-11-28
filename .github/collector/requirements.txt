@@ -1,0 +1,2 @@
+# Official Anthropic Python SDK (latest; this job only runs until 2026-12-06)
+anthropic

@@ -1,0 +1,69 @@
+# Collect booth news with the Claude API and publish updates.json.
+# Scheduled runs do nothing until .github/collector/ENABLED exists (added after the first trial run).
+name: Collect booth news
+
+on:
+  schedule:
+    # Korea time (UTC+9): 11/29-12/3 at 09:07 and 18:07, 12/4 every two hours 07:07-17:07
+    - cron: '7 0,9 29,30 11 *'
+    - cron: '7 0,9 1-3 12 *'
+    - cron: '7 22 3 12 *'
+    - cron: '7 0,2,4,6,8 4 12 *'
+  workflow_dispatch:
+    inputs:
+      only:
+        description: 'One booth code only (e.g. A17). Leave empty for all.'
+        required: false
+        default: ''
+      model:
+        description: 'Model'
+        type: choice
+        options:
+          - claude-sonnet-5-5
+          - claude-haiku-5-5
+        default: claude-sonnet-5-5
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: collect-booth-news
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Install
+        run: |
+          python3 -m venv .venv
+          .venv/bin/pip install --disable-pip-version-check -q -r .github/collector/requirements.txt
+
+      - name: Collect
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ONLY: ${{ inputs.only }}
+          MODEL: ${{ inputs.model || 'claude-sonnet-5-5' }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          args=(--model "$MODEL")
+          if [ -n "$ONLY" ]; then args+=(--only "$ONLY"); fi
+          if [ "$EVENT" = "schedule" ]; then args+=(--scheduled); fi
+          .venv/bin/python .github/collector/collect.py "${args[@]}"
+
+      - name: Commit and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add updates.json .github/collector/state
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "Update booth news"
+          git pull -q --rebase origin main
+          git push -q origin HEAD:main
+          gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds" > /dev/null || echo "pages build request skipped"

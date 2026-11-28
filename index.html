@@ -332,6 +332,17 @@ main .wrap{padding-block:20px 48px}
 .cart .cart-t{display:flex;align-items:flex-start;gap:8px;font-size:13px}
 .cart-t .st{white-space:nowrap;background:var(--surface);margin-top:1px}
 
+/* 최신 소식 (별도 사이트에서만 채워짐) */
+.site-link a{color:var(--band-ink);font-weight:500;text-underline-offset:3px}
+.news-mini{background:var(--sunk);border-radius:8px;padding:8px 10px;display:grid;gap:4px;min-width:0}
+.news-mini ul{margin:0;padding:0;list-style:none;display:grid;gap:4px}
+.news-mini li,.news-list li{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 6px;font-size:13px;line-height:1.45;min-width:0}
+.news-mini time,.news-list time{font-family:var(--f-code);font-weight:700;font-size:14px;font-variant-numeric:tabular-nums}
+.news-mini .k,.news-list .k{font-size:11px;font-weight:700;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:0 5px;line-height:18px}
+.news-mini .s,.news-list .s{flex:1 1 160px;min-width:0;overflow-wrap:anywhere}
+.news-mini a,.news-list a{font-size:12px;color:var(--muted);text-underline-offset:2px;white-space:nowrap}
+.nw{font-size:11px;font-weight:700;color:var(--sign-ink);background:var(--sign);border-radius:4px;padding:0 5px;line-height:18px}
+
 /* 입력 옮기기 */
 .mv{display:grid;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px;max-width:760px;min-width:0}
 .mv label{font-size:12px;font-weight:700;color:var(--muted)}
@@ -375,6 +386,18 @@ body{margin:0}
 .pwa button{font:inherit;font-size:13px;color:var(--band-ink);background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.3);border-radius:6px;padding:6px 11px;cursor:pointer}
 .pwa button.pri{background:var(--sign);color:var(--sign-ink);border-color:var(--sign);font-weight:700}
 .pwa button[disabled]{opacity:.5;cursor:default}
+#site-link{display:none}
+.pwa button .cnt{margin-left:4px;font-family:var(--f-code);font-size:14px;background:var(--sign-ink);color:var(--sign);border-radius:4px;padding:0 5px}
+.news{position:fixed;inset:0;z-index:40;background:var(--bg);display:flex;flex-direction:column}
+.news-bar{display:flex;align-items:center;gap:10px;background:var(--surface);border-bottom:1px solid var(--line);padding:calc(10px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px))}
+.news-bar h2{margin:0;flex:1;font-family:var(--f-display);font-weight:400;font-size:21px}
+.news-close{border:1px solid var(--line);background:var(--sunk);color:var(--ink);border-radius:8px;padding:6px 14px;font-weight:700;cursor:pointer}
+.news-body{flex:1;overflow:auto;display:grid;gap:12px;align-content:start;padding:14px max(16px,calc((100% - 860px) / 2),env(safe-area-inset-right,0px)) calc(28px + env(safe-area-inset-bottom,0px)) max(16px,calc((100% - 860px) / 2),env(safe-area-inset-left,0px))}
+.news-body > p{margin:0}
+.news-st{font-weight:700}
+.news-g{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:grid;gap:8px}
+.news-g h3{margin:0;font-size:15px;display:flex;align-items:center;gap:8px}
+.news-list{margin:0;padding:0;list-style:none;display:grid;gap:8px}
 .upd{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:30;display:flex;align-items:center;gap:10px;background:var(--band);color:var(--band-ink);border-radius:10px;padding:8px 8px 8px 14px;font-size:14px;box-shadow:0 6px 20px rgba(0,0,0,.28);max-width:calc(100vw - 24px)}
 .upd button{border:0;background:var(--sign);color:var(--sign-ink);border-radius:7px;padding:7px 12px;font-weight:700;cursor:pointer}
 </style>
@@ -387,6 +410,7 @@ body{margin:0}
       <h1>AGF 2026 첫날 부스 가이드</h1>
     </div>
     <p><strong>킨텍스 제1전시장 1~5홀</strong> · 행사 12월 4일(금)~6일(일), 관람 09:30(패스트)·10:00~18:00. 부스 번호는 11월 17일 공식 배치도 기준이고, 굿즈·증정·코스어·사진은 <strong>2026년 11월 28일까지 공개된 각 부스 공지</strong>(노션 정리본 포함)를 모았습니다. 주최 측이나 각 회사와 관계없는 비공식 정리입니다.</p>
+    <p class="site-link" id="site-link">휴대폰에서는 <a href="https://mintconcert721.github.io/agf2026-guide/" target="_blank" rel="noopener">별도 사이트</a>가 편합니다. 홈 화면에 설치하면 통신 없이도 열리고, 부스별 최신 소식을 볼 수 있습니다.</p>
     <div class="facts" id="facts"></div>
     <div class="pwa" id="pwa" hidden></div>
   </div>
@@ -1131,6 +1155,26 @@ const state = {hall: 0, cat: '', gift: false, cos: false, photo: false, q: ''};
 function hay(b){
   return [b.code, b.name, b.alias, b.what, ...(b.g||[]), ...(b.gift||[]), ...((b.cos||[]).flat()), b.cosNote, b.cosPending, b.day].join(' ').toLowerCase();
 }
+/* 최신 소식: 별도 사이트에서 updates.json을 받으면 UPD가 채워진다 (아티팩트에서는 비어 있어 아무것도 그리지 않음) */
+let UPD = null;
+let UPD_SEEN = {};
+try { UPD_SEEN = JSON.parse(localStorage.getItem('agf-upd-seen') || '{}') || {}; } catch (err) { UPD_SEEN = {}; }
+const UPD_KIND = {goods: '굿즈', gift: '증정', cosplay: '코스어', schedule: '일정', soldout: '품절·마감', notice: '공지'};
+const updItems = code => {
+  const b = UPD && UPD.booths && UPD.booths[code];
+  return b && Array.isArray(b.items) ? b.items.filter(it => it && typeof it === 'object') : [];
+};
+const httpsUrl = u => typeof u === 'string' && /^https:\/\/[^\s"'<>]+$/.test(u) ? u : '';
+const updDate = d => /^\d{4}-\d{2}-\d{2}$/.test(d || '') ? Number(d.slice(5, 7)) + '/' + Number(d.slice(8, 10)) : '';
+function updItemHTML(it){
+  const url = httpsUrl(it.url);
+  return `<li>${UPD_SEEN[it.id] ? '' : '<span class="nw">새</span>'}<time>${esc(updDate(it.date))}</time><span class="k">${esc(UPD_KIND[it.kind] || '공지')}</span><span class="s">${esc(String(it.summary || '').slice(0, 120))}</span>${url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(String(it.source || '원문').slice(0, 30))}</a>` : ''}</li>`;
+}
+function updRows(code, n){
+  const items = updItems(code).slice(0, n);
+  return items.length ? `<div class="news-mini"><span class="lbl">최신 소식</span><ul>${items.map(updItemHTML).join('')}</ul></div>` : '';
+}
+
 function giftHTML(x){
   const i = x.indexOf('→');
   if (i < 0) return esc(x);
@@ -1157,6 +1201,7 @@ function card(b){
       <span class="hall">${b.hall}홀</span>
     </header>
     ${b.what ? `<p class="what">${esc(b.what)}</p>` : ''}
+    ${updRows(b.code, 2)}
     ${has(b,'g') ? `<div class="row"><span class="lbl">판매 굿즈</span><ul class="list">${b.g.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
     ${has(b,'gift') ? `<div class="row gift"><span class="lbl">증정 · 특전</span><ul class="list">${b.gift.map(x => `<li>${giftHTML(x)}</li>`).join('')}</ul></div>` : ''}
     ${cos}
@@ -1305,7 +1350,7 @@ function updateLive(){
   if (!p.cur) nowEl.innerHTML = '<span class="lbl">지금 할 일</span><h3>오늘 계획을 모두 마쳤습니다</h3>';
   else {
     const s = p.cur, wait = hm(s.t) - c.min, n = s.code ? photoCount(s.code) : 0;
-    nowEl.innerHTML = `<span class="lbl">${wait > 0 ? `다음 할 일 · ${inTxt(wait)} (${esc(s.t)})` : `지금 할 일 · ${esc(s.t)}부터`}</span><h3>${rtChip(s.code)}${esc(s.title)}${rtHall(s.code)}</h3><p>${esc(s.body)}</p>${bgCart(s.code)}<div class="live-act"><button type="button" class="live-done" data-done="${esc(stepKey(s))}">완료하고 다음으로</button>${n ? pbtn(s.code, n, '부스 사진') : ''}</div>${p.skipped && c.mode === 'live' ? `<p class="fine">앞 단계 ${p.skipped}개가 아직 체크되지 않았습니다.</p>` : ''}`;
+    nowEl.innerHTML = `<span class="lbl">${wait > 0 ? `다음 할 일 · ${inTxt(wait)} (${esc(s.t)})` : `지금 할 일 · ${esc(s.t)}부터`}</span><h3>${rtChip(s.code)}${esc(s.title)}${rtHall(s.code)}</h3><p>${esc(s.body)}</p>${bgCart(s.code)}${updRows(s.code, 2)}<div class="live-act"><button type="button" class="live-done" data-done="${esc(stepKey(s))}">완료하고 다음으로</button>${n ? pbtn(s.code, n, '부스 사진') : ''}</div>${p.skipped && c.mode === 'live' ? `<p class="fine">앞 단계 ${p.skipped}개가 아직 체크되지 않았습니다.</p>` : ''}`;
   }
   document.getElementById('live-next').textContent = p.next ? `그다음: ${p.next.t} ${p.next.title}` + (hm(p.next.t) > c.min ? ` (${inTxt(hm(p.next.t) - c.min)})` : '') : '';
   const evs = LIVE_EVENTS.filter(e => hm(e[0]) >= c.min && !(e[4] === 'czn55' && czn != null && czn < 55));
@@ -1818,10 +1863,11 @@ renderFacts(); renderControls(); renderBooths(); renderCos(); renderOfficial(); 
 show(location.hash.slice(1));
 </script>
 <script>
-/* 별도 사이트 전용: 오프라인 저장 등록, 사진 미리 받기, 설치 안내, 새 버전 알림 */
+/* 별도 사이트 전용: 오프라인 저장 등록, 사진 미리 받기, 설치 안내, 새 버전 알림, 최신 소식 */
 (() => {
-  const BUILD = '20261128-183548', IMG_MB = 60;
+  const BUILD = '20261128-194726', IMG_MB = 60;
   const IMG_CACHE = 'agf-img-v1', SHELL_CACHE = 'agf-shell-v1';
+  const RUN_URL = 'https://github.com/mintconcert721/agf2026-guide/actions/workflows/collect.yml';
   const bar = document.getElementById('pwa');
   if (!bar || !('serviceWorker' in navigator) || !('caches' in window)) return;
   navigator.serviceWorker.register('./sw.js').catch(() => {});
@@ -1831,20 +1877,98 @@ show(location.hash.slice(1));
   const urls = [...new Set(Object.values(IMGS).flatMap(v => [v.c && v.c[0]].concat((v.i || []).map(x => x[0]))).filter(Boolean))];
   const abs = u => new URL(u, location.href).href;
   let installEvt = null, saved = 0, busy = false, stopped = false;
+  let newsState = 'idle';   // idle | ok | error
 
+  /* ---------- 최신 소식 ---------- */
+  const allNews = () => Object.entries((UPD && UPD.booths) || {}).flatMap(([code, b]) => updItems(code).map(it => [code, it]));
+  const unseen = () => allNews().filter(([, it]) => !UPD_SEEN[it.id]).length;
+  const stampText = s => /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(s || '') ? `${Number(s.slice(5, 7))}/${Number(s.slice(8, 10))} ${s.slice(11, 16)}` : '';
+  const ago = s => {
+    const t = Date.parse(s || '');
+    if (!t) return '';
+    const m = Math.round((Date.now() - t) / 60000);
+    return m < 1 ? '방금' : m < 60 ? `${m}분 전` : m < 1440 ? `${Math.round(m / 60)}시간 전` : `${Math.round(m / 1440)}일 전`;
+  };
+
+  async function loadNews(){
+    try {
+      const r = await fetch('./updates.json', {cache: 'no-store'});
+      if (!r.ok) throw new Error(String(r.status));
+      const j = await r.json();
+      if (!j || typeof j !== 'object' || !j.booths || typeof j.booths !== 'object') throw new Error('shape');
+      UPD = j;
+      newsState = 'ok';
+      renderBooths();
+      updateLive();
+    } catch (err) {
+      newsState = 'error';
+    }
+    render();
+  }
+
+  let sheet = null, opener = null;
+  function newsBody(){
+    const off = !navigator.onLine, gen = UPD && UPD.generated_at;
+    let head;
+    if (!UPD) head = off ? '오프라인이라 소식을 불러오지 못했습니다.' : newsState === 'error' ? '소식을 불러오지 못했습니다. 잠시 뒤 다시 열어 보세요.' : '불러오는 중입니다.';
+    else if (!gen) head = '아직 수집 전입니다.';
+    else head = `마지막 수집 ${stampText(gen)} (${ago(gen)}) · 새 소식 ${unseen()}건` + (off ? ' · 오프라인이라 저장된 소식입니다' : '');
+    const groups = Object.keys((UPD && UPD.booths) || {}).filter(code => updItems(code).length).map(code => {
+      const items = updItems(code);
+      return {code, items, fresh: items.some(it => !UPD_SEEN[it.id]), latest: items.map(it => it.date || '').sort().pop() || ''};
+    }).sort((a, b) => (b.fresh - a.fresh) || (b.latest > a.latest ? 1 : b.latest < a.latest ? -1 : 0));
+    const list = groups.map(g => `<section class="news-g"><h3>${rtChip(g.code)}<span>${esc((byCode[g.code] || {}).name || g.code)}</span></h3><ul class="news-list">${g.items.map(updItemHTML).join('')}</ul></section>`).join('');
+    return `<p class="news-st" aria-live="polite">${esc(head)}</p>` +
+      '<p class="fine">자동으로 모은 소식이라 틀릴 수 있습니다. 원문 링크로 확인하세요. 「노션 정리」는 팬이 만든 정리본입니다.</p>' +
+      (list || (gen ? '<p>아직 새 소식이 없습니다.</p>' : '')) +
+      `<p class="fine">수집은 행사 전 하루 두 번, 12월 4일에는 두 시간마다 자동으로 돕니다. 저장소 주인은 <a href="${RUN_URL}" target="_blank" rel="noopener">GitHub Actions</a>에서 「Run workflow」로 바로 다시 모을 수 있습니다 (5~10분 걸림).</p>`;
+  }
+  function openNews(btn){
+    opener = btn || null;
+    if (!sheet) {
+      sheet = document.createElement('div');
+      sheet.className = 'news'; sheet.id = 'news'; sheet.hidden = true;
+      sheet.setAttribute('role', 'dialog'); sheet.setAttribute('aria-modal', 'true'); sheet.setAttribute('aria-labelledby', 'news-title');
+      sheet.innerHTML = '<div class="news-bar"><h2 id="news-title">최신 소식</h2><button type="button" class="news-close" id="news-close">닫기</button></div><div class="news-body" id="news-body"></div>';
+      document.body.appendChild(sheet);
+      sheet.querySelector('#news-close').addEventListener('click', closeNews);
+    }
+    sheet.querySelector('#news-body').innerHTML = newsBody();
+    sheet.hidden = false;
+    document.documentElement.classList.add('lock');
+    sheet.querySelector('#news-close').focus();
+    loadNews().then(() => { if (!sheet.hidden) sheet.querySelector('#news-body').innerHTML = newsBody(); });
+  }
+  function closeNews(){
+    if (!sheet || sheet.hidden) return;
+    allNews().forEach(([, it]) => { if (it.id) UPD_SEEN[it.id] = 1; });
+    try { localStorage.setItem('agf-upd-seen', JSON.stringify(UPD_SEEN)); } catch (err) {}
+    sheet.hidden = true;
+    document.documentElement.classList.remove('lock');
+    renderBooths();
+    updateLive();
+    render();
+    const back = document.getElementById('pwa-news') || opener;
+    if (back && back.focus) back.focus();
+  }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeNews(); });
+
+  /* ---------- 설치·오프라인 안내 줄 ---------- */
   const statusText = () => saved >= urls.length ? `사진 파일 ${urls.length}개 모두 저장됨`
     : busy ? `사진 받는 중 ${saved}/${urls.length}`
     : `사진 저장 ${saved}/${urls.length}` + (stopped ? ' · 통신이 끊겨 멈췄습니다' : '');
   const setStatus = () => { const s = document.getElementById('pwa-st'); if (s) s.textContent = statusText(); };
 
   function render(){
-    const off = !navigator.onLine, app = isApp();
+    const off = !navigator.onLine, app = isApp(), n = UPD ? unseen() : 0;
     const lead = off ? '<b class="off">지금 오프라인입니다.</b> 이 기기에 저장된 내용으로 보고 있습니다.'
       : app ? '앱으로 실행 중입니다. 한 번 연 내용은 통신이 없어도 열립니다.'
       : isIOS ? '공유 버튼 → 「홈 화면에 추가」로 설치하면 앱처럼 열리고, 통신이 없어도 열립니다. 아이폰은 Safari와 설치한 앱이 입력을 따로 저장하니, 입력은 설치한 앱에서 하세요.'
       : '홈 화면에 추가하면 앱처럼 열리고, 한 번 연 내용은 통신이 없어도 열립니다.';
-    bar.innerHTML = `<p>${lead}</p><span class="pwa-st" id="pwa-st" aria-live="polite">${statusText()}</span>` +
-      (installEvt && !app ? '<button type="button" class="pri" id="pwa-install">앱으로 설치</button>' : '') +
+    bar.innerHTML = `<p>${lead}</p>` +
+      `<button type="button" class="pri" id="pwa-news">최신 소식 확인${n ? ` <b class="cnt">새 ${n}</b>` : ''}</button>` +
+      `<span class="pwa-st" id="pwa-st" aria-live="polite">${statusText()}</span>` +
+      (installEvt && !app ? '<button type="button" id="pwa-install">앱으로 설치</button>' : '') +
       (saved < urls.length ? `<button type="button" id="pwa-get"${busy || off ? ' disabled' : ''}>${stopped ? '이어서 받기' : `사진 전부 받기 (약 ${IMG_MB}MB)`}</button>` : '') +
       '<button type="button" id="pwa-move">입력 가져오기</button>';
     bar.hidden = false;
@@ -1885,13 +2009,14 @@ show(location.hash.slice(1));
 
   addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; render(); });
   addEventListener('appinstalled', () => { installEvt = null; render(); });
-  addEventListener('online', render);
+  addEventListener('online', () => { render(); loadNews(); });
   addEventListener('offline', render);
-  document.addEventListener('visibilitychange', () => { if (!document.hidden && !busy) count(); });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && !busy) { count(); loadNews(); } });
   bar.addEventListener('click', async e => {
     const b = e.target.closest('button');
     if (!b) return;
-    if (b.id === 'pwa-get') getAll();
+    if (b.id === 'pwa-news') openNews(b);
+    else if (b.id === 'pwa-get') getAll();
     else if (b.id === 'pwa-install' && installEvt) {
       const ev = installEvt; installEvt = null;
       ev.prompt();
@@ -1929,6 +2054,7 @@ show(location.hash.slice(1));
 
   render();
   count();
+  loadNews();
 })();
 </script>
 </body>

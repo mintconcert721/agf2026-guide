@@ -2,8 +2,8 @@
    화면(index.html)은 저장본을 먼저 보여 주고 뒤에서 새로 받아 둔다.
    사진은 한 번 본 것(또는 「사진 전부 받기」로 받은 것)을 저장해 두고 다시 받지 않는다.
    SHELL 이름을 바꾸면 화면 저장본만 새로 받는다. 사진 파일 내용이 바뀌면 IMG 이름을 바꾼다. */
-const SHELL = 'agf-shell-v1', IMG = 'agf-img-v1', FONT = 'agf-font-v1';
-const KEEP = [SHELL, IMG, FONT];
+const SHELL = 'agf-shell-v1', IMG = 'agf-img-v1', FONT = 'agf-font-v1', DATA = 'agf-data-v1';
+const KEEP = [SHELL, IMG, FONT, DATA];
 const SHELL_FILES = ['index.html', 'manifest.json', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 const BASE = new URL('./', self.location).href;
 const BASE_PATH = new URL(BASE).pathname;
@@ -40,6 +40,20 @@ async function staleWhileRevalidate(e, name){
   return net;
 }
 
+/* 최신 소식(updates.json): 통신이 되면 늘 새로 받고, 안 되면 마지막 저장본 */
+async function networkFirst(e, name){
+  const cache = await caches.open(name);
+  try {
+    const res = await fetch(e.request);
+    if (res.ok) later(e, cache.put(e.request, res.clone()));
+    return res;
+  } catch (err) {
+    const hit = await cache.match(e.request, {ignoreVary: true, ignoreSearch: true});
+    if (hit) return hit;
+    throw err;
+  }
+}
+
 async function shellPage(e){
   const cache = await caches.open(SHELL);
   const key = BASE + 'index.html';
@@ -61,6 +75,7 @@ self.addEventListener('fetch', e => {
       return;
     }
     if (rel.startsWith('img/')) { e.respondWith(cacheFirst(e, IMG)); return; }
+    if (rel === 'updates.json') { e.respondWith(networkFirst(e, DATA)); return; }
     /* index.html을 직접 받는 요청(새 버전 받기)과 build.json은 저장본을 거치지 않는다 */
     if (rel !== 'index.html' && SHELL_FILES.includes(rel)) { e.respondWith(staleWhileRevalidate(e, SHELL)); return; }
     return;
