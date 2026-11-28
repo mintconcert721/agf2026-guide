@@ -1,0 +1,31 @@
+{
+ "name": "AGF 2026 12/4 부스 가이드 (비공식)",
+ "short_name": "AGF 12/4",
+ "description": "AGF 2026 첫날(12/4) 부스·굿즈·증정·코스어·동선·예산을 한 페이지에 모은 비공식 팬 가이드",
+ "lang": "ko",
+ "dir": "ltr",
+ "id": "./",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#F4F5F9",
+ "theme_color": "#121A3A",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
