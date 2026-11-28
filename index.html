@@ -375,6 +375,12 @@ footer.page .wrap{padding-block:18px 36px;font-size:12px;color:var(--muted);disp
 footer.page p{margin:0;max-width:92ch}
 .empty{padding:24px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:10px}
 @media (prefers-reduced-motion: no-preference){ .card{transition:border-color .15s} .card:hover{border-color:var(--muted)} }
+/* 화면 밝기 선택 */
+:root[data-theme="light"]{color-scheme:light}
+.theme-ctl{margin-left:auto;align-self:center;display:inline-flex;border:1px solid rgba(255,255,255,.3);border-radius:999px;overflow:hidden}
+.theme-ctl button{background:none;border:0;color:var(--band-muted);font:inherit;font-size:12px;line-height:1.4;padding:5px 11px;cursor:pointer}
+.theme-ctl button + button{border-left:1px solid rgba(255,255,255,.2)}
+.theme-ctl button[aria-pressed="true"]{background:var(--sign);color:var(--sign-ink);font-weight:700}
 </style>
 <style>
 /* 별도 사이트 전용 */
@@ -403,11 +409,24 @@ body{margin:0}
 </style>
 </head>
 <body>
+<script>
+/* 저장해 둔 화면 밝기를 그리기 전에 먼저 적용 (깜빡임 방지) */
+(() => {
+  try {
+    const t = localStorage.getItem('agf-theme');
+    const root = document.documentElement;
+    window.AGF_HOST_THEME = root.getAttribute('data-theme') || '';
+    if (t === 'light' || t === 'dark') root.setAttribute('data-theme', t);
+  } catch (err) { /* 저장소를 쓸 수 없으면 기본값 */ }
+})();
+</script>
+
 <header class="hero">
   <div class="wrap">
     <div class="hero-top">
       <span class="date-sign" aria-label="2026년 12월 4일 금요일"><b>12.04</b><span>FRI</span></span>
       <h1>AGF 2026 첫날 부스 가이드</h1>
+      <div class="theme-ctl" role="group" aria-label="화면 밝기"><button type="button" data-theme-set="auto" aria-pressed="true">자동</button><button type="button" data-theme-set="light" aria-pressed="false">밝게</button><button type="button" data-theme-set="dark" aria-pressed="false">어둡게</button></div>
     </div>
     <p><strong>킨텍스 제1전시장 1~5홀</strong> · 행사 12월 4일(금)~6일(일), 관람 09:30(패스트)·10:00~18:00. 부스 번호는 11월 17일 공식 배치도 기준이고, 굿즈·증정·코스어·사진은 <strong>2026년 11월 28일까지 공개된 각 부스 공지</strong>(노션 정리본 포함)를 모았습니다. 주최 측이나 각 회사와 관계없는 비공식 정리입니다.</p>
     <p class="site-link" id="site-link">휴대폰에서는 <a href="https://mintconcert721.github.io/agf2026-guide/" target="_blank" rel="noopener">별도 사이트</a>가 편합니다. 홈 화면에 설치하면 통신 없이도 열리고, 부스별 최신 소식을 볼 수 있습니다.</p>
@@ -1861,13 +1880,34 @@ document.addEventListener('click', onBudgetClick);
 document.addEventListener('input', onBudgetInput);
 document.addEventListener('click', onMoveClick);
 
+/* 화면 밝기: 자동(기기 또는 Claude 설정을 따름) / 밝게 / 어둡게. 고른 값은 이 기기에만 저장 */
+const THEME_KEY = 'agf-theme';
+const HOST_THEME = typeof window.AGF_HOST_THEME === 'string' ? window.AGF_HOST_THEME : (document.documentElement.getAttribute('data-theme') || '');
+let THEME = 'auto';
+try { const t = localStorage.getItem(THEME_KEY); if (t === 'light' || t === 'dark') THEME = t; } catch (err) {}
+function applyTheme(){
+  const root = document.documentElement;
+  if (THEME === 'light' || THEME === 'dark') root.setAttribute('data-theme', THEME);
+  else if (HOST_THEME) root.setAttribute('data-theme', HOST_THEME);
+  else root.removeAttribute('data-theme');
+  document.querySelectorAll('[data-theme-set]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.themeSet === THEME)));
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-theme-set]');
+  if (!b) return;
+  THEME = ['light', 'dark'].includes(b.dataset.themeSet) ? b.dataset.themeSet : 'auto';
+  try { if (THEME === 'auto') localStorage.removeItem(THEME_KEY); else localStorage.setItem(THEME_KEY, THEME); } catch (err) {}
+  applyTheme();
+});
+
+applyTheme();
 renderFacts(); renderControls(); renderBooths(); renderCos(); renderOfficial(); renderRoute(); renderBudget(); renderTrend();
 show(location.hash.slice(1));
 </script>
 <script>
 /* 별도 사이트 전용: 오프라인 저장 등록, 사진 미리 받기, 설치 안내, 새 버전 알림, 최신 소식 */
 (() => {
-  const BUILD = '20261128-201101', IMG_MB = 60;
+  const BUILD = '20261128-201613', IMG_MB = 60;
   const IMG_CACHE = 'agf-img-v1', SHELL_CACHE = 'agf-shell-v1';
   const RUN_URL = 'https://github.com/mintconcert721/agf2026-guide/actions/workflows/collect.yml';
   const bar = document.getElementById('pwa');
