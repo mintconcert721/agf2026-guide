@@ -553,7 +553,7 @@ def search_booth(client, model, code, booth, since, today, meter):
             f'먼저 볼 만한 페이지:\n{seeds}\n'
             f'기준일: {since} 이후에 올라온 것만 (오늘 {today}, 한국 시간).')
     messages = [{'role': 'user', 'content': user}]
-    urls, texts, d = {}, [], {}
+    urls, texts, queries, d = {}, [], [], {}
     for _ in range(4):
         resp = client.beta.messages.create(
             model=model, max_tokens=16000, system=RESEARCH_SYSTEM, messages=messages,
@@ -561,23 +561,32 @@ def search_booth(client, model, code, booth, since, today, meter):
         d = resp.to_dict()
         meter.add(d)
         collect_urls(d, urls)
-        texts += [b.get('text') or '' for b in d.get('content') or [] if b.get('type') == 'text']
+        for b in d.get('content') or []:
+            if b.get('type') == 'text':
+                texts.append(b.get('text') or '')
+            elif b.get('type') == 'server_tool_use' and isinstance(b.get('input'), dict):
+                q = b['input'].get('query') or b['input'].get('url')
+                if q:
+                    queries.append(str(q)[:120])
         if d.get('stop_reason') == 'pause_turn':
             messages.append({'role': 'assistant', 'content': resp.content})
             continue
         break
-    if d.get('stop_reason') == 'refusal':
-        return 'error', []
     report = '\n'.join(t for t in texts if t).strip()
-    if not report or 'NO_NEW' in report or not urls or meter.over():
-        return 'no_news', []
+    info = {'urls': len(urls), 'queries': queries[:6], 'report': report[-600:]}
+    if d.get('stop_reason') == 'refusal':
+        return 'error', [], dict(info, reason='refusal')
+    reason = ('empty' if not report else 'no_new' if 'NO_NEW' in report else 'no_urls' if not urls
+              else 'cost_cap' if meter.over() else '')
+    if reason:
+        return 'no_news', [], dict(info, reason=reason)
     listing = '\n'.join(f'{v["url"]} | {v["title"]} | {v["page_age"]}' for v in list(urls.values())[:40])
     user2 = (f'부스 {code} {booth["name"]}, 기준일 {since}, 오늘 {today}\n\n<report>\n{report[:12000]}\n</report>\n\n'
              f'Allowed URLs (url | title | page date):\n{listing}')
     raw = json_items(client, model, EXTRACT_SYSTEM, user2, meter)
     allowed = {k: v['url'] for k, v in urls.items()}
     items = clean(raw, allowed, max(OLDEST_OK, day_shift(since, -1)), today, 'search')
-    return ('ok' if items else 'no_news'), items
+    return ('ok' if items else 'no_news'), items, dict(info, reason='ok' if items else f'filtered {len(raw)}')
 
 
 # ---------------------------------------------------------------- merge & main
@@ -633,9 +642,11 @@ def main(argv=None, client=None):
     stamp = iso(now)
     found = {}          # code -> new items
     status = {}         # code -> ok / no_news / error / skipped
+    detail = {}         # code -> why (kept in state/runs.json for checking cost and quality)
 
     # 1. Notion compilation
     new_state = None
+    changes = {}
     try:
         changes, new_state = notion_pass(state, booths, only, now)
         log('notion: rows changed in', len(changes), 'booths:', ' '.join(sorted(changes)) or '-')
@@ -655,20 +666,21 @@ def main(argv=None, client=None):
     if not a.dry_run and targets:
         def run(code):
             if meter.over():
-                return code, 'skipped', []
+                return code, 'skipped', [], {'reason': 'cost_cap'}
             prev = upd['booths'].get(code) or {}
             since = (prev.get('checked_at') or '')[:10] if prev.get('status') in ('ok', 'no_news') else ''
             since = since if valid_day(since) else FIRST_SINCE
             try:
-                st, items = search_booth(client, a.model, code, booths[code], since, today, meter)
+                st, items, info = search_booth(client, a.model, code, booths[code], since, today, meter)
             except Exception as e:  # noqa: BLE001 - keep the other booths going
                 log('::warning::search failed for', code, type(e).__name__, str(e)[:200])
-                return code, 'error', []
-            return code, st, items
+                return code, 'error', [], {'reason': type(e).__name__ + ': ' + str(e)[:160]}
+            return code, st, items, dict(info, since=since)
 
         with concurrent.futures.ThreadPoolExecutor(max_workers=3) as ex:
-            for code, st, items in ex.map(run, targets):
+            for code, st, items, info in ex.map(run, targets):
                 status[code] = st
+                detail[code] = info
                 found.setdefault(code, []).extend(items)
 
     # 3. Merge and write
@@ -688,7 +700,7 @@ def main(argv=None, client=None):
     log(f'cost ~${meter.usd:.3f} calls {meter.calls} searches {meter.searches} fetches {meter.fetches} '
         f'tokens in {meter.tin} out {meter.tout}; new items {total_new}')
     for code in sorted(status):
-        log('  ', code, status[code], len(found.get(code) or []))
+        log('  ', code, status[code], len(found.get(code) or []), (detail.get(code) or {}).get('reason', ''))
 
     if a.dry_run:
         log('dry run: nothing written')
@@ -696,6 +708,15 @@ def main(argv=None, client=None):
     save_json(UPDATES, upd)
     if new_state is not None:
         save_json(STATE, new_state)
+    runs_path = os.path.join(os.path.dirname(STATE), 'runs.json')
+    runs = load_json(runs_path, [])
+    runs = (runs if isinstance(runs, list) else [])[-39:] + [{
+        'at': stamp, 'model': a.model, 'only': only, 'cost_usd': round(meter.usd, 4), 'calls': meter.calls,
+        'searches': meter.searches, 'fetches': meter.fetches, 'tokens_in': meter.tin, 'tokens_out': meter.tout,
+        'new_items': total_new, 'notion_changed': sorted(changes),
+        'booths': {c: dict(detail.get(c) or {}, status=status[c], new=len(found.get(c) or [])) for c in sorted(status)},
+    }]
+    save_json(runs_path, runs)
 
     summary_path = os.environ.get('GITHUB_STEP_SUMMARY')
     if summary_path:
