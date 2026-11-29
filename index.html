@@ -1078,14 +1078,12 @@ const ROUTE_STEPS = [
 const LV_INPUTS = [
   {k:'czn', code:'A11', label:'카오스 제로 나이트메어 함장 레벨'},
   {k:'bd2', code:'A12', label:'브라운더스트2 업적 레벨'},
-  {k:'ss', code:'A04', label:'스텔라 소라 레벨'},
 ];
 const LV_RULES = [
   {k:'czn', code:'A11', min:55, what:'핫피 (매일 10:00 선착순 150장, 현장 UID 확인)'},
   {k:'czn', code:'A11', min:55, what:'퍼스트존 우선 관람 (14:00부터)'},
   {k:'bd2', code:'A12', min:50, adult:true, what:'VIP존·시크릿 룸 입장, VIP 선물, VIP 전용 크레인 게임'},
   {k:'bd2', code:'A12', min:45, what:'무대 앞이 혼잡할 때의 통제 기준 (현장 판단)'},
-  {k:'ss', code:'A04', min:40, what:'왕쇼핑백 득템 찬스 (일일 한정 수량)'},
 ];
 const LV_NOTES = [
   '레벨 숫자 없이 계정 인증만 하는 곳: 카제나 함장 인증(스킬 포토카드 팩 미션), 니케 앱 설치 인증(스탬프), 아주르 프로밀리아 게임 로그인(프로모 카드팩, 대형 트롤리 가방은 이 미션까지 완료), 뱅드림! 아워 노트 게임 화면 제시(프리 라이브·퍼즐·한정 특전 교환 카드).',
@@ -1872,9 +1870,11 @@ function moveDecode(code){
 }
 function moveSummary(d){
   const on = o => Object.values(o).filter(v => v === true).length;
-  const lv = Object.entries(d['agf-levels']).filter(([k, v]) => k !== 'plan' && v !== '' && v != null && v !== false).length;
+  /* 지금 입력란이 있는 값만 센다 (없앤 입력란의 옛 값과 동선 선택은 빼고) */
+  const lvKeys = LV_INPUTS.map(i => i.k).concat('adult');
+  const lv = Object.entries(d['agf-levels']).filter(([k, v]) => lvKeys.includes(k) && v !== '' && v != null && v !== false).length;
   const b = d['agf-budget'], nb = (isObj(b.q) ? Object.keys(b.q).length : 0) + (isObj(b.x) ? Object.keys(b.x).length : 0) + (b.cap ? 1 : 0);
-  return [['레벨·등급', lv], ['동선 체크', on(d['agf-done'])], ['구매·참여·받을 것 체크', on(d['agf-got'])], ['예산 항목', nb], ['준비물 체크', on(d['agf-prep'])]]
+  return [['레벨·성인 확인', lv], ['동선 체크', on(d['agf-done'])], ['구매·참여·받을 것 체크', on(d['agf-got'])], ['예산 항목', nb], ['준비물 체크', on(d['agf-prep'])]]
     .filter(([, n]) => n).map(([l, n]) => `${l} ${n}개`).join(', ');
 }
 function moveApply(d){
@@ -1938,8 +1938,6 @@ function lvRows(){
     if (r.adult && !LV.adult) return ['part', '신분증 확인', text, `레벨은 충족 (현재 ${v}) · 성인 인증이 함께 필요합니다`];
     return ['ok', '가능', text, `현재 ${v}`];
   });
-  const gp = LV.gp || '';
-  rows.push([gp === 'diamond' ? 'ok' : gp ? 'part' : 'none', gp === 'diamond' ? '가능' : gp ? '대상 아님' : '미입력', `${rtChip('D03')}구글 Play Points 다이아몬드 등급 → <b>구글플레이 아지트 라운지, VIP 전용 기프트</b>`, gp && gp !== 'diamond' ? '다이아몬드 등급만 초대 대상입니다' : '']);
   rows.push([LV.adult ? 'ok' : 'part', LV.adult ? '가능' : '신분증 확인', `${rtChip('A12')}성인 인증 (사진이 있는 신분증, 실물이나 모바일) → <b>브라운더스트2 굿즈 구매와 VIP존</b>`, LV.adult ? '' : '사본이나 캡처 화면은 인정되지 않습니다']);
   rows.push([LV.adult ? 'ok' : 'part', LV.adult ? '가능' : '성인 전용', `${rtChip('A15')}성인 → <b>메이크 드라마 「비밀의 방」 입장 (게임 클리어 시 렌티큘러 카드)</b>`, '확인 방법은 공지에 적혀 있지 않습니다']);
   return rows.map(([st, label, text, sub]) => `<li><span class="st st-${st}">${label}</span><span>${text}${sub ? `<small>${esc(sub)}</small>` : ''}</span></li>`).join('');
@@ -1977,7 +1975,6 @@ function renderRoute(){
   let saved = {};
   try { saved = JSON.parse(localStorage.getItem('agf-prep') || '{}') || {}; } catch (err) { saved = {}; }
   const fields = LV_INPUTS.map(i => `<div class="lv-field"><label for="lv-${i.k}">${chip(i.code)}${esc(i.label)}</label><input type="number" id="lv-${i.k}" data-lv="${i.k}" inputmode="numeric" min="1" max="999" placeholder="숫자 입력" value="${LV[i.k] != null ? esc(LV[i.k]) : ''}"></div>`).join('') +
-    `<div class="lv-field"><label for="lv-gp">${chip('D03')}구글 Play Points 등급</label><select id="lv-gp" data-lv="gp">${[['','선택 안 함'],['bronze','브론즈'],['silver','실버'],['gold','골드'],['platinum','플래티넘'],['diamond','다이아몬드']].map(([v, l]) => `<option value="${v}"${(LV.gp || '') === v ? ' selected' : ''}>${l}</option>`).join('')}</select></div>` +
     `<label class="lv-field lv-check" for="lv-adult"><input type="checkbox" id="lv-adult" data-lv="adult"${LV.adult ? ' checked' : ''}><span>성인이고, 사진이 있는 신분증을 가져갑니다</span></label>`;
   const prio = ROUTE_PRIO.map(([code, name, hurry, timed]) => `<article class="cos-booth"><header>${chip(code)}<h3>${esc(name)}</h3>${hallTag(code)}</header><div class="row"><span class="lbl">서둘러야 하는 것</span><p class="day">${esc(hurry)}</p></div><div class="row"><span class="lbl">시간이 정해진 것</span><p class="day">${esc(timed)}</p></div></article>`).join('');
   const prep = ROUTE_PREP.map(([id, who, what]) => `<li><label for="prep-${id}"><input type="checkbox" id="prep-${id}"${saved['prep-' + id] ? ' checked' : ''}><span><b>${esc(who)}</b>${esc(what)}</span></label></li>`).join('');
@@ -2225,7 +2222,7 @@ show(location.hash.slice(1));
 <script>
 /* 별도 사이트 전용: 오프라인 저장 등록, 사진 미리 받기, 설치 안내, 새 버전 알림, 최신 소식 */
 (() => {
-  const BUILD = '20261129-180910', IMG_MB = 60;
+  const BUILD = '20261129-183147', IMG_MB = 60;
   const IMG_CACHE = 'agf-img-v1', SHELL_CACHE = 'agf-shell-v1';
   const RUN_URL = 'https://github.com/mintconcert721/agf2026-guide/actions/workflows/collect.yml';
   const bar = document.getElementById('pwa');
