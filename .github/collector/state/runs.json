@@ -118,5 +118,100 @@
    "B01"
   ],
   "booths": {}
+ },
+ {
+  "at": "2026-11-30T02:40:38+09:00",
+  "model": "claude-sonnet-5-5",
+  "only": "",
+  "search": true,
+  "cost_usd": 0.8559,
+  "calls": 6,
+  "searches": 12,
+  "fetches": 7,
+  "tokens_in": 336910,
+  "tokens_out": 6212,
+  "new_items": 0,
+  "notion_changed": [],
+  "booths": {
+   "A02": {
+    "urls": 16,
+    "queries": [
+     "실버 팰리스 AGF 2026 부스 굿즈 이벤트",
+     "SilverPalace_KO AGF 2026 실버팰리스",
+     "https://www.inven.co.kr/webzine/news/?news=323870"
+    ],
+    "report": "Inven article is 11-26, before the cutoff. Check search.\nNO_NEW: 기준일(2026-11-28) 이후에 올라온 실버 팰리스 A02 부스 소식을 찾지 못했습니다. 검색에 나온 것은 인벤 기사(2026-11-26) 하나뿐이고, 기준일보다 앞서며 가이드에 이미 있는 내용입니다. 공식 계정(@SilverPalace_KO)의 게시물은 검색으로 확인되지 않았습니다.",
+    "reason": "no_new",
+    "since": "2026-11-28",
+    "status": "no_news",
+    "new": 0
+   },
+   "A11": {
+    "urls": 18,
+    "queries": [
+     "https://page.onstove.com/chaoszeronightmare/kr/view/14606023",
+     "카오스 제로 나이트메어 AGF 2026 부스",
+     "https://www.inven.co.kr/board/party/6553/546",
+     "미래시 보이지 않는 미래 AGF 2026"
+    ],
+    "report": "Results are JSON strings.\nNO_NEW: 기준일(2026-11-28) 이후에 올라온 스마일게이트 A11 부스 공지나 기사를 찾지 못했습니다.\n\n- 검색된 기사와 인벤 팟벤 게시글(https://www.inven.co.kr/board/party/6553/546)은 모두 11월 24일 보도자료 기반입니다. 이미 가이드에 있는 내용입니다.\n- 스토브 공지(https://page.onstove.com/chaoszeronightmare/kr/view/14606023)는 자바스크립트가 있어야 열려서 내용을 읽지 못했습니다.\n- 공식 X 계정은 검색으로 게시물 날짜를 확인하지 못했습니다.\n- 추가 검색(품절, 굿즈, 코스어 일정)은 검색 도구 호출 한도를 넘겨 실행하지 못했습니다.",
+    "reason": "no_new",
+    "since": "2026-11-28",
+    "status": "no_news",
+    "new": 0
+   },
+   "A12": {
+    "urls": 17,
+    "queries": [
+     "브라운더스트2 AGF 2026 부스 굿즈",
+     "브라운더스트2 AGF 코스어 굿즈 현장 구매 수량 변경 공지"
+    ],
+    "report": "NO_NEW: 기준일(2026-11-28) 이후에 올라온 브라운더스트2 A12 부스 공지는 찾지 못했습니다. 검색에 걸린 2026년 기사는 대부분 11-26 전후에 나온 참가 발표입니다. 이 기사들은 크리스마스 타운, 무대, 미니게임, 굿즈 매장, 12-5 개발진 만남 등 가이드에 이미 있는 내용만 다룹니다. 뉴스투온 기사(https://www.newstoon.co.kr/news/articleView.html?idxno=82049)는 검색 결과에 \"2 days ago\"로 표시됐지만 본문에 게재일이 없었고, 새로운 가격, 품절, 시간 변경, 정정 내용도 없었습니다. 공식 계정 @BROWNDUST2_KR의 2026년 게시물도 검색으로는 확인되지 않았습니다. 검색 도구 사용 한도 때문에 검색은 두 번만 할 수 있었습니다.",
+    "reason": "no_new",
+    "since": "2026-11-28",
+    "status": "no_news",
+    "new": 0
+   },
+   "A15": {
+    "urls": 25,
+    "queries": [
+     "위메이드커넥트 AGF 2026 부스 오즈 로스트 소드 메이크 드라마",
+     "로스트 소드 공식 카페 AGF 현장 이벤트 안내",
+     "메이크 드라마 MAD AGF 비밀의 방 현장 이벤트",
+     "http://www.worktoday.co.kr/news/articleView.html?idxno=92864",
+     "https://www.techm.kr/news/articleView.html?idxno=157842"
+    ],
+    "report": "ned as JSON string.\nAll are from ~Oct 28. One more search try for official notices.\nCheck the 3 recent roundup articles.\nNO_NEW: 기준일(2026-11-28) 이후에 올라온 위메이드커넥트 부스 관련 새 공지는 확인하지 못했습니다.\n\n- 위메이드커넥트의 AGF 2026 참가 기사(인벤, 경향게임스 등)는 모두 약 32일 전, 곧 10월 말에 올라왔습니다. 소개, 오즈 첫 공개, 현장 이벤트와 굿즈 전시·판매 내용은 가이드에 이미 있는 것과 같습니다.\n- 로스트 소드 루리웹 공식 공지 두 건은 기준일보다 이릅니다. 하나는 AGF 참가 확정 안내(32일 전), 다른 하나는 초대권 배포 이벤트 안내(17일 전)입니다.\n- 11월 27~30일경에 나온 AGF 종합 기사 3건(워크투데이, 테크M, 아시아타임즈)은 열어서 확인하지 못했습니다. 조회 한도를 넘어 본문을 읽지 못했습니다. 그래서 이 기사들에 위메이드커넥트 부스의 가격·시간·사은품 변경이 있는지는 알 수 없습니다.\n\n가이드에 새 내용을 올릴 만한 근거는 없습니다. 위 종합 기사 3건은 확인이 끝나지 않았습니다.",
+    "reason": "no_new",
+    "since": "2026-11-28",
+    "status": "no_news",
+    "new": 0
+   },
+   "A17": {
+    "urls": 17,
+    "queries": [
+     "니케 AGF 2026 공지 현장 판매 수량 대기",
+     "승리의 여신 니케 AGF 2026 부스 굿즈 이벤트",
+     "https://bbs.ruliweb.com/news/board/320108/read/2297753"
+    ],
+    "report": "Ruliweb 글은 11-27 게재라 기준일 이전입니다. 검색 결과를 확인합니다.\nNO_NEW: 2026-11-28 이후에 올라온 니케 A17 부스 관련 새 공지나 기사를 찾지 못했습니다.\n\n- 루리웹의 니케 AGF 2026 행사 안내(https://bbs.ruliweb.com/news/board/320108/read/2297753)는 2026-11-27 게시글입니다. 기준일 이전이고, 가이드에 이미 있는 내용과 같습니다.\n- 지니뮤직 부스 기사와 학산 부스 기사는 다른 부스 소식입니다. 게시일도 기준일 이전으로 보입니다.\n- 공식 계정 @NIKKE_kr의 글은 검색으로 확인하지 못했습니다.",
+    "reason": "no_new",
+    "since": "2026-11-28",
+    "status": "no_news",
+    "new": 0
+   },
+   "A33": {
+    "urls": 10,
+    "queries": [
+     "https://astraeoratio.plaync.com/ko-kr/conts/agf2026",
+     "아스트라에 오라티오 AGF 2026 부스 굿즈"
+    ],
+    "report": "NO_NEW: 기준일(2026-11-28) 이후에 올라온 새 공지를 확인하지 못했습니다. 공식 AGF 2026 페이지(https://astraeoratio.plaync.com/ko-kr/conts/agf2026)는 열렸지만 본문에서 확인되는 내용이 없었고, 이후 검색은 도구 사용 한도 초과로 진행하지 못했습니다. 따라서 굿즈·증정·일정·코스어에 대한 변경 사항은 확인된 것이 없습니다.",
+    "reason": "no_new",
+    "since": "2026-11-28",
+    "status": "no_news",
+    "new": 0
+   }
+  }
  }
 ]
