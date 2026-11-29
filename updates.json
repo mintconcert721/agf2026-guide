@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-28T19:59:09+09:00",
+ "generated_at": "2026-11-29T16:10:04+09:00",
  "booths": {
   "A17": {
    "items": [],
@@ -175,6 +175,42 @@
     }
    ],
    "checked_at": "2026-11-28T19:59:09+09:00",
+   "status": "ok"
+  },
+  "B01": {
+   "items": [
+    {
+     "id": "c76973a02418",
+     "date": "2026-11-29",
+     "kind": "gift",
+     "summary": "티켓 투어: 웹툰존 미션 완료 시 한정판 캐릭터 티켓 증정, 3개면 휴대용 배터리",
+     "url": "https://broad-fibula-299.notion.site/4101c2ec54b2805ab231cabe4d97da2f",
+     "source": "노션 정리",
+     "via": "notion",
+     "first_seen": "2026-11-29T16:10:04+09:00"
+    },
+    {
+     "id": "9f1e1778f2c8",
+     "date": "2026-11-29",
+     "kind": "gift",
+     "summary": "티켓 6개 모으면 휴대용 배터리와 담요를 함께 증정",
+     "url": "https://broad-fibula-299.notion.site/4101c2ec54b2805ab231cabe4d97da2f",
+     "source": "노션 정리",
+     "via": "notion",
+     "first_seen": "2026-11-29T16:10:04+09:00"
+    },
+    {
+     "id": "7edcb394d838",
+     "date": "2026-11-29",
+     "kind": "notice",
+     "summary": "준비 수량 소진 시 조기 종료 가능, 경품 수령 방법은 현장 안내",
+     "url": "https://broad-fibula-299.notion.site/4101c2ec54b2805ab231cabe4d97da2f",
+     "source": "노션 정리",
+     "via": "notion",
+     "first_seen": "2026-11-29T16:10:04+09:00"
+    }
+   ],
+   "checked_at": "2026-11-29T16:10:04+09:00",
    "status": "ok"
   }
  }
