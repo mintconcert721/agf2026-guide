@@ -353,6 +353,26 @@ main .wrap{padding-block:20px 48px}
 .mine-apply .fine{margin:0;flex:1 1 240px}
 .cos-group > .mine-msg{margin:0;color:var(--ok);font-size:13px}
 .mine-msg:empty{display:none}
+/* 동선 고르기 스위치와 굿즈 먼저 탭 */
+.plan-sw{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.plan-sw .seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--surface)}
+.plan-sw button{background:none;border:0;color:var(--muted);font:inherit;font-size:13px;line-height:1.4;padding:7px 13px;cursor:pointer}
+.plan-sw button + button{border-left:1px solid var(--line)}
+.plan-sw button[aria-pressed="true"]{background:var(--band);color:var(--band-ink);font-weight:700}
+.step p.why{font-size:13px;color:var(--muted)}
+.step p.why .lbl{margin-right:6px}
+.gn-cols{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.gn{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:grid;gap:6px;align-content:start;min-width:0}
+.gn h3{margin:0;font-size:15px;font-weight:700}
+.gn .plain{padding-left:16px}
+.src-tag{font-size:12px;color:var(--muted);white-space:nowrap;text-underline-offset:2px}
+.cmp-wrap{max-width:760px;overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.cmp{width:100%;border-collapse:collapse;font-size:13px;line-height:1.4}
+.cmp th,.cmp td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.cmp tr:last-child th,.cmp tr:last-child td{border-bottom:0}
+.cmp thead th{font-size:12px;color:var(--muted);font-weight:700;white-space:nowrap}
+.cmp tbody th{font-weight:700}
+.cmp td{font-variant-numeric:tabular-nums}
 
 /* 최신 소식 (별도 사이트에서만 채워짐) */
 .site-link a{color:var(--band-ink);font-weight:500;text-underline-offset:3px}
@@ -463,6 +483,7 @@ body{margin:0}
     <button class="tab" role="tab" id="tab-cosplay" aria-controls="view-cosplay" data-view="cosplay">12/4 코스어<span class="n" id="n-cos"></span></button>
     <button class="tab" role="tab" id="tab-official" aria-controls="view-official" data-view="official">공식 굿즈·무대</button>
     <button class="tab" role="tab" id="tab-route" aria-controls="view-route" data-view="route">내 동선</button>
+    <button class="tab" role="tab" id="tab-goods" aria-controls="view-goods" data-view="goods">굿즈 먼저</button>
     <button class="tab" role="tab" id="tab-budget" aria-controls="view-budget" data-view="budget">예산</button>
     <button class="tab" role="tab" id="tab-trend" aria-controls="view-trend" data-view="trend">커뮤니티 반응</button>
   </div>
@@ -503,6 +524,10 @@ body{margin:0}
 
     <section class="view" id="view-route" role="tabpanel" aria-labelledby="tab-route" hidden>
       <div class="view" id="route"></div>
+    </section>
+
+    <section class="view" id="view-goods" role="tabpanel" aria-labelledby="tab-goods" hidden>
+      <div class="view" id="goods"></div>
     </section>
 
     <section class="view" id="view-budget" role="tabpanel" aria-labelledby="tab-budget" hidden>
@@ -980,7 +1005,7 @@ const IMGS = {"A01":{"t":"A01. viviON","c":["img/A01/cover.webp",640,164],"i":[[
 const ROUTE_MAP = [[1,4,'A17'],[2,3,'A02'],[3,3,'A33'],[4,3,'A16'],[5,3,'A15'],[6,2,'A31'],[7,1,'A12'],[8,1,'A11']]; /* [순서, 홀, 부스] */
 const ROUTE_STEPS = [
   {t:'08:00', code:'', title:'검표 줄 서기', body:'검표는 08:00부터입니다. 패스트 티켓끼리도 선착순이라 일찍 설수록 09:30 입장 순서가 빨라집니다.'},
-  {t:'09:30', code:'A17', key:true, title:'니케 굿즈샵부터', body:'들어가자마자 4홀 니케 굿즈샵 줄에 섭니다. 굿즈 수량이 날짜별로 정해져 있어서 다 팔리면 굿즈샵이 일찍 닫습니다. 09:50 웰컴 오프닝과 10:20 코스프레 쇼는 줄에서 봅니다.',
+  {id:'nikke-buy', t:'09:30', code:'A17', key:true, title:'니케 굿즈샵부터', body:'들어가자마자 4홀 니케 굿즈샵 줄에 섭니다. 굿즈 수량이 날짜별로 정해져 있어서 다 팔리면 굿즈샵이 일찍 닫습니다. 09:50 웰컴 오프닝과 10:20 코스프레 쇼는 줄에서 봅니다.',
     buy:[
       {l:'2026 AGF 갓데스 패키지', p:84000, q:1, d:'폴라로이드 4종·액자형 디오라마·2027 달력·렌티큘러 미니 포스터', g:'nikke', i:'2026 AGF 갓데스 패키지'},
       {l:'랜덤 홀로그램 캔뱃지: 2026 AGF', p:6000, q:1, d:'11종 중 랜덤', g:'nikke', i:'랜덤 홀로그램 캔뱃지 (11종)'},
@@ -990,17 +1015,17 @@ const ROUTE_STEPS = [
       {l:'목단 - 화중지향 부채', p:19000, q:1, g:'nikke', i:'목단 - 화중지향 부채'},
     ],
     perk:'구매 금액 특전은 공지되지 않았습니다. 일반 상품은 옵션별 5개까지, 랜덤 상품은 제한 없이 살 수 있습니다.'},
-  {t:'10:30', code:'A17', title:'니케 스탬프와 돌림판', body:'스탬프는 앱 설치 인증·공식 채널 구독·부스 사진 SNS 업로드 3개입니다. 돌림판은 1인 하루 1회이고, 그날 경품이 떨어지면 끝납니다. 럭키 드로우 티켓은 13:10 1차 추첨 전에 냅니다.',
+  {id:'nikke-stamp', t:'10:30', code:'A17', title:'니케 스탬프와 돌림판', body:'스탬프는 앱 설치 인증·공식 채널 구독·부스 사진 SNS 업로드 3개입니다. 돌림판은 1인 하루 1회이고, 그날 경품이 떨어지면 끝납니다. 럭키 드로우 티켓은 13:10 1차 추첨 전에 냅니다.',
     join:[
       {l:'스탬프 3개 → 돌림판 1회 (AGF 캔뱃지·아크릴 스탠드·4주년 금속 메달 중 1)'},
       {l:'럭키 드로우 티켓 제출 (13:10 추첨 전)'},
     ]},
-  {t:'10:50', code:'A02', title:'실버 팰리스 웰컴 키트', body:'웰컴 키트만 받고 바로 옆 아스오라로 갑니다. 줄이 길면 14:20 메이크 드라마에 갈 때 받습니다. 웰컴 키트는 아스오라가 아니라 이 부스에서 방문객 전원에게 줍니다.',
+  {id:'sp', t:'10:50', code:'A02', title:'실버 팰리스 웰컴 키트', body:'웰컴 키트만 받고 바로 옆 아스오라로 갑니다. 줄이 길면 14:20 메이크 드라마에 갈 때 받습니다. 웰컴 키트는 아스오라가 아니라 이 부스에서 방문객 전원에게 줍니다.',
     join:[
       {l:'방문 → 웰컴 키트', must:true},
       {l:'스토어 사전예약 인증 → 수사 폴더 + 핫팩'},
     ]},
-  {t:'11:05', code:'A33', title:'아스오라 스탬프 6개와 카트', body:'방문 노벨티 → 상영 회차·예약 확인 → SNS ①②③ → 굿즈샵 → 클랜 퀴즈 ⑥⑦ → 상영회 ⑤나 시연 ④ 중 하나 → 부스 앞쪽 경품지급처 순서입니다. 미션은 7종이지만 보상은 스탬프 6개에서 끝납니다. 상영은 1관 10:00, 2관 10:40, 3관 10:10부터 회차가 돕니다.',
+  {id:'ao', t:'11:05', code:'A33', title:'아스오라 스탬프 6개와 카트', body:'방문 노벨티 → 상영 회차·예약 확인 → SNS ①②③ → 굿즈샵 → 클랜 퀴즈 ⑥⑦ → 상영회 ⑤나 시연 ④ 중 하나 → 부스 앞쪽 경품지급처 순서입니다. 미션은 7종이지만 보상은 스탬프 6개에서 끝납니다. 상영은 1관 10:00, 2관 10:40, 3관 10:10부터 회차가 돕니다.',
     buy:[
       {l:'티저 아트북', p:25000, q:1, g:'ao', i:'티저 아트북'},
       {l:'미니 아크릴 블록', p:6000, q:1, g:'ao', i:'미니 아크릴 블록'},
@@ -1010,21 +1035,21 @@ const ROUTE_STEPS = [
       {l:'방문 → 핫팩·호외신문 (소진 시 종료)'},
       {l:'스탬프 6개 → 키링·렌티큘러 카드 (랜덤)·스트링 백·인형 키링 + 명함 케이스 + 영지관리회 폴딩 카트', must:true},
     ]},
-  {t:'12:55', code:'A17', title:'니케 럭키 드로우 1차', body:'13:10 추첨에 맞춰 4홀로 돌아갑니다. 당첨되면 스태프에게 탑승권을 받고 적힌 회차에 탑니다 (1회차 13:30~13:50, 2회차 14:50~15:30). 아스오라를 다 못 끝냈으면 추첨 뒤에 이어서 합니다.',
+  {id:'nikke-draw', t:'12:55', code:'A17', title:'니케 럭키 드로우 1차', body:'13:10 추첨에 맞춰 4홀로 돌아갑니다. 당첨되면 스태프에게 탑승권을 받고 적힌 회차에 탑니다 (1회차 13:30~13:50, 2회차 14:50~15:30). 아스오라를 다 못 끝냈으면 추첨 뒤에 이어서 합니다.',
     join:[
       {l:'13:10 추첨 → 당첨되면 승리의 날개호 탑승 (니케들과 포토 타임)'},
     ]},
-  {t:'13:25', code:'A16', title:'아주르 프로밀리아 스탬프 랠리', body:'부스에 있는 QR 코드로 참여합니다. 미션마다 인게임 쿠폰·팝콘·아크릴 키링·L홀더를 주고, 추가 미션은 프로모 카드팩과 배추닭 미니풍선입니다. 트롤리 가방은 날마다 수량이 정해져 있습니다.',
+  {id:'azur', t:'13:25', code:'A16', title:'아주르 프로밀리아 스탬프 랠리', body:'부스에 있는 QR 코드로 참여합니다. 미션마다 인게임 쿠폰·팝콘·아크릴 키링·L홀더를 주고, 추가 미션은 프로모 카드팩과 배추닭 미니풍선입니다. 트롤리 가방은 날마다 수량이 정해져 있습니다.',
     join:[
       {l:'랠리 4종 (로그인·SNS 구독·철갑 구르미 볼링·노노의 파워 해머) → 아비 원형 가방'},
       {l:'추가 미션 2종 (게임 로그인·SNS 업로드)까지 → 대형 트롤리 가방 (매일 한정)'},
     ]},
-  {t:'14:20', code:'A15', title:'메이크 드라마 「비밀의 방」', body:'성인 전용 공간이라 신분증을 챙기고, 안에서는 촬영이 제한됩니다. 아주르가 늦게 끝나 14:30을 넘겼으면 이 단계를 17:30으로 미루고 2홀로 갑니다.',
+  {id:'md', t:'14:20', code:'A15', title:'메이크 드라마 「비밀의 방」', body:'성인 전용 공간이라 신분증을 챙기고, 안에서는 촬영이 제한됩니다. 아주르가 늦게 끝나 14:30을 넘겼으면 이 단계를 17:30으로 미루고 2홀로 갑니다.',
     join:[
       {l:'「비밀의 방」 게임 클리어 → 렌티큘러 카드', must:true},
       {l:'SNS 팔로우 → 0.5주년 기념 쿠폰 · 설문조사 → A6 스티커'},
     ]},
-  {t:'14:50', code:'A31', title:'러브 딜리버리 한정판', body:'1홀이나 2홀에서 쭉 들어가면 나옵니다. 한정판은 1인 2개까지이고 가격은 공개되지 않았습니다. 사인지 당첨상은 날마다 아침에 채웁니다.',
+  {id:'ld', t:'14:50', code:'A31', title:'러브 딜리버리 한정판', body:'1홀이나 2홀에서 쭉 들어가면 나옵니다. 한정판은 1인 2개까지이고 가격은 공개되지 않았습니다. 사인지 당첨상은 날마다 아침에 채웁니다.',
     buy:[
       {l:'주희 애프터 스토리 Limited Edition', p:null, q:1, d:'A5 설정자료집 포함 · 게임코드 BOX·홀로그램 아크릴 스탠드·극세사 무릎담요·A5 빅엽서 20장·투명 포토카드 3종'},
     ],
@@ -1033,7 +1058,7 @@ const ROUTE_STEPS = [
       {l:'코멧소프트 유튜브 구독 화면 → SD 스티커 (주희·라떼·승아)'},
       {l:'방문 → STOVE 할인 쿠폰 3종'},
     ]},
-  {t:'15:20', code:'A12', title:'브라운더스트2 굿즈', body:'SNS 구독 인증 → 2027 달력을 받고 크리스마스 타운 입장 → 키오스크 주문 → 픽업존 순서입니다. 사진이 있는 신분증(실물·모바일, 캡처 불가)이 있어야 살 수 있습니다. 업적 Lv.50 이상이면 VIP존 선물도 받습니다.',
+  {id:'bd2', t:'15:20', code:'A12', title:'브라운더스트2 굿즈', body:'SNS 구독 인증 → 2027 달력을 받고 크리스마스 타운 입장 → 키오스크 주문 → 픽업존 순서입니다. 사진이 있는 신분증(실물·모바일, 캡처 불가)이 있어야 살 수 있습니다. 업적 Lv.50 이상이면 VIP존 선물도 받습니다.',
     buy:[
       {l:'티켓 바인더 북', p:20000, q:1, g:'bd2', i:'티켓 바인더 북'},
       {l:'홀로그램 트레이딩 티켓', p:6000, q:1, d:'9종 랜덤 · 5장이면 바인더 북과 합쳐 정확히 5만 원', g:'bd2', i:'홀로그램 트레이딩 티켓 (랜덤)'},
@@ -1042,7 +1067,7 @@ const ROUTE_STEPS = [
     join:[
       {l:'공식 SNS 1곳 구독·팔로우 인증 → 2027 달력 + 크리스마스 타운 입장'},
     ]},
-  {t:'16:20', code:'A11', title:'카오스 제로 나이트메어', body:'미션을 하고 스킬 포토카드 팩을 받습니다. 17:00에 OX 퀴즈와 24K 골드카드 럭키드로우가 있습니다. 핫피(함장 Lv.55 이상, 하루 150장)는 이 시간이면 남아 있기 어렵습니다.',
+  {id:'czn', t:'16:20', code:'A11', title:'카오스 제로 나이트메어', body:'미션을 하고 스킬 포토카드 팩을 받습니다. 17:00에 OX 퀴즈와 24K 골드카드 럭키드로우가 있습니다. 핫피(함장 Lv.55 이상, 하루 150장)는 이 시간이면 남아 있기 어렵습니다.',
     join:[
       {l:'함장 인증·SNS 팔로우·다이스 배틀 등 미션 → 스킬 포토카드 팩 (5매 랜덤)'},
       {l:'17:00 OX 퀴즈와 24K 골드카드 럭키드로우'},
@@ -1227,6 +1252,115 @@ const ROUTE_UNK = [
   '13:10 니케 추첨에서 당첨됐을 때 현장에 있어야 하는지는 공지에 없습니다. 이 동선은 현장에 있는 쪽으로 잡았습니다.',
   '메이크 드라마 「비밀의 방」에 걸리는 시간과 운영 시간은 공지에 없습니다.',
   '이동·대기 시간은 추정입니다 (같은 홀 안 5분, 1홀↔4홀은 붐빌 때 10분 안팎).',
+];
+/* 굿즈 먼저 동선: 패스트 30분을 니케 굿즈샵에 쓰고 살 것 4곳을 먼저 돈 뒤, 필수 참여를 오후에 몰아서 한다 (시각은 작년 AGF 2025 후기 기준 추정)
+   buy·join 줄은 우선순위 동선(ROUTE_STEPS)의 같은 줄을 그대로 가리켜서 어느 탭에서 체크해도 같이 바뀐다. why = 판단 근거 */
+const routeStepById = id => ROUTE_STEPS.find(s => s.id === id) || {};
+const planLines = (id, kind, idx) => { const a = routeStepById(id)[kind] || []; return idx ? idx.map(i => a[i]).filter(Boolean) : a; };
+const GOODS_MAP = [[1,4,'A17'],[2,3,'A33'],[3,2,'A31'],[4,1,'A12'],[5,1,'A11'],[6,3,'A02'],[7,3,'A15'],[8,3,'A16']]; /* [처음 들르는 순서, 홀, 부스] */
+const GOODS_STEPS = [
+  {t:'07:00', code:'', title:'검표 줄 (패스트)', body:'검표는 08:00부터지만 그 전에 줄이 생깁니다. 패스트끼리도 선착순이라 앞쪽 100명 안을 노립니다. 방한을 단단히 하고, 화장실은 줄 서기 전에 해결합니다.',
+    why:'작년에 패스트 1,000명 안에 들고도 앞에 100~200명이 있던 사람은 원하던 니케 굿즈를 못 샀습니다. 첫날 오전 8시 기온은 영하 10도였습니다.'},
+  {t:'09:30', code:'A17', key:true, title:'니케 굿즈샵부터', body:'들어가자마자 4홀 니케 굿즈샵 줄로 갑니다. 부스 줄과 굿즈샵 줄이 따로일 수 있으니 표지판을 확인하고, 계산대에서는 오르골·갓데스 패키지부터 말합니다. 줄 마감이나 품절 안내가 나오면 바로 다음 부스로 넘어갑니다.',
+    why:'작년에는 09:30 입장과 함께 사람들이 니케로 달려갔고, 가장 인기 있던 굿즈가 가장 먼저 팔렸습니다. 날짜별 수량이 다 팔리면 굿즈샵이 일찍 닫습니다.',
+    buy: planLines('nikke-buy', 'buy'), perk: routeStepById('nikke-buy').perk},
+  {t:'10:40', code:'A33', title:'아스오라 굿즈샵', body:'굿즈샵에서 두 가지를 삽니다. 줄이 없으면 입구에서 핫팩과 호외신문도 받습니다. 스탬프와 카트는 오후에 합니다.',
+    why:'품목마다 1인 2개 제한이 있어 수요를 크게 본 것으로 보입니다. 굿즈 줄은 비교할 작년 사례가 없습니다.',
+    buy: planLines('ao', 'buy'), perk: routeStepById('ao').perk, join: planLines('ao', 'join', [0])},
+  {t:'11:30', code:'A31', title:'러브 딜리버리 한정판 먼저', body:'한정판을 사고 랜덤 뽑기를 합니다. 같은 자리에서 유튜브 구독 스티커와 방문 쿠폰도 받습니다.',
+    why:'사인지 당첨상은 날마다 아침에 채우므로 이른 시간이 유리합니다. 한정판은 나중에 대원샵 온라인으로도 팝니다.',
+    buy: planLines('ld', 'buy'), perk: routeStepById('ld').perk, join: planLines('ld', 'join')},
+  {t:'12:00', code:'A12', title:'브라운더스트2 키오스크', body:'입구에서 SNS 인증을 하고 2027 달력을 받아 들어간 뒤, 키오스크로 주문하고 픽업존에서 받습니다. 사진이 있는 신분증(실물·모바일)이 있어야 합니다. 줄이 2시간 넘게 남아 보이면 빠져나와 오후 필수부터 하고 16:00 이후에 다시 섭니다.',
+    why:'작년 후기에 07:30에 줄 서서 10:15에 들어가 키오스크에 오후 1시에 닿았다는 글이 있습니다 (원문이 막혀 검색 요약으로만 확인).',
+    buy: planLines('bd2', 'buy'), perk: routeStepById('bd2').perk, join: planLines('bd2', 'join')},
+  {t:'15:00', code:'A11', title:'카제나 스킬 포토카드 팩', body:'브더2 바로 옆이라 15분만 씁니다. 미션을 하고 스킬 포토카드 팩을 받습니다.',
+    why:'굿즈를 다 산 오후에는 필수 3개가 먼저라, 같은 홀에 있을 때만 들릅니다.',
+    join: planLines('czn', 'join', [0])},
+  {t:'15:20', code:'A02', title:'실버 팰리스 웰컴 키트', body:'웰컴 키트를 받고 바로 옆 아스오라로 갑니다.',
+    why:'방문객 전원 증정이지만 수량 표기가 없어서 오후 첫 순서로 받습니다.',
+    join: planLines('sp', 'join')},
+  {t:'15:35', code:'A33', title:'아스오라 스탬프 6개와 카트', body:'SNS 3개 + 클랜 퀴즈 2개 + 상영이나 시연 1개로 스탬프 6개를 채우고, 부스 앞쪽 경품지급처에서 받습니다. 상영 마지막 회차는 2관 16:20, 3관 16:50, 1관 17:05입니다.',
+    why:'카트는 스탬프 6개면 받습니다. 상영 회차가 17:05까지 있어 오후에도 맞출 수 있습니다.',
+    join: planLines('ao', 'join', [1])},
+  {t:'16:50', code:'A15', title:'메이크 드라마 「비밀의 방」', body:'성인 전용 공간이라 신분증을 챙기고, 안에서는 촬영이 제한됩니다.',
+    why:'정해진 시간이 없는 이벤트라 오후 뒤쪽에 둡니다.',
+    join: planLines('md', 'join')},
+  {t:'17:20', code:'A17', title:'니케 스탬프와 돌림판 (남아 있으면)', body:'스탬프 3개를 채우고 돌림판을 돌립니다. 그날 경품이 떨어졌으면 끝난 것입니다.',
+    why:'돌림판 경품은 날짜별 수량이라 늦을수록 남아 있기 어렵습니다. 13:10 추첨은 이 동선으로는 못 합니다.',
+    join: planLines('nikke-stamp', 'join', [0])},
+  {t:'17:40', code:'A16', title:'아주르 랠리 (시간이 남으면)', body:'부스 QR 코드로 랠리 4종을 하면 아비 원형 가방을 받습니다. 행사는 18:00에 끝납니다.',
+    why:'트롤리 가방은 매일 한정이라 이 시간에는 남아 있기 어렵습니다.',
+    join: planLines('azur', 'join', [0])},
+];
+const GOODS_LEAD = '패스트로 들어가 <b>4홀 니케 → 2~3홀 아스오라 → 2홀 러브 딜리버리 → 1홀 브더2</b> 순서로 살 것부터 사고, 필수 3개는 오후에 몰아서 합니다. 굿즈는 14:30~15:00쯤 끝날 것으로 봅니다. 대신 니케 13:10 추첨은 못 하고, 돌림판은 남아 있을 때만, 아주르 트롤리 가방은 사실상 포기입니다.';
+const GOODS_ALT = [
+  '브더2 줄이 2시간 넘게 남아 보이면 → 빠져나와 오후 필수 3개를 먼저 하고 16:00 이후에 다시 섭니다. 작년에 마감 2시간 전쯤 한산해진 부스가 있었지만, 그사이 품절될 위험이 있습니다.',
+  '브더2 굿즈가 가장 걱정되면 → 니케 다음에 바로 1홀 브더2로 가고, 2홀 → 2~3홀 순서로 돕니다. 그만큼 아스오라 굿즈가 늦어집니다.',
+  '동행이 있으면 → 09:30에 한 명은 니케, 한 명은 브더2 줄로 나눠 섭니다. 오전이 2시간 넘게 줄어듭니다.',
+  '니케 굿즈샵이 줄 마감이나 품절 안내를 하면 → 다른 부스 굿즈로 바로 넘어가고, 니케는 오후 돌림판 때 다시 봅니다.',
+];
+/* 작년 근거: [본문, 출처 번호] · 출처: [이름, 주소, 짧은 표시] */
+const GOODS_SRC = [
+  ['게임메카 · 니케 AGF 2025 현장 (2025-12-05)', 'https://www.gamemeca.com/en/view.php?gid=1768838', '게임메카'],
+  ['AGF 마이너 갤러리 · 올해 AGF 개인적인 정리 (2025-12-07)', 'https://gall.dcinside.com/mgallery/board/view/?id=agf&no=48092', '갤러리 후기'],
+  ['뉴스토마토 · 몸집 키운 AGF…운영 역량 시험대 (2026-11-09)', 'https://newstomato.com/ReadNews.aspx?no=1319758', '뉴스토마토'],
+  ['펨코 · agf 본인이 경험한 팁 (2025-10-15)', 'https://www.fmkorea.com/9031542548', '펨코'],
+  ['아카라이브 브더2 채널 · AGF 2025 후기 (원문 차단, 검색 요약만 확인)', 'https://arca.live/b/browndust2/155891148', '아카라이브'],
+  ['아카라이브 브더2 채널 · AGF2025 후기와 팁 (원문 차단, 검색 요약만 확인)', 'https://arca.live/b/browndust2/155891872', '아카라이브'],
+];
+const GOODS_NOTES = [
+  {h:'입장', items:[
+    ['09:30에 얼리 티켓 입장이 시작되자 사람들이 4홀 니케 부스로 달려갔고, 니케 줄은 09:30부터 생겼습니다.', 0],
+    ['패스트 티켓은 하루 1,000장이었고, 패스트 평균 입장 시간은 2024년 약 8분에서 약 1분으로 줄었습니다.', 2],
+    ['첫날 오전 8시 킨텍스 근처 기온은 영하 10도였습니다.', 0],
+  ]},
+  {h:'니케', items:[
+    ['가장 인기 있던 자개 도로롱이 가장 먼저 품절됐습니다. 시각은 적혀 있지 않습니다.', 0],
+    ['패스트로 1,000명 안에 들었는데도 앞에 100~200명이 있어 원하던 니케 굿즈를 이틀 모두 못 샀다는 후기가 있습니다. 대량으로 들어온 다른 굿즈는 남았습니다.', 1],
+    ['오전 10시에 니케는 「4시간 뒤 입장 가능」이었다는 후기도 있습니다. 부스 줄인지 굿즈샵 줄인지는 적혀 있지 않습니다.', 1],
+    ['니케 구역은 옆 부스와 줄이 겹쳐 병목이 생겼다는 후기가 있습니다.', 1],
+  ]},
+  {h:'브라운더스트2', items:[
+    ['07:30에 줄을 서서 10:15쯤 들어갔는데, 굿즈 키오스크에 닿은 건 오후 1시였다는 후기가 있습니다.', 4],
+    ['3시간 30분 줄을 섰다는 후기와, 인포데스크에서 업적과 가방을 먼저 확인한 다음 굿즈로 가라는 팁이 있습니다.', 5],
+  ]},
+  {h:'그 밖', items:[
+    ['굿즈 수량이 적어 빨리 팔린 부스(페그오)가 있었고, 증정 가방이 일찍 떨어진 부스(스타세이비어, NC 등)가 여럿이었습니다.', 1],
+    ['마감 2시간 전쯤에는 한산해진 부스가 있었습니다.', 1],
+    ['화장실은 늘 만석이라 제2전시장 식당가 쪽이 덜 붐빕니다. SNS 인증 미션이 많아 부계정을 준비하라는 팁이 있습니다.', 3],
+  ]},
+  {h:'올해 달라진 점', items:[
+    ['패스트 티켓은 하루 1,000장 그대로이고, 검표 인력을 늘리고 입장 동선과 검표 방식을 바꿀 예정입니다. 세부 내용은 행사 전에 공식 사이트와 SNS에 공지합니다.', 2],
+    ['작년 대기 공간이던 5A홀이 올해는 전시장이라 대기 공간이 줄었습니다.', 2],
+  ]},
+];
+const GOODS_COMPARE = [
+  ['니케 굿즈', '09:30', '09:30 (같음)'],
+  ['아스오라 굿즈', '11:05', '10:40'],
+  ['러브 딜리버리 한정판', '14:50', '11:30'],
+  ['브더2 굿즈', '15:20', '12:00'],
+  ['니케 돌림판 · 13:10 추첨', '10:30 · 13:10', '17:20 (남아 있으면) · 못 함'],
+  ['실버 팰리스 웰컴 키트', '10:50', '15:20'],
+  ['아스오라 카트', '11:05~12:55', '15:35~16:50'],
+  ['아주르 트롤리 가방', '13:25 시도', '사실상 포기'],
+  ['메이크 드라마 렌티큘러', '14:20', '16:50'],
+];
+/* [저장 번호, 대상, 할 일] · 체크는 내 동선 탭의 준비물과 같은 곳(agf-prep)에 prep-번호로 저장 */
+const GOODS_CHECK = [
+  [20,'신분증','실물이나 모바일, 사본·캡처 불가 · 브더2 구매와 메이크 드라마 「비밀의 방」'],
+  [21,'결제','결제 수단 공지가 없어 카드와 비상용 현금 · 굿즈 합계 260,000원 + 러브 딜리버리 한정판'],
+  [22,'짐','카트는 오후에야 받으니 니케 패키지 박스들을 담을 큰 가방'],
+  [23,'방한·물·보조배터리','작년 첫날 오전 영하 10도 · 인증 화면을 자주 띄움'],
+  [24,'화장실','검표 줄에 서기 전에 해결 · 안에서는 제2전시장 식당가 쪽이 덜 붐빔'],
+];
+const GOODS_UNK = [
+  '올해 패스트 입구 위치와 검표 줄이 생기는 곳은 행사 전에 공식 안내가 나올 예정입니다.',
+  '작년 패스트 줄이 몇 시부터 생겼는지는 찾지 못해서 07:00은 추정입니다.',
+  '니케 굿즈샵이 부스 줄과 따로인지, 번호표나 대기 등록이 있는지 공지되지 않았습니다.',
+  '각 굿즈의 날짜별 수량과 결제 수단은 공지되지 않았습니다.',
+  '아스오라 굿즈샵 줄은 출시 전 신작이라 비교할 작년 사례가 없습니다.',
+  '브더2 키오스크 줄은 작년 후기 원문이 막혀 검색 요약으로만 확인했습니다.',
+  '이동 시간은 추정입니다 (같은 홀 안 5분, 1홀↔4홀은 붐빌 때 10분 안팎).',
 ];
 
 const CAT = {A:'게임',B:'애니메이션',C:'굿즈·출판',D:'기타',R:'휴게·식음'};
@@ -1424,7 +1558,18 @@ try { DONE = JSON.parse(localStorage.getItem('agf-done') || '{}') || {}; GOT = J
 const stepKey = s => s.t + ' ' + s.title;
 const inTxt = left => left <= 0 ? '지금' : left < 60 ? left + '분 뒤' : Math.floor(left / 60) + '시간' + (left % 60 ? ' ' + (left % 60) + '분' : '') + ' 뒤';
 const saveLive = () => { try { localStorage.setItem('agf-done', JSON.stringify(DONE)); localStorage.setItem('agf-got', JSON.stringify(GOT)); } catch (err) {} };
-const routeSteps = () => ROUTE_STEPS;
+/* 현장 카드가 따를 동선: 'prio' 우선순위 동선 / 'goods' 굿즈 먼저. 고른 값은 레벨과 같은 곳(LV.plan)에 저장되어 입력 옮기기에도 담긴다 */
+const planId = () => LV.plan === 'goods' ? 'goods' : 'prio';
+const routeSteps = () => planId() === 'goods' ? GOODS_STEPS : ROUTE_STEPS;
+const routeMap = () => planId() === 'goods' ? GOODS_MAP : ROUTE_MAP;
+const hallMap = map => [1,2,3,4,5].map(h => `<div class="rt-hall"><span class="h">${h}홀</span>${map.filter(s => s[1] === h).map(s => `<span class="rt-stop"><span class="rt-ord">${s[0]}</span>${rtChip(s[2])}</span>`).join('')}</div>`).join('');
+const planSwitch = () => `<div class="plan-sw" role="group" aria-label="현장 카드가 따를 동선"><span class="lbl">현장 카드가 따를 동선</span><span class="seg">${[['prio', '우선순위 동선'], ['goods', '굿즈 먼저']].map(([k, l]) => `<button type="button" data-plan-set="${k}" aria-pressed="${planId() === k}">${l}</button>`).join('')}</span></div>`;
+function setPlan(p){
+  LV.plan = p === 'goods' ? 'goods' : 'prio';
+  try { localStorage.setItem(LV_KEY, JSON.stringify(LV)); } catch (err) {}
+  document.querySelectorAll('[data-plan-set]').forEach(b => b.setAttribute('aria-pressed', String(b.getAttribute('data-plan-set') === planId())));
+  updateRoute(); updateLive();
+}
 /* 그 부스의 살 것이 동선 단계에 들어 있는지 (있으면 현장 카드에서 예산 탭 목록을 겹쳐 보이지 않는다) */
 const planBuys = code => !!code && ROUTE_STEPS.some(s => s.code === code && s.buy && s.buy.length);
 
@@ -1506,12 +1651,13 @@ function planStats(){
   return r;
 }
 function updateMine(){
-  const el = document.getElementById('mine');
-  if (!el) return;
+  const els = ['mine', 'mine-g'].map(id => document.getElementById(id)).filter(Boolean);
+  if (!els.length) return;
   const r = planStats();
-  el.innerHTML = `<div class="mine-c"><span class="lbl">구매</span><b>${r.buyDone}/${r.buy}</b><small>${won(r.wonDone)} / ${won(r.won)}${r.unk ? ` + 가격 미공개 ${r.unk}개` : ''}</small></div>` +
+  const html = `<div class="mine-c"><span class="lbl">구매</span><b>${r.buyDone}/${r.buy}</b><small>${won(r.wonDone)} / ${won(r.won)}${r.unk ? ` + 가격 미공개 ${r.unk}개` : ''}</small></div>` +
     `<div class="mine-c"><span class="lbl">참여</span><b>${r.joinDone}/${r.join}</b><small>필수 ${r.mustDone}/${r.must}</small></div>` +
     `<button type="button" class="pbtn" data-view="budget">예산 탭에서 보기</button>`;
+  els.forEach(el => { el.innerHTML = html; });
 }
 /* 예산 탭의 「내 구매 목록 넣기」: 동선의 살 것 수량을 계산기에 넣는다. 다른 품목의 수량은 그대로 둔다 */
 function applyMine(){
@@ -1532,6 +1678,7 @@ function onLiveClick(e){
   const t = e.target.closest('button');
   if (!t) return;
   if (t.classList.contains('live-done')) { DONE[t.dataset.done] = true; saveLive(); updateLive(); }
+  else if (t.dataset && t.dataset.planSet) setPlan(t.dataset.planSet);
   else if (t.id === 'live-reset') { liveOverride = null; const i = document.getElementById('live-time'); if (i) i.value = ''; updateLive(); }
 }
 function onLiveChange(e){
@@ -1725,7 +1872,7 @@ function moveDecode(code){
 }
 function moveSummary(d){
   const on = o => Object.values(o).filter(v => v === true).length;
-  const lv = Object.values(d['agf-levels']).filter(v => v !== '' && v != null && v !== false).length;
+  const lv = Object.entries(d['agf-levels']).filter(([k, v]) => k !== 'plan' && v !== '' && v != null && v !== false).length;
   const b = d['agf-budget'], nb = (isObj(b.q) ? Object.keys(b.q).length : 0) + (isObj(b.x) ? Object.keys(b.x).length : 0) + (b.cap ? 1 : 0);
   return [['레벨·등급', lv], ['동선 체크', on(d['agf-done'])], ['구매·참여·받을 것 체크', on(d['agf-got'])], ['예산 항목', nb], ['준비물 체크', on(d['agf-prep'])]]
     .filter(([, n]) => n).map(([l, n]) => `${l} ${n}개`).join(', ');
@@ -1737,7 +1884,7 @@ function moveApply(d){
   GOT = d['agf-got'];
   const b = d['agf-budget'];
   BG = {q: isObj(b.q) ? b.q : {}, x: isObj(b.x) ? b.x : {}, cap: b.cap || ''};
-  renderRoute(); renderBudget();
+  renderRoute(); renderGoods(); renderBudget();
 }
 function moveMsg(text, err){
   const m = document.getElementById('mv-msg');
@@ -1799,21 +1946,23 @@ function lvRows(){
 }
 
 function updateRoute(){
-  const czn = lvNum('czn'), steps = ROUTE_STEPS;
-  document.getElementById('rt-lead').innerHTML = '09:30에 들어가 <b>4홀 니케 → 3홀 → 2홀 → 1홀</b> 순서로 돕니다. 우선순위는 ① 니케 ② 실버 팰리스·카제나·아스오라·아주르 ③ 브더2 ④ 메이크 드라마이고, 러브 딜리버리는 살 것이 있어 넣었습니다. 단계마다 살 것(구매)과 할 것(참여)을 체크할 수 있습니다.';
+  const czn = lvNum('czn'), goods = planId() === 'goods', steps = routeSteps();
+  document.getElementById('rt-lead').innerHTML = goods ? GOODS_LEAD + ' 근거는 「굿즈 먼저」 탭에 있습니다.' : '09:30에 들어가 <b>4홀 니케 → 3홀 → 2홀 → 1홀</b> 순서로 돕니다. 우선순위는 ① 니케 ② 실버 팰리스·카제나·아스오라·아주르 ③ 브더2 ④ 메이크 드라마이고, 러브 딜리버리는 살 것이 있어 넣었습니다. 단계마다 살 것(구매)과 할 것(참여)을 체크할 수 있습니다.';
   document.getElementById('lv-out').innerHTML = lvRows();
-  document.getElementById('rt-note').textContent = '13:10에는 니케 럭키 드로우 1차 추첨에 맞춰 4홀로 한 번 돌아갑니다. ' + (czn == null
+  document.getElementById('rt-note').textContent = goods ? '오전에는 굿즈 4곳만 돌고, 필수 3개는 15:20부터 오후에 몰아서 합니다. 아스오라와 니케는 오후에 한 번 더 갑니다. 니케 13:10 추첨은 이 동선으로는 못 합니다.' : '13:10에는 니케 럭키 드로우 1차 추첨에 맞춰 4홀로 한 번 돌아갑니다. ' + (czn == null
     ? '카제나 핫피(함장 Lv.55 이상)는 이 순서로는 받기 어렵습니다.'
     : czn >= 55 ? `카제나 함장 Lv.${czn}이면 핫피 대상이지만, 이 순서로는 1홀에 15:20쯤 도착해서 받기 어렵습니다. 꼭 필요하면 아래 「순서를 바꿔야 하는 경우」를 보세요.`
     : `카제나 함장 Lv.${czn}: 핫피 대상(Lv.55 이상)이 아니어서 순서에 영향이 없습니다.`);
-  document.getElementById('rt-map').innerHTML = [1,2,3,4,5].map(h => `<div class="rt-hall"><span class="h">${h}홀</span>${ROUTE_MAP.filter(s => s[1] === h).map(s => `<span class="rt-stop"><span class="rt-ord">${s[0]}</span>${rtChip(s[2])}</span>`).join('')}</div>`).join('');
+  document.getElementById('rt-map').innerHTML = hallMap(routeMap());
   document.getElementById('rt-steps').innerHTML = steps.map(s => {
     const n = s.code ? photoCount(s.code) : 0;
     const k = stepKey(s), i = steps.indexOf(s);
-    return `<li class="step${DONE[k] ? ' is-done' : ''}" data-key="${esc(k)}"><time>${esc(s.t)}</time><div><h3>${rtChip(s.code)}${esc(s.title)}${rtHall(s.code)}${s.key ? '<span class="st st-ok">선입장 효과 큼</span>' : ''}<label class="step-done" for="done-${i}"><input type="checkbox" id="done-${i}" data-done="${esc(k)}"${DONE[k] ? ' checked' : ''}>완료</label></h3><p>${esc(s.body)}</p>${planHTML(s)}${n ? `<p>${pbtn(s.code, n, '부스 사진')}</p>` : ''}</div></li>`;
+    return `<li class="step${DONE[k] ? ' is-done' : ''}" data-key="${esc(k)}"><time>${esc(s.t)}</time><div><h3>${rtChip(s.code)}${esc(s.title)}${rtHall(s.code)}${s.key ? '<span class="st st-ok">선입장 효과 큼</span>' : ''}<label class="step-done" for="done-${i}"><input type="checkbox" id="done-${i}" data-done="${esc(k)}"${DONE[k] ? ' checked' : ''}>완료</label></h3><p>${esc(s.body)}</p>${whyHTML(s)}${planHTML(s)}${n ? `<p>${pbtn(s.code, n, '부스 사진')}</p>` : ''}</div></li>`;
   }).join('');
+  document.querySelectorAll('[data-plan-set]').forEach(b => b.setAttribute('aria-pressed', String(b.getAttribute('data-plan-set') === planId())));
   updateMine();
 }
+const whyHTML = s => s.why ? `<p class="why"><span class="lbl">판단 근거</span>${esc(s.why)}</p>` : '';
 
 function onLvInput(e){
   const t = e.target;
@@ -1834,7 +1983,7 @@ function renderRoute(){
   const prep = ROUTE_PREP.map(([id, who, what]) => `<li><label for="prep-${id}"><input type="checkbox" id="prep-${id}"${saved['prep-' + id] ? ' checked' : ''}><span><b>${esc(who)}</b>${esc(what)}</span></label></li>`).join('');
   const plain = arr => `<ul class="plain">${arr.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
   document.getElementById('route').innerHTML =
-    `<div class="cos-intro"><h2 class="sec-h">12/4 내 우선순위 동선</h2><p class="rt-lead" id="rt-lead"></p><div class="mine" id="mine" aria-label="구매·참여 체크 진행"></div></div><section class="live" aria-label="현장 모드"><div class="live-top"><span class="live-clock" id="live-clock">--:--</span><span class="live-mode" id="live-mode"></span><span class="live-ctl"><label for="live-time">시각 바꿔 보기</label><input type="time" id="live-time" min="08:00" max="18:00"><button type="button" id="live-reset">되돌리기</button></span></div><div class="live-now" id="live-now"></div><p class="live-next" id="live-next"></p><div class="live-cols"><div><h3>놓치면 끝나는 것</h3><ul class="live-ev" id="live-hard"></ul></div><div><h3>곧 시작하는 무대</h3><ul class="live-ev" id="live-shows"></ul></div></div><p class="live-foot">12월 4일에는 실제 시각으로 움직이고, 페이지를 열어 둔 동안 20초마다 갱신됩니다. 닫혀 있을 때 알림은 오지 않습니다.</p></section>` +
+    `<div class="cos-intro"><h2 class="sec-h">12/4 내 동선</h2><p class="rt-lead" id="rt-lead"></p><div class="mine" id="mine" aria-label="구매·참여 체크 진행"></div>${planSwitch()}</div><section class="live" aria-label="현장 모드"><div class="live-top"><span class="live-clock" id="live-clock">--:--</span><span class="live-mode" id="live-mode"></span><span class="live-ctl"><label for="live-time">시각 바꿔 보기</label><input type="time" id="live-time" min="08:00" max="18:00"><button type="button" id="live-reset">되돌리기</button></span></div><div class="live-now" id="live-now"></div><p class="live-next" id="live-next"></p><div class="live-cols"><div><h3>놓치면 끝나는 것</h3><ul class="live-ev" id="live-hard"></ul></div><div><h3>곧 시작하는 무대</h3><ul class="live-ev" id="live-shows"></ul></div></div><p class="live-foot">12월 4일에는 실제 시각으로 움직이고, 페이지를 열어 둔 동안 20초마다 갱신됩니다. 닫혀 있을 때 알림은 오지 않습니다.</p></section>` +
     `<section class="cos-group"><h2>내 계정으로 미리 확인</h2><p>레벨을 입력하면 받을 수 있는 혜택이 바로 표시됩니다. 입력한 값은 이 기기에만 저장되고 다른 사람에게 보이지 않습니다. 다른 기기로 옮기려면 이 탭 맨 아래 「입력 옮기기」를 쓰세요.</p><div class="lv-form">${fields}</div><ul class="lv-out" id="lv-out"></ul>${plain(LV_NOTES)}</section>` +
     `<section class="cos-group"><h2>방문 순서</h2><p>노란 번호가 도는 순서입니다. A33 아스오라는 2~3홀 경계에 있습니다.</p><div class="rt-note" id="rt-note"></div><div class="rt-map" id="rt-map"></div></section>` +
     `<section class="cos-group"><h2>시간대별 계획</h2><p>시각은 줄 길이에 따라 달라지는 권장 배분이고, 무대·추첨·탑승 시각만 공지된 시간입니다. 구매·참여 줄의 체크는 이 기기에 저장되고 현장 카드에도 같이 표시됩니다. 「필수」는 꼭 하기로 한 것입니다.</p><ol class="steps" id="rt-steps"></ol></section>` +
@@ -1844,6 +1993,34 @@ function renderRoute(){
     `<section class="cos-group"><h2>확인하지 못한 것</h2>${plain(ROUTE_UNK)}</section>` +
     `<section class="cos-group" id="move-sec"><h2>입력 옮기기</h2><p>레벨, 동선·구매·참여·받을 것·준비물 체크, 예산 입력을 다른 기기나 별도 사이트로 옮길 때 씁니다. 보내는 쪽에서 코드를 만들어 복사하고, 받는 쪽 「받은 코드」 칸에 붙여 넣으세요.</p><div class="mv"><div class="mv-row"><button type="button" id="mv-export">내 입력을 코드로 만들기</button></div><label for="mv-code">보낼 코드</label><textarea id="mv-code" readonly placeholder="위 버튼을 누르면 코드가 나옵니다"></textarea><label for="mv-in">받은 코드</label><textarea id="mv-in" placeholder="AGF1: 로 시작하는 코드를 붙여 넣으세요" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea><div class="mv-row"><button type="button" id="mv-import">가져오기</button></div><p class="mv-msg" id="mv-msg" aria-live="polite"></p></div></section>`;
   updateRoute(); updateLive();
+}
+
+/* 굿즈 먼저 탭: 동선 설명과 작년 근거. 구매·참여 체크는 내 동선 탭과 같은 줄이라 함께 바뀐다 */
+function renderGoods(){
+  const el = document.getElementById('goods');
+  if (!el) return;
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem('agf-prep') || '{}') || {}; } catch (err) { saved = {}; }
+  const link = (href, text, cls) => httpsUrl(href) ? `<a${cls ? ` class="${cls}"` : ''} href="${esc(href)}" target="_blank" rel="noopener">${esc(text)}</a>` : esc(text);
+  const tag = i => GOODS_SRC[i] ? ' ' + link(GOODS_SRC[i][1], GOODS_SRC[i][2], 'src-tag') : '';
+  const plain = arr => `<ul class="plain">${arr.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
+  const steps = GOODS_STEPS.map(s => {
+    const n = s.code ? photoCount(s.code) : 0;
+    return `<li class="step"><time>${esc(s.t)}</time><div><h3>${rtChip(s.code)}${esc(s.title)}${rtHall(s.code)}${s.key ? '<span class="st st-ok">선입장 효과 큼</span>' : ''}</h3><p>${esc(s.body)}</p>${whyHTML(s)}${planHTML(s)}${n ? `<p>${pbtn(s.code, n, '부스 사진')}</p>` : ''}</div></li>`;
+  }).join('');
+  const notes = GOODS_NOTES.map(g => `<div class="gn"><h3>${esc(g.h)}</h3><ul class="plain">${g.items.map(([x, i]) => `<li>${esc(x)}${tag(i)}</li>`).join('')}</ul></div>`).join('');
+  const cmp = `<div class="cmp-wrap"><table class="cmp"><thead><tr><th scope="col">항목</th><th scope="col">우선순위 동선</th><th scope="col">굿즈 먼저</th></tr></thead><tbody>${GOODS_COMPARE.map(r => `<tr><th scope="row">${esc(r[0])}</th><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('')}</tbody></table></div>`;
+  const check = GOODS_CHECK.map(([id, who, what]) => `<li><label for="prep-${id}"><input type="checkbox" id="prep-${id}"${saved['prep-' + id] ? ' checked' : ''}><span><b>${esc(who)}</b>${esc(what)}</span></label></li>`).join('');
+  el.innerHTML =
+    `<div class="cos-intro"><h2 class="sec-h">굿즈 먼저 동선 (패스트 티켓)</h2><p class="rt-lead">${GOODS_LEAD}</p><div class="mine" id="mine-g" aria-label="구매·참여 체크 진행"></div>${planSwitch()}<p>당일에 이 순서로 움직이려면 위에서 「굿즈 먼저」를 고르세요. 내 동선 탭의 현장 카드와 시간대별 계획이 이 순서로 바뀝니다.</p></div>` +
+    `<section class="cos-group"><h2>방문 순서</h2><p>노란 번호가 처음 들르는 순서입니다. 아스오라와 니케는 오후에 한 번 더 갑니다.</p><div class="rt-map">${hallMap(GOODS_MAP)}</div></section>` +
+    `<section class="cos-group"><h2>시간대별 계획</h2><p>시각은 작년 후기를 바탕으로 한 추정이고, 무대·상영·추첨 시각만 공지된 시간입니다. 구매·참여 체크는 내 동선 탭과 같은 줄이라 어느 쪽에서 체크해도 같이 바뀝니다.</p><ol class="steps">${steps}</ol></section>` +
+    `<section class="cos-group"><h2>줄 상황에 따라 바꾸기</h2>${plain(GOODS_ALT)}</section>` +
+    `<section class="cos-group"><h2>작년 AGF 2025에서 확인한 것</h2><p>2025년 12월 5~7일, 같은 킨텍스 제1전시장 행사의 기사와 후기입니다. 개인 후기는 사람마다 다를 수 있습니다.</p><div class="gn-cols">${notes}</div><p class="fine">출처: ${GOODS_SRC.map(s => link(s[1], s[0])).join(' · ')}</p></section>` +
+    `<section class="cos-group"><h2>우선순위 동선과 비교</h2><p>두 동선 모두 니케 굿즈는 09:30에 삽니다. 차이는 그 뒤에 나머지 굿즈 3곳을 먼저 사느냐, 수량이 정해진 증정을 먼저 받느냐입니다.</p>${cmp}</section>` +
+    `<section class="cos-group"><h2>줄 서기 전 체크</h2><p>체크 표시는 이 기기에만 저장됩니다.</p><ul class="prep">${check}</ul></section>` +
+    `<section class="cos-group"><h2>확인하지 못한 것</h2>${plain(GOODS_UNK)}</section>`;
+  updateMine();
 }
 
 /* 커뮤니티 반응: 한 번 집계한 값 (자동 갱신 아님). 글 제목·작성자는 싣지 않고 건수만 둔다. */
@@ -1978,7 +2155,7 @@ function closeGallery(){
   if (galOpener && galOpener.focus) galOpener.focus();
 }
 
-const VIEWS = ['booths','cosplay','official','route','budget','trend'];
+const VIEWS = ['booths','cosplay','official','route','goods','budget','trend'];
 function show(view){
   if (!VIEWS.includes(view)) view = 'booths';
   VIEWS.forEach(v => {
@@ -2042,13 +2219,13 @@ document.addEventListener('click', e => {
 });
 
 applyTheme();
-renderFacts(); renderControls(); renderBooths(); renderCos(); renderOfficial(); renderRoute(); renderBudget(); renderTrend();
+renderFacts(); renderControls(); renderBooths(); renderCos(); renderOfficial(); renderRoute(); renderGoods(); renderBudget(); renderTrend();
 show(location.hash.slice(1));
 </script>
 <script>
 /* 별도 사이트 전용: 오프라인 저장 등록, 사진 미리 받기, 설치 안내, 새 버전 알림, 최신 소식 */
 (() => {
-  const BUILD = '20261129-171032', IMG_MB = 60;
+  const BUILD = '20261129-180910', IMG_MB = 60;
   const IMG_CACHE = 'agf-img-v1', SHELL_CACHE = 'agf-shell-v1';
   const RUN_URL = 'https://github.com/mintconcert721/agf2026-guide/actions/workflows/collect.yml';
   const bar = document.getElementById('pwa');
