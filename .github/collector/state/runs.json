@@ -213,5 +213,20 @@
     "new": 0
    }
   }
+ },
+ {
+  "at": "2026-11-30T16:58:33+09:00",
+  "model": "claude-sonnet-5-5",
+  "only": "",
+  "search": false,
+  "cost_usd": 0.0,
+  "calls": 0,
+  "searches": 0,
+  "fetches": 0,
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "new_items": 0,
+  "notion_changed": [],
+  "booths": {}
  }
 ]
