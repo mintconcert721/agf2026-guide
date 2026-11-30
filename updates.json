@@ -1,29 +1,40 @@
 {
- "generated_at": "2026-11-30T16:58:33+09:00",
+ "generated_at": "2026-12-01T07:22:19+09:00",
  "booths": {
   "A17": {
-   "items": [],
-   "checked_at": "2026-11-30T02:40:38+09:00",
-   "status": "no_news"
+   "items": [
+    {
+     "id": "49f2313a84bd",
+     "date": "2026-11-30",
+     "kind": "schedule",
+     "summary": "12/4~6 VOICE OF NIKKE 일자별 성우 라인업 공개, 매일 12:00~12:30 진행",
+     "url": "https://www.duckhub.co.kr/news/articleView.html?idxno=2625",
+     "source": "덕후브 기사",
+     "via": "search",
+     "first_seen": "2026-12-01T07:22:19+09:00"
+    }
+   ],
+   "checked_at": "2026-12-01T07:22:19+09:00",
+   "status": "ok"
   },
   "A02": {
    "items": [],
-   "checked_at": "2026-11-30T02:40:38+09:00",
+   "checked_at": "2026-12-01T07:22:19+09:00",
    "status": "no_news"
   },
   "A11": {
    "items": [],
-   "checked_at": "2026-11-30T02:40:38+09:00",
+   "checked_at": "2026-12-01T07:22:19+09:00",
    "status": "no_news"
   },
   "A12": {
    "items": [],
-   "checked_at": "2026-11-30T02:40:38+09:00",
+   "checked_at": "2026-12-01T07:22:19+09:00",
    "status": "no_news"
   },
   "A15": {
    "items": [],
-   "checked_at": "2026-11-30T02:40:38+09:00",
+   "checked_at": "2026-12-01T07:22:19+09:00",
    "status": "no_news"
   },
   "A25": {
@@ -54,7 +65,7 @@
   },
   "A33": {
    "items": [],
-   "checked_at": "2026-11-30T02:40:38+09:00",
+   "checked_at": "2026-12-01T07:22:19+09:00",
    "status": "no_news"
   },
   "A34": {

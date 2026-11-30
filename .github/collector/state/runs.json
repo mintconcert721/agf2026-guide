@@ -228,5 +228,99 @@
   "new_items": 0,
   "notion_changed": [],
   "booths": {}
+ },
+ {
+  "at": "2026-12-01T07:22:19+09:00",
+  "model": "claude-sonnet-5-5",
+  "only": "",
+  "search": true,
+  "cost_usd": 0.8557,
+  "calls": 7,
+  "searches": 11,
+  "fetches": 7,
+  "tokens_in": 334949,
+  "tokens_out": 7576,
+  "new_items": 1,
+  "notion_changed": [],
+  "booths": {
+   "A02": {
+    "urls": 14,
+    "queries": [
+     "실버 팰리스 AGF 2026 부스 굿즈 이벤트",
+     "https://www.inven.co.kr/webzine/news/?news=323870",
+     "실버팰리스 엘리멘타 AGF 공지"
+    ],
+    "report": "The Inven article is dated 11-26, so it's before the cutoff. I'll check the search results next.\nNO_NEW: 기준일(2026-11-30) 이후에 올라온 실버 팰리스 AGF 2026 부스 공지는 찾지 못했습니다. 검색된 기사는 모두 11월 26일경에 나온 부스 프로그램 공개 기사입니다. 이 내용은 가이드에 이미 있습니다. 공식 계정 @SilverPalace_KO의 게시물은 검색으로 확인되지 않았습니다.",
+    "reason": "no_new",
+    "since": "2026-11-30",
+    "status": "no_news",
+    "new": 0
+   },
+   "A11": {
+    "urls": 19,
+    "queries": [
+     "미래시 보이지 않는 미래 AGF 2026",
+     "https://www.inven.co.kr/board/party/6553/546",
+     "카오스 제로 나이트메어 AGF 2026 부스",
+     "https://page.onstove.com/chaoszeronightmare/kr/view/14606023"
+    ],
+    "report": "NO_NEW: 2026-11-30 이후에 올라온 A11 스마일게이트 부스 소식을 찾지 못했습니다.\n\n- 확인한 글은 모두 기준일 전에 올라왔고, 가이드에 이미 있는 내용과 같습니다. 인벤 팟벤 글(https://www.inven.co.kr/board/party/6553/546)은 대표 이미지 파일명으로 보면 11/24경 글입니다. 본문에서 게시일은 확인하지 못했습니다. ZDNet Korea 기사 2건(https://zdnet.co.kr/view/?no=20261124155336, https://zdnet.co.kr/view/?no=20261026154930)은 각각 11/24, 10/26 기사입니다.\n- 스토브 공지(https://page.onstove.com/chaoszeronightmare/kr/view/14606023)는 JavaScript가 필요해서 내용을 읽지 못했습니다.\n- 추가 검색(굿즈 공지, 품절, 일정 변경)은 검색 횟수 제한에 걸려 하지 못했습니다.\n- 공식 X 계정도 확인하지 못했습니다. 그래서 이후에 올라온 공지나 정정이 있을 수 있습니다.",
+    "reason": "no_new",
+    "since": "2026-11-30",
+    "status": "no_news",
+    "new": 0
+   },
+   "A12": {
+    "urls": 21,
+    "queries": [
+     "브라운더스트2 AGF 2026 부스 굿즈 코스어",
+     "브라운더스트2 AGF 2026 크리스마스 타운",
+     "브라운더스트2 AGF 2026 공지"
+    ],
+    "report": "Those articles were published on the 26th (before the reference date). Let me check once more for newer items.\nNO_NEW: 2026-11-30 이후에 올라온 A12 브라운더스트2 부스 공지나 기사는 찾지 못했습니다.\n\n검색에서 나온 것은 인벤과 게임톡 기사뿐입니다. 두 기사 모두 11월 26일에 나온 참가 발표라서 기준일 이전이고, 가이드에 이미 있는 내용과도 겹칩니다. 굿즈 품절, 대기 규칙, 정정 공지를 찾는 추가 검색은 검색 횟수 제한에 걸려 끝내지 못했습니다. 공식 계정 @BROWNDUST2_KR의 게시물도 확인하지 못했습니다.",
+    "reason": "no_new",
+    "since": "2026-11-30",
+    "status": "no_news",
+    "new": 0
+   },
+   "A15": {
+    "urls": 8,
+    "queries": [
+     "위메이드커넥트 AGF 2026 오즈 로스트 소드 메이크 드라마"
+    ],
+    "report": "NO_NEW: 2026-11-30 이후에 게시된 위메이드커넥트 A15 부스 관련 글은 찾지 못했습니다. 검색된 기사는 모두 약 33일 전(10월 말) 참가 발표 기사였고, 가이드에 이미 있는 내용입니다. 검색 도구 사용 한도가 차서 검색을 한 번만 했고, 로스트 소드 공식 카페는 확인하지 못했습니다.",
+    "reason": "no_new",
+    "since": "2026-11-30",
+    "status": "no_news",
+    "new": 0
+   },
+   "A17": {
+    "urls": 9,
+    "queries": [
+     "승리의 여신 니케 AGF 2026 부스 굿즈 이벤트",
+     "https://bbs.ruliweb.com/news/board/320108/read/2297753",
+     "https://www.duckhub.co.kr/news/articleView.html?idxno=2625"
+    ],
+    "report": " 제한이 없지만, 현장 운영 상황에 따라 제한이 바뀔 수 있습니다.\n   - 스카잔은 L, XXL 두 사이즈입니다.\n   - 가이드에 없는 굿즈로 슈로롱 동전 지갑 27,000원, DORO 플레잉카드 28,000원, 스노우볼 28,000원, DORO 가습기 39,000원이 있습니다.\n   - 아크릴 스탠드는 종류에 따라 18,000~19,000원입니다.\n   - https://www.duckhub.co.kr/news/articleView.html?idxno=2625\n\n6. **2026-11-30** — 미니 콘서트는 매일 15:30~16:30입니다.\n   - 출연진은 보컬 앰버, 게스트 보컬 RE:MAY 외 연주자 5명 등 7명입니다.\n   - 퀴즈 쇼는 매일 11:00~11:50입니다.\n   - 부스 운영 시간은 매일 09:30~18:00입니다.\n   - https://www.duckhub.co.kr/news/articleView.html?idxno=2625\n\n참고로 12/4 가이드의 '포토존 방문 코스플레이어 포토타임 13:00·16:30'은 이 기사와 일치합니다. 지니뮤직 부스(2026-11 중순 기사)는 니케 부스가 아니라 별도 부스라서 제외했습니다.",
+    "reason": "ok",
+    "since": "2026-11-30",
+    "status": "ok",
+    "new": 3
+   },
+   "A33": {
+    "urls": 14,
+    "queries": [
+     "https://astraeoratio.plaync.com/ko-kr/conts/agf2026",
+     "아스트라에 오라티오 AGF 2026 부스 굿즈",
+     "https://www.inven.co.kr/webzine/news/?news=323941",
+     "아스트라에 오라티오 AGF 2026 부스 시연 굿즈"
+    ],
+    "report": "Nothing found dated on/after 11-30 so far; quick one more search.\nNO_NEW: 2026-11-30 이후에 게시된 아스트라에 오라티오(A33)의 새 공지는 찾지 못했습니다.\n\n- 공식 AGF 2026 페이지(https://astraeoratio.plaync.com/ko-kr/conts/agf2026)에서 확인된 것은 소개 문구와 메타 정보뿐입니다. 날짜, 가격, 일정 등 새 내용은 없었습니다.\n- 인벤 기사(https://www.inven.co.kr/webzine/news/?news=323941)는 2026-11-27에 게시된 것이라 기준일 이전입니다.\n- 디지털데일리 기사(https://www.ddaily.co.kr/page/view/2026111214415793024)는 11월 12일 기사라 마찬가지로 기준일 이전입니다.\n- 추가 검색(품절, 코스어, 정정 공지, 현장 후기)은 검색 횟수 제한 때문에 실행하지 못했습니다. 그래서 \"새 소식 없음\"은 확정이 아니라 확인한 범위 안에서의 결과입니다.",
+    "reason": "no_new",
+    "since": "2026-11-30",
+    "status": "no_news",
+    "new": 0
+   }
+  }
  }
 ]
