@@ -373,6 +373,12 @@ main .wrap{padding-block:20px 48px}
 .cmp thead th{font-size:12px;color:var(--muted);font-weight:700;white-space:nowrap}
 .cmp tbody th{font-weight:700}
 .cmp td{font-variant-numeric:tabular-nums}
+/* 커뮤니티 탭: 최근 화제 (자동 수집) */
+.trd-top{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+.trd-st{font-size:13px;color:var(--muted)}
+.trd-list{margin:0;padding:10px 12px;list-style:none;display:grid;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:10px;max-width:760px}
+.trd-list .code.sm{align-self:center}
+.tr-at{font-family:var(--f-body);font-size:12px;font-weight:500;color:var(--muted);margin-left:6px;letter-spacing:0}
 
 /* 최신 소식 (별도 사이트에서만 채워짐) */
 .site-link a{color:var(--band-ink);font-weight:500;text-underline-offset:3px}
@@ -1395,6 +1401,13 @@ function hay(b){
 let UPD = null;
 let UPD_SEEN = {};
 try { UPD_SEEN = JSON.parse(localStorage.getItem('agf-upd-seen') || '{}') || {}; } catch (err) { UPD_SEEN = {}; }
+/* 커뮤니티 화제: 별도 사이트에서만 trend.json을 받아 채운다. TRD_STATE: none(아티팩트) | loading | ok | error | offline */
+let TRD = null;
+let TRD_STATE = 'none';
+let TRD_SEEN = {};
+try { TRD_SEEN = JSON.parse(localStorage.getItem('agf-trd-seen') || '{}') || {}; } catch (err) { TRD_SEEN = {}; }
+const SITE_URL = 'https://mintconcert721.github.io/agf2026-guide/';
+const COLLECT_URL = 'https://github.com/mintconcert721/agf2026-guide/actions/workflows/collect.yml';
 const UPD_KIND = {goods: '굿즈', gift: '증정', cosplay: '코스어', schedule: '일정', soldout: '품절·마감', notice: '공지'};
 const updItems = code => {
   const b = UPD && UPD.booths && UPD.booths[code];
@@ -2022,29 +2035,30 @@ function renderGoods(){
 
 /* 커뮤니티 반응: 한 번 집계한 값 (자동 갱신 아님). 글 제목·작성자는 싣지 않고 건수만 둔다. */
 const TREND = {
-  at: '2026-11-28 15:50',
   arca: {
-    from: '11/26 17:38', to: '11/28 15:41', hours: 46, total: 368, nch: 51,
-    days: [['11/26 저녁', 41], ['11/27 하루', 229], ['11/28 15:41까지', 98]],
-    /* [채널, 부스 코드, 글, 댓글, 조회] */
+    at: '12/1 08:25', from: '11/30 11:16', to: '12/1 08:11', hours: 21, total: 228, nch: 43, pages: 10,
+    days: [['11/30 낮 (11~18시)', 116], ['11/30 저녁 (18~24시)', 86], ['12/1 0~8시', 26]],
+    /* [채널, 부스 코드, 글, 댓글, 조회] · 4건 이상인 채널 */
     ch: [
-      ['승리의 여신 니케','A17',78,422,23518], ['브라운더스트2','A12',64,534,15082], ['트릭컬 RE:VIVE','A10',63,318,9083],
-      ['블루 아카이브','',24,176,4907], ['명일방주','A04',12,125,6063], ['라스트오리진','A32',10,57,2501],
-      ['스텔라 소라','A04',9,58,1574], ['카오스 제로 나이트메어','A11',9,57,4377], ['홀로라이브','A08',7,20,941],
-      ['스타세이비어','',6,132,2677], ['소녀전선 블루 코버넌트','A05',6,5,371], ['아우터플레인','A35',5,19,679],
-      ['명조','',5,20,393], ['파레이돌리아','A14',5,9,550], ['실버 팰리스','A02',4,10,875],
+      ['브라운더스트2','A12',38,433,7612], ['스텔라 소라','A04',29,233,3587], ['블루 아카이브','B03',27,116,3505],
+      ['라스트오리진','A32',23,165,4960], ['승리의 여신 니케','A17',17,122,3211], ['붕괴3rd','',14,75,1301],
+      ['아주르 프로밀리아','A16',6,14,573], ['카오스 제로 나이트메어','A11',6,54,3636], ['메이크 드라마','A15',6,25,974],
+      ['명일방주','A04',6,12,461], ['니벨아레나','B03',5,7,616], ['명조','',4,38,461], ['다시보기','',4,10,498],
+      ['트릭컬 RE:VIVE','A10',4,28,541],
     ],
-    low: '주요 게임 중 아스트라에 오라티오 채널은 2건, 미래시 채널은 1건이고 오즈는 채널 글이 없었습니다. 표에 없는 나머지 36개 채널은 합쳐서 61건입니다.',
-    topics: [['굿즈·MD',47],['무대·성우·방송',15],['티켓·입장권',10],['코스어·코스프레',10],['금요일',10],['토요일',6],['스탬프·미션',4],['VIP·레벨 조건',3],['숙소·교통',3],['나눔·양도',3]],
-    goods: [['가습기',4],['가방·백팩',4],['우로롱 쿠션',3],['아크릴',3],['다키마쿠라',2],['오르골',2],['자판기',2],['포토카드',2],['목베개',1],['달력',1]],
+    low: '주요 게임 중 아스트라에 오라티오·실버 팰리스 채널은 1건씩이었고, 미래시·러브 딜리버리·오즈 채널 글은 없었습니다. 표에 없는 나머지 29개 채널은 합쳐서 39건입니다.',
+    prev: '11/28 집계는 46시간 368건(시간당 약 8건)이었고, 이번은 21시간 228건(시간당 약 11건)입니다. 읽은 구간이 달라 채널별 건수를 그대로 비교하기는 어렵습니다.',
+    topics: [['굿즈·MD',14],['티켓·입장권',6],['VIP·레벨 조건',4],['코스어·코스프레',4],['무대·성우·방송',3],['금요일',3],['대기·오픈런',2],['토요일',2],['일요일',1]],
+    goods: [['포토카드',1],['가방·백팩',1]],
     reads: [
-      ['니케 AGF 행사 안내','A17',3720], ['트릭컬(에피드게임즈) AGF 참여 안내','A10',2953], ['브라운더스트2 라이브 방송 요약','A12',2777],
-      ['니케 레비아탄 목베개 공개 (GNFTOYZ)','C25',1978], ['명일방주 게스트·코스어·무대 일정','A04',1910], ['브라운더스트2 굿즈·구매 특전 안내','A12',1893],
-      ['명일방주 굿즈 라인업·구매 특전','A04',1833], ['니케 × 굿스마일 상품 미리보기','B02',1596],
+      ['브라운더스트2 AGF 2026 소개 라이브 방송 안내','A12',1590], ['카제나 「카시우스의 마술쇼」 예고','A11',1356],
+      ['니케 AGF 굿즈 홍보 만화 3화','A17',1186], ['카제나 AGF 오타게 동작 안내','A11',1134],
+      ['라스트오리진 AGF 굿즈 안내 공지','A32',818], ['AGF 현장 설문조사 이벤트 소개','',682],
+      ['라스트오리진 작년·올해 AGF 굿즈 일러스트 비교','A32',623], ['라스트오리진 AGF 행사 안내 공지','A32',518],
     ],
   },
   dc: {
-    from: '11/28 13:44', to: '11/28 15:47', total: 25,
+    at: '11/28 15:50', from: '11/28 13:44', to: '11/28 15:47', total: 25,
     gal: [['뱅드림',4],['트릭컬',4],['코스프레뒷담',3],['타입문',2],['AGF',2],['그 외 10곳',10]],
     talk: ['카제나 응원봉이 하루 50개뿐이라는 불만','트릭컬 우로롱 쿠션 추첨과 무인 자판기 운영','뱅드림 물판 가격과 부시로드 사인회 동선','대기 줄, 초대권과 패스트의 입장 순서, 재입장','니케 굿즈 재고가 빨리 떨어진다는 걱정','타입문 UBW 팝업 참가 소식'],
     /* 게임별 갤러리에서 AGF 검색 결과 첫 쪽(최대 20건)의 제목을 읽고 주제만 요약 */
@@ -2083,6 +2097,39 @@ const TREND = {
   },
 };
 
+/* 커뮤니티 탭 맨 위: 수집기가 웹 검색 결과로 모은 최근 화제 (별도 사이트에서만 불러온다) */
+const TOPIC_LABEL = {goods: '굿즈', line: '줄·입장', event: '이벤트', stage: '무대·코스어', etc: '기타'};
+const TOPIC_ORDER = ['goods', 'line', 'event', 'stage', 'etc'];
+const siteMode = () => !!document.getElementById('pwa');
+const trdItems = () => (TRD && Array.isArray(TRD.items) ? TRD.items : []).filter(it => it && typeof it === 'object' && typeof it.summary === 'string' && it.summary);
+const trdStamp = s => /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(s || '') ? `${Number(s.slice(5, 7))}/${Number(s.slice(8, 10))} ${s.slice(11, 16)}` : '';
+function markTrendSeen(){
+  const items = trdItems();
+  if (!items.length) return;
+  items.forEach(it => { if (it.id) TRD_SEEN[String(it.id)] = 1; });
+  try { localStorage.setItem('agf-trd-seen', JSON.stringify(TRD_SEEN)); } catch (err) {}
+}
+function trdItemHTML(it){
+  const url = httpsUrl(it.url), code = typeof it.code === 'string' && byCode[it.code] ? it.code : '';
+  return `<li><time>${esc(updDate(it.date))}</time><span class="k">${esc(TOPIC_LABEL[it.topic] || '기타')}</span>${code ? rtChip(code) : ''}<span class="s">${esc(it.summary)}</span>${url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(it.source || '원문')}</a>` : ''}${it.id && !TRD_SEEN[String(it.id)] ? '<span class="nw">새</span>' : ''}</li>`;
+}
+function trendFeedHTML(){
+  const site = siteMode(), gen = TRD && TRD.generated_at;
+  const rank = t => { const i = TOPIC_ORDER.indexOf(t); return i < 0 ? TOPIC_ORDER.length : i; };
+  const items = trdItems().slice().sort((a, b) => (rank(a.topic) - rank(b.topic)) || String(b.date || '').localeCompare(String(a.date || '')));
+  const fresh = items.filter(it => it.id && !TRD_SEEN[String(it.id)]).length;
+  let st;
+  if (!site) st = '최신화는 설치형 사이트에서 됩니다.';
+  else if (gen) st = `마지막 수집 ${trdStamp(gen)}` + (fresh ? ` · 새 ${fresh}건` : '') + (TRD_STATE === 'offline' ? ' · 오프라인이라 저장된 내용입니다' : TRD_STATE === 'error' ? ' · 새로 불러오지 못했습니다' : '');
+  else if (TRD) st = '아직 수집 전입니다. 다음 자동 수집 뒤에 채워집니다.';
+  else st = TRD_STATE === 'offline' ? '오프라인이라 불러오지 못했습니다.' : TRD_STATE === 'error' ? '불러오지 못했습니다. 잠시 뒤 다시 눌러 보세요.' : '불러오는 중입니다.';
+  const btn = site ? `<button type="button" class="pbtn" id="trd-refresh"${TRD_STATE === 'loading' ? ' aria-busy="true"' : ''}>${TRD_STATE === 'loading' ? '불러오는 중…' : '최신화'}</button>` : `<a class="pbtn" href="${SITE_URL}" target="_blank" rel="noopener">사이트 열기</a>`;
+  const list = items.length ? `<ul class="news-list trd-list">${items.map(trdItemHTML).join('')}</ul>` : gen ? '<p>최근 48시간 안에 검색에 걸린 화제가 없습니다.</p>' : '';
+  return `<section class="cos-group" id="trd-sec"><h2>최근 커뮤니티 화제 <small class="tr-at">자동 수집</small></h2><div class="trd-top"><span class="trd-st" id="trd-st" aria-live="polite">${esc(st)}</span>${btn}</div>${list}` +
+    `<p class="fine">검색에 걸린 공개 글만 모은 것이라 전체 반응을 대표하지 않습니다. 작성자와 글 제목은 싣지 않고 주제만 적습니다. 자동 수집은 행사 전 하루 한 번(18시 전후, 몇 시간 늦을 수 있음), 12월 4일에는 07·11·15시 전후에 돕니다.` +
+    (site ? ` 바로 다시 모으려면 <a href="${COLLECT_URL}" target="_blank" rel="noopener">GitHub Actions</a>에서 「Run workflow」를 누르세요 (5~10분, 부스 소식도 함께 모읍니다).` : '') + `</p></section>`;
+}
+
 function renderTrend(){
   const T = TREND, A = T.arca, D = T.dc;
   const num = n => n.toLocaleString('ko-KR');
@@ -2093,20 +2140,24 @@ function renderTrend(){
   const kchips = arr => `<div class="kchips">${arr.map(([k, n]) => `<span class="kchip">${esc(k)}<b>${n}</b></span>`).join('')}</div>`;
   const plain = arr => `<ul class="plain">${arr.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
   document.getElementById('trend').innerHTML =
-    `<div class="cos-intro"><h2 class="sec-h">커뮤니티 반응</h2><span class="tr-stamp">${esc(T.at)} 집계 · 자동 갱신 아님</span><p class="rt-lead">아카라이브에서 AGF를 언급한 글은 ${A.hours}시간 동안 <b>${num(A.total)}건</b>이었고, 니케·브라운더스트2·트릭컬 세 채널이 그중 <b>${Math.round(top3 / A.total * 100)}%</b>를 차지했습니다.</p></div>` +
-    `<section class="cos-group"><h2>아카라이브 채널별 AGF 언급 글</h2><p>${esc(A.from)} ~ ${esc(A.to)}, 전체 ${A.nch}개 채널 ${num(A.total)}건 중 4건 이상인 채널입니다. ${A.days.map(([d, n]) => `${esc(d)} ${n}건`).join(', ')}.</p>${bars(chRows, true)}<p>${esc(A.low)}</p></section>` +
+    `<div class="cos-intro"><h2 class="sec-h">커뮤니티 반응</h2><span class="tr-stamp">숫자 집계: 아카라이브 ${esc(A.at)} · 디시 ${esc(D.at)} (자동 갱신 아님)</span><p class="rt-lead">아카라이브에서 AGF를 언급한 글은 ${A.hours}시간 동안 <b>${num(A.total)}건</b>이었고, ${esc(A.ch.slice(0, 3).map(r => r[0]).join('·'))} 세 채널이 그중 <b>${Math.round(top3 / A.total * 100)}%</b>를 차지했습니다.</p></div>` +
+    trendFeedHTML() +
+    `<section class="cos-group"><h2>아카라이브 채널별 AGF 언급 글 <small class="tr-at">${esc(A.at)} 집계</small></h2><p>${esc(A.from)} ~ ${esc(A.to)}, 전체 ${A.nch}개 채널 ${num(A.total)}건 중 4건 이상인 채널입니다. ${A.days.map(([d, n]) => `${esc(d)} ${n}건`).join(', ')}.</p>${bars(chRows, true)}<p>${esc(A.low)}</p>${A.prev ? `<p class="fine">${esc(A.prev)}</p>` : ''}</section>` +
     `<section class="cos-group"><h2>글 제목에 나온 주제</h2><p>같은 ${num(A.total)}건의 제목에서 센 건수입니다. 한 글이 여러 주제에 걸릴 수 있습니다.</p>${bars(A.topics.map(([name, n]) => ({name, n})), false)}</section>` +
     `<section class="cos-group"><h2>제목에 이름이 나온 굿즈</h2><p>제목에 굿즈 이름을 직접 쓴 글은 적어서, 순위로 보기에는 표본이 작습니다.</p>${kchips(A.goods)}</section>` +
     `<section class="cos-group"><h2>가장 많이 읽힌 공지·굿즈 소식</h2><p>아카라이브 조회수 기준입니다. 주제만 적었고 글 제목과 작성자는 싣지 않았습니다.</p><ul class="reads">${A.reads.map(([t, code, v]) => `<li><span>${chip(code)}${esc(t)}</span><span class="v">조회 ${num(v)}</span></li>`).join('')}</ul></section>` +
-    `<section class="cos-group"><h2>디시 게임별 갤러리 반응</h2><p>주요 7개 게임의 갤러리에서 AGF 검색 결과 첫 쪽(최대 20건)을 읽고 주제를 요약했습니다. 가장 활발한 곳은 브라운더스트2 갤러리(27시간에 20건)이고, 카제나(43시간에 20건)가 다음입니다.</p><div class="cos-cols">${D.games.map(g => `<article class="cos-booth"><header>${chip(g.code)}<h3>${esc(g.name)}</h3><span class="count">${esc(g.n)}</span></header><p class="fine">${esc(g.span)}</p><ul class="list">${g.talk.map(x => `<li>${esc(x)}</li>`).join('')}</ul></article>`).join('')}</div></section>` +
-    `<section class="cos-group"><h2>디시인사이드 전체 검색 (참고)</h2><p>검색 결과 최신 ${D.total}건(${esc(D.from)} ~ ${esc(D.to)})만 봤습니다. 여러 쪽을 자동으로 읽는 것은 하지 않았습니다. 갤러리별 건수입니다.</p>${kchips(D.gal)}${plain(D.talk)}</section>` +
+    `<section class="cos-group"><h2>디시 게임별 갤러리 반응 <small class="tr-at">${esc(D.at)} 집계</small></h2><p>11월 28일에 주요 7개 게임의 갤러리에서 AGF 검색 결과 첫 쪽(최대 20건)을 읽고 주제를 요약했습니다. 가장 활발한 곳은 브라운더스트2 갤러리(27시간에 20건)이고, 카제나(43시간에 20건)가 다음입니다.</p><div class="cos-cols">${D.games.map(g => `<article class="cos-booth"><header>${chip(g.code)}<h3>${esc(g.name)}</h3><span class="count">${esc(g.n)}</span></header><p class="fine">${esc(g.span)}</p><ul class="list">${g.talk.map(x => `<li>${esc(x)}</li>`).join('')}</ul></article>`).join('')}</div></section>` +
+    `<section class="cos-group"><h2>디시인사이드 전체 검색 (참고) <small class="tr-at">${esc(D.at)} 집계</small></h2><p>검색 결과 최신 ${D.total}건(${esc(D.from)} ~ ${esc(D.to)})만 봤습니다. 여러 쪽을 자동으로 읽는 것은 하지 않았습니다. 갤러리별 건수입니다.</p>${kchips(D.gal)}${plain(D.talk)}</section>` +
     `<section class="cos-group"><h2>집계 방법과 한계</h2>${plain([
-      '아카라이브 전체 채널 검색에서 제목이나 내용에 AGF가 들어간 글을 최신 16쪽까지 읽었습니다. 그 뒤는 사이트의 요청 제한에 걸려 읽지 않았습니다.',
+      '아카라이브는 12월 1일 오전, 전체 채널 검색에서 제목이나 내용에 AGF가 들어간 글을 최신 10쪽까지 쪽마다 8초 간격으로 읽었습니다. 11월 28일에는 16쪽(46시간)을 읽었고 그 뒤는 요청 제한에 걸렸습니다.',
       '채널별 글 수는 채널 규모를 그대로 따라갑니다. 글이 많다고 그 부스가 더 붐빈다는 뜻은 아니고, 불만 글도 같이 세어집니다.',
       '주제와 굿즈는 글 제목만 봤습니다. 본문에만 나온 굿즈는 세지 못했습니다.',
-      '디시 갤러리는 게임마다 AGF 검색 결과를 한 쪽씩만 읽었습니다. 디시의 갤러리 내 검색은 최근 글 일부 구간만 찾기 때문에, 글이 많은 니케 갤러리는 약 20시간치만 걸렸습니다. 갤러리끼리 건수를 그대로 비교하기는 어렵습니다.',
-      '이 수치는 한 번 집계한 값입니다. 새로고침해도 바뀌지 않으며, 다시 집계해 달라고 요청하면 갱신합니다.',
+      '디시 갤러리 요약은 11월 28일에 게임마다 AGF 검색 결과를 한 쪽씩 읽은 값입니다. 디시의 갤러리 내 검색은 최근 글 일부 구간만 찾기 때문에 갤러리끼리 건수를 그대로 비교하기는 어렵습니다. 디시 갤러리의 robots.txt가 AI 수집기를 막고 있어서 다시 읽지 않았습니다.',
+      '맨 위 「최근 커뮤니티 화제」는 자동 수집기가 웹 검색 결과만으로 모읍니다. 커뮤니티 페이지를 직접 열지 않고, 글 수 같은 숫자도 내지 않습니다.',
+      '숫자 집계는 새로고침해도 바뀌지 않습니다. 다시 집계해 달라고 요청하면 갱신합니다.',
     ])}<p class="src"><a href="https://arca.live/b/breaking?target=all&keyword=AGF" target="_blank" rel="noopener">아카라이브 검색</a> · <a href="https://search.dcinside.com/post/q/AGF" target="_blank" rel="noopener">디시인사이드 검색</a></p></section>`;
+  /* 보이는 동안 다시 그렸으면 지금 목록을 본 것으로 기록 (새 표시는 다음에 그릴 때 사라짐) */
+  if (TRD && !document.getElementById('view-trend').hidden) markTrendSeen();
 }
 
 /* 갤러리 */
@@ -2162,6 +2213,7 @@ function show(view){
   /* 좁은 화면에서 고른 탭이 탭 줄 밖에 있으면 가로로만 끌어온다 */
   const tab = document.getElementById('tab-' + view), bar = tab && tab.parentElement;
   if (bar && tab.getBoundingClientRect) bar.scrollLeft += tab.getBoundingClientRect().left - bar.getBoundingClientRect().left - (bar.clientWidth - tab.offsetWidth) / 2;
+  if (view === 'trend') markTrendSeen();
 }
 
 document.addEventListener('click', e => {
@@ -2194,6 +2246,10 @@ setInterval(updateLive, 20000);
 document.addEventListener('click', onBudgetClick);
 document.addEventListener('input', onBudgetInput);
 document.addEventListener('click', onMoveClick);
+document.addEventListener('click', e => {
+  const b = e.target && e.target.closest ? e.target.closest('#trd-refresh') : null;
+  if (b && typeof window.agfTrendLoad === 'function') window.agfTrendLoad();
+});
 
 /* 화면 밝기: 자동(기기 또는 Claude 설정을 따름) / 밝게 / 어둡게. 고른 값은 이 기기에만 저장 */
 const THEME_KEY = 'agf-theme';
@@ -2222,7 +2278,7 @@ show(location.hash.slice(1));
 <script>
 /* 별도 사이트 전용: 오프라인 저장 등록, 사진 미리 받기, 설치 안내, 새 버전 알림, 최신 소식 */
 (() => {
-  const BUILD = '20261129-183147', IMG_MB = 60;
+  const BUILD = '20261201-083423', IMG_MB = 60;
   const IMG_CACHE = 'agf-img-v1', SHELL_CACHE = 'agf-shell-v1';
   const RUN_URL = 'https://github.com/mintconcert721/agf2026-guide/actions/workflows/collect.yml';
   const bar = document.getElementById('pwa');
@@ -2262,6 +2318,27 @@ show(location.hash.slice(1));
     }
     render();
   }
+
+  /* ---------- 커뮤니티 화제 (trend.json, 커뮤니티 반응 탭의 「최신화」 버튼) ---------- */
+  async function loadTrend(){
+    TRD_STATE = 'loading';
+    renderTrend();
+    try {
+      const r = await fetch('./trend.json', {cache: 'no-store'});
+      if (r.status === 404) { TRD = {generated_at: null, items: []}; TRD_STATE = 'ok'; }
+      else {
+        if (!r.ok) throw new Error(String(r.status));
+        const j = await r.json();
+        if (!j || typeof j !== 'object' || !Array.isArray(j.items)) throw new Error('shape');
+        TRD = j;
+        TRD_STATE = 'ok';
+      }
+    } catch (err) {
+      TRD_STATE = navigator.onLine ? 'error' : 'offline';
+    }
+    renderTrend();
+  }
+  window.agfTrendLoad = loadTrend;
 
   let sheet = null, opener = null;
   function newsBody(){
@@ -2366,9 +2443,9 @@ show(location.hash.slice(1));
 
   addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; render(); });
   addEventListener('appinstalled', () => { installEvt = null; render(); });
-  addEventListener('online', () => { render(); loadNews(); });
+  addEventListener('online', () => { render(); loadNews(); loadTrend(); });
   addEventListener('offline', render);
-  document.addEventListener('visibilitychange', () => { if (!document.hidden && !busy) { count(); loadNews(); } });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && !busy) { count(); loadNews(); loadTrend(); } });
   bar.addEventListener('click', async e => {
     const b = e.target.closest('button');
     if (!b) return;
@@ -2412,6 +2489,7 @@ show(location.hash.slice(1));
   render();
   count();
   loadNews();
+  loadTrend();
 })();
 </script>
 </body>

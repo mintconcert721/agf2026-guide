@@ -40,7 +40,7 @@ async function staleWhileRevalidate(e, name){
   return net;
 }
 
-/* 최신 소식(updates.json): 통신이 되면 늘 새로 받고, 안 되면 마지막 저장본 */
+/* 최신 소식(updates.json)·커뮤니티 화제(trend.json): 통신이 되면 늘 새로 받고, 안 되면 마지막 저장본 */
 async function networkFirst(e, name){
   const cache = await caches.open(name);
   try {
@@ -75,7 +75,7 @@ self.addEventListener('fetch', e => {
       return;
     }
     if (rel.startsWith('img/')) { e.respondWith(cacheFirst(e, IMG)); return; }
-    if (rel === 'updates.json') { e.respondWith(networkFirst(e, DATA)); return; }
+    if (rel === 'updates.json' || rel === 'trend.json') { e.respondWith(networkFirst(e, DATA)); return; }
     /* index.html을 직접 받는 요청(새 버전 받기)과 build.json은 저장본을 거치지 않는다 */
     if (rel !== 'index.html' && SHELL_FILES.includes(rel)) { e.respondWith(staleWhileRevalidate(e, SHELL)); return; }
     return;
