@@ -492,6 +492,7 @@ body{margin:0}
     <button class="tab" role="tab" id="tab-goods" aria-controls="view-goods" data-view="goods">굿즈 먼저</button>
     <button class="tab" role="tab" id="tab-budget" aria-controls="view-budget" data-view="budget">예산</button>
     <button class="tab" role="tab" id="tab-trend" aria-controls="view-trend" data-view="trend">커뮤니티 반응</button>
+    <button class="tab" role="tab" id="tab-agfgal" aria-controls="view-agfgal" data-view="agfgal">AGF 갤러리</button>
   </div>
 </nav>
 
@@ -542,6 +543,10 @@ body{margin:0}
 
     <section class="view" id="view-trend" role="tabpanel" aria-labelledby="tab-trend" hidden>
       <div class="view" id="trend"></div>
+    </section>
+
+    <section class="view" id="view-agfgal" role="tabpanel" aria-labelledby="tab-agfgal" hidden>
+      <div class="view" id="agfgal"></div>
     </section>
   </div>
 </main>
@@ -2152,12 +2157,77 @@ function renderTrend(){
       '아카라이브는 12월 1일 오전, 전체 채널 검색에서 제목이나 내용에 AGF가 들어간 글을 최신 10쪽까지 쪽마다 8초 간격으로 읽었습니다. 11월 28일에는 16쪽(46시간)을 읽었고 그 뒤는 요청 제한에 걸렸습니다.',
       '채널별 글 수는 채널 규모를 그대로 따라갑니다. 글이 많다고 그 부스가 더 붐빈다는 뜻은 아니고, 불만 글도 같이 세어집니다.',
       '주제와 굿즈는 글 제목만 봤습니다. 본문에만 나온 굿즈는 세지 못했습니다.',
-      '디시 갤러리 요약은 11월 28일에 게임마다 AGF 검색 결과를 한 쪽씩 읽은 값입니다. 디시의 갤러리 내 검색은 최근 글 일부 구간만 찾기 때문에 갤러리끼리 건수를 그대로 비교하기는 어렵습니다. 디시 갤러리의 robots.txt가 AI 수집기를 막고 있어서 다시 읽지 않았습니다.',
+      '디시 갤러리 요약은 11월 28일에 게임마다 AGF 검색 결과를 한 쪽씩 읽은 값입니다. 디시의 갤러리 내 검색은 최근 글 일부 구간만 찾기 때문에 갤러리끼리 건수를 그대로 비교하기는 어렵습니다. AGF 마이너 갤러리 동향은 「AGF 갤러리」 탭에 따로 있습니다.',
       '맨 위 「최근 커뮤니티 화제」는 자동 수집기가 웹 검색 결과만으로 모읍니다. 커뮤니티 페이지를 직접 열지 않고, 글 수 같은 숫자도 내지 않습니다.',
       '숫자 집계는 새로고침해도 바뀌지 않습니다. 다시 집계해 달라고 요청하면 갱신합니다.',
     ])}<p class="src"><a href="https://arca.live/b/breaking?target=all&keyword=AGF" target="_blank" rel="noopener">아카라이브 검색</a> · <a href="https://search.dcinside.com/post/q/AGF" target="_blank" rel="noopener">디시인사이드 검색</a></p></section>`;
   /* 보이는 동안 다시 그렸으면 지금 목록을 본 것으로 기록 (새 표시는 다음에 그릴 때 사라짐) */
   if (TRD && !document.getElementById('view-trend').hidden) markTrendSeen();
+}
+
+/* AGF 마이너 갤러리 동향: 요청할 때 내장 브라우저로 목록만 읽어 센 값 (자동 수집 아님). 제목·작성자는 싣지 않고 주제로 바꿔 적는다 */
+const GALLERY = {
+  at: '12/1 09:50', url: 'https://gall.dcinside.com/mgallery/board/lists/?id=agf',
+  from: '11/29 23:12', to: '12/1 09:43', hours: 35, pages: 5, total: 243, views: 50062, comments: 715, pics: 41,
+  days: [['11/29 밤 (~24시)', 15], ['11/30 0~6시', 26], ['11/30 6~12시', 30], ['11/30 12~18시', 74], ['11/30 18~24시', 67], ['12/1 0~6시', 16], ['12/1 6~10시', 15]],
+  heads: [['일반', 214], ['질문', 22], ['정보/팁', 5], ['양도', 1], ['뉴스', 1]],
+  talk: [
+    '패스트 티켓 이야기가 가장 많습니다 (제목 20건). 입장 순서, 양도가 되는지, 표 취소 방법을 묻는 글이 이어집니다.',
+    '금·토 인파와 줄을 묻는 글이 많고 (줄·대기 16건, 사람·인파 15건), 작년 니케 금요일(패스트 기준)·토요일 아침 7시 무렵 현장 사진이 많이 읽혔습니다.',
+    '몇 시에 가야 하는지 (10건), 첫차 (8건), 철야 (7건) 질문이 이어집니다. 금요일 새벽 3시부터 함께 철야할 사람을 구하는 글도 있습니다.',
+    '처음 가는 사람의 질문이 10건입니다. 아침부터 줄을 서야 굿즈를 살 수 있는지, 옷차림은 어떻게 하는지 묻습니다.',
+    '올해 부스 증정품에 원형 가방이 많다는 글과 카도카와 판매 굿즈 정보가 읽혔습니다. 제목에 나온 부스 이름은 니케가 가장 많습니다 (10건).',
+  ],
+  words: [['패스트', 20], ['줄·대기', 16], ['사람·인파', 15], ['작년', 14], ['몇 시', 10], ['처음 (첫 방문)', 10], ['첫차', 8], ['취소', 8], ['철야', 7], ['양도', 3]],
+  topics: [['티켓·입장권', 31], ['금요일 (12/4·첫날 포함)', 24], ['대기·오픈런', 17], ['토요일', 13], ['굿즈·MD', 12], ['무대·성우·방송', 7], ['날씨·옷차림', 6], ['일요일', 4], ['나눔·양도', 3], ['코스어·코스프레', 3], ['숙소·교통', 2], ['스탬프·미션', 1]],
+  goods: [['가방·백팩', 5], ['피규어·인형', 1], ['스카잔·의류', 1]],
+  booths: [['A17', 10], ['A16', 3], ['A11', 3], ['B03', 3], ['B08', 2], ['A33', 2], ['A12', 1], ['A02', 1], ['A10', 1], ['B02', 1], ['C01', 1]],
+  /* [주제, 부스, 조회, 댓글] */
+  reads: [
+    ['티켓 취소 방법을 묻는 글', '', 591, 4], ['금·토 인파를 묻는 글이 많아 작년 사진을 올린 글', '', 576, 19],
+    ['작년 니케 부스 사진', 'A17', 529, 10], ['작년 니케 금요일 사진 (패스트 입장 기준)', 'A17', 519, 5],
+    ['작년 토요일 아침 7시 무렵 현장 사진', '', 506, 2], ['카도카와 판매 굿즈 정보', 'B08', 487, 4],
+    ['올해 부스 증정품에 원형 가방이 많다는 글', '', 486, 6], ['처음인데 아침부터 줄을 서야 굿즈를 살 수 있는지 묻는 글', '', 475, 6],
+  ],
+  hot: [
+    ['첫 철야(밤샘 대기) 준비 질문', '', 281, 20], ['금·토 인파를 묻는 글이 많아 작년 사진을 올린 글', '', 576, 19],
+    ['패스트 티켓 양도가 되는지 묻는 글', '', 346, 14], ['옷차림(드레스코드) 질문', '', 473, 12],
+    ['처음 가는 사람의 질문', '', 290, 11], ['금요일 새벽 3시부터 함께 철야할 사람을 구하는 글', '', 293, 11],
+    ['블루 스테이지 관련 글', '', 356, 10], ['토요일 첫차로 6시 반~7시에 도착하면 어떤지 묻는 글', '', 275, 10],
+  ],
+};
+const isAgfGallery = u => /^https:\/\/(?:gall|m)\.dcinside\.com\/[^?#]*\?(?:[^#]*&)?id=agf(?:[&#]|$)/.test(String(u || '')) || /^https:\/\/m\.dcinside\.com\/board\/agf(?:\/|$)/.test(String(u || ''));
+function renderGallery(){
+  const el = document.getElementById('agfgal');
+  if (!el) return;
+  const G = GALLERY;
+  const num = n => n.toLocaleString('ko-KR');
+  const chip = code => byCode[code] ? `<span class="code sm ${byCode[code].cat}">${code}</span>` : '';
+  const bars = rows => { const max = Math.max(...rows.map(r => r.n)); return `<ul class="bars">${rows.map(r => `<li class="bar-row" title="${esc(r.name + ' ' + r.n + '건')}"><span class="nm">${r.code ? chip(r.code) : ''}<span>${esc(r.name)}</span></span><span class="bar-track"><span class="bar-fill" style="display:block;width:${(r.n / max * 100).toFixed(1)}%"></span></span><span class="val">${r.n}</span></li>`).join('')}</ul>`; };
+  const kchips = arr => `<div class="kchips">${arr.map(([k, n]) => `<span class="kchip">${esc(k)}<b>${n}</b></span>`).join('')}</div>`;
+  const plain = arr => `<ul class="plain">${arr.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
+  const list = (rows, first) => `<ul class="reads">${rows.map(([t, code, v, c]) => `<li><span>${chip(code)}${esc(t)}</span><span class="v">${first === 'c' ? `댓글 ${num(c)} · 조회 ${num(v)}` : `조회 ${num(v)} · 댓글 ${num(c)}`}</span></li>`).join('')}</ul>`;
+  const auto = trdItems().filter(it => isAgfGallery(it.url));
+  const autoBody = !siteMode() ? '<p>설치형 사이트에서만 보입니다.</p>'
+    : auto.length ? `<ul class="news-list trd-list">${auto.map(trdItemHTML).join('')}</ul>`
+    : `<p>${TRD ? '자동 수집에 아직 이 갤러리 글이 걸리지 않았습니다.' : '불러오는 중입니다.'}</p>`;
+  el.innerHTML =
+    `<div class="cos-intro"><h2 class="sec-h">AGF 갤러리 동향</h2><span class="tr-stamp">${esc(G.at)} 집계 · 요청할 때만 갱신</span><p class="rt-lead">디시인사이드 AGF 마이너 갤러리에 ${esc(G.from)} ~ ${esc(G.to)} (약 ${G.hours}시간) 동안 글 <b>${num(G.total)}건</b>이 올라왔고, 제목에 「${esc(G.words[0][0])}」가 든 글이 <b>${G.words[0][1]}건</b>으로 가장 많았습니다.</p></div>` +
+    `<section class="cos-group"><h2>지금 화제</h2><p>글 제목을 읽고 정리한 것입니다. 본문과 댓글은 보지 않았습니다.</p>${plain(G.talk)}</section>` +
+    `<section class="cos-group"><h2>시간대별 글 수</h2><p>읽은 ${num(G.total)}건을 올라온 시각으로 나눴습니다. 조회 합계 ${num(G.views)}, 댓글 합계 ${num(G.comments)}, 사진이 있는 글 ${num(G.pics)}건입니다.</p>${bars(G.days.map(([name, n]) => ({name, n})))}</section>` +
+    `<section class="cos-group"><h2>말머리별 글 수</h2>${bars(G.heads.map(([name, n]) => ({name, n})))}</section>` +
+    `<section class="cos-group"><h2>제목에 나온 주제</h2><p>커뮤니티 반응 탭의 아카라이브 기준에 「첫날·몇 시·날씨」 같은 낱말을 조금 더했습니다. 한 글이 여러 주제에 걸릴 수 있습니다.</p>${bars(G.topics.map(([name, n]) => ({name, n})))}<p>자주 나온 낱말</p>${kchips(G.words)}<p>제목에 이름이 나온 굿즈</p>${kchips(G.goods)}</section>` +
+    `<section class="cos-group"><h2>제목에 나온 부스·게임</h2><p>게임·부스 이름이 제목에 직접 나온 글만 셌습니다.</p>${bars(G.booths.map(([code, n]) => ({name: (byCode[code] || {}).name || code, code, n})))}</section>` +
+    `<section class="cos-group"><h2>많이 본 글</h2><p>주제만 적었고 글 제목과 작성자는 싣지 않았습니다.</p>${list(G.reads, 'v')}</section>` +
+    `<section class="cos-group"><h2>댓글이 많은 글</h2>${list(G.hot, 'c')}</section>` +
+    `<section class="cos-group"><h2>자동 수집 화제 중 이 갤러리 글</h2><p>커뮤니티 반응 탭의 자동 수집(웹 검색)에 이 갤러리 글이 걸리면 여기에도 보입니다.</p>${autoBody}</section>` +
+    `<section class="cos-group"><h2>집계 방법과 한계</h2>${plain([
+      `${G.at}에 내장 브라우저로 갤러리 목록 ${G.pages}쪽을 쪽마다 8초 간격으로 읽었습니다. 공지·설문·광고 줄은 뺐습니다.`,
+      '목록에 보이는 말머리·제목·시각·조회·추천·댓글 수만 봤습니다. 작성자 칸, 글 본문, 댓글은 읽지 않았습니다.',
+      '주제와 낱말은 제목만 보고 셌습니다. 제목에 없는 내용은 세지 못했고, 같은 낱말이 다른 뜻으로 쓰인 글이 섞일 수 있습니다.',
+      '이 갤러리는 행사에 가는 사람들의 질문이 많아, 입장·줄·티켓 이야기가 실제 현장보다 크게 보일 수 있습니다.',
+      '자동으로 갱신되지 않습니다. 「갤러리 갱신」이라고 요청하면 다시 집계합니다.',
+    ])}<p class="src"><a href="${G.url}" target="_blank" rel="noopener">AGF 마이너 갤러리</a></p></section>`;
 }
 
 /* 갤러리 */
@@ -2203,7 +2273,7 @@ function closeGallery(){
   if (galOpener && galOpener.focus) galOpener.focus();
 }
 
-const VIEWS = ['booths','cosplay','official','route','goods','budget','trend'];
+const VIEWS = ['booths','cosplay','official','route','goods','budget','trend','agfgal'];
 function show(view){
   if (!VIEWS.includes(view)) view = 'booths';
   VIEWS.forEach(v => {
@@ -2272,13 +2342,13 @@ document.addEventListener('click', e => {
 });
 
 applyTheme();
-renderFacts(); renderControls(); renderBooths(); renderCos(); renderOfficial(); renderRoute(); renderGoods(); renderBudget(); renderTrend();
+renderFacts(); renderControls(); renderBooths(); renderCos(); renderOfficial(); renderRoute(); renderGoods(); renderBudget(); renderTrend(); renderGallery();
 show(location.hash.slice(1));
 </script>
 <script>
 /* 별도 사이트 전용: 오프라인 저장 등록, 사진 미리 받기, 설치 안내, 새 버전 알림, 최신 소식 */
 (() => {
-  const BUILD = '20261201-083423', IMG_MB = 60;
+  const BUILD = '20261201-094901', IMG_MB = 60;
   const IMG_CACHE = 'agf-img-v1', SHELL_CACHE = 'agf-shell-v1';
   const RUN_URL = 'https://github.com/mintconcert721/agf2026-guide/actions/workflows/collect.yml';
   const bar = document.getElementById('pwa');
@@ -2337,6 +2407,7 @@ show(location.hash.slice(1));
       TRD_STATE = navigator.onLine ? 'error' : 'offline';
     }
     renderTrend();
+    if (typeof renderGallery === 'function') renderGallery();
   }
   window.agfTrendLoad = loadTrend;
 
