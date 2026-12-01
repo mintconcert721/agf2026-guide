@@ -417,6 +417,44 @@ main .wrap{padding-block:20px 48px}
 .gal figure img{display:block;width:100%;height:auto;background:var(--sunk)}
 .gal figure.hl{outline:3px solid var(--sign);outline-offset:-3px}
 .gal-note{font-size:12px;color:var(--muted);margin:6px 0 0}
+/* 위치 보기 (공식 배치도) */
+.step-btns{display:flex;flex-wrap:wrap;gap:6px}
+.gal.is-map .gal-body{overflow:auto}
+.gal.is-map .gal-inner{max-width:none;display:block;width:max-content;min-width:100%}
+.map-tools{position:sticky;left:0;top:-16px;z-index:3;display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:-16px 0 10px;padding:10px 0;background:var(--bg);max-width:calc(100vw - 32px)}
+.map-tools button{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:4px 14px;font-weight:700;cursor:pointer}
+.map-tools button[aria-pressed="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.map-wrap{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:8px;background:#fff}
+.map-wrap img{display:block;width:100%;height:auto}
+.map-hl{position:absolute;border:3px solid #ff2d55;border-radius:4px;box-shadow:0 0 0 3px #fff,0 0 0 4000px rgba(0,0,0,.35);animation:map-pulse 1.4s ease-in-out infinite;pointer-events:none}
+@keyframes map-pulse{50%{border-color:#ffcc00}}
+@media (prefers-reduced-motion:reduce){.map-hl{animation:none}}
+/* 12/4 통합 시간표 */
+.tl-filters{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 8px}
+.tl-filters button{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600;cursor:pointer}
+.tl-filters button[aria-pressed="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.tl-list{list-style:none;margin:10px 0 12px;padding:0;display:grid;gap:6px}
+.tl-row{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:8px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.tl-row.mine{border-color:var(--sign);box-shadow:inset 4px 0 0 var(--sign)}
+.tl-row.past{opacity:.5}
+.tl-t{font-family:var(--f-code);font-weight:700;font-variant-numeric:tabular-nums;line-height:1.25}
+.tl-t small{display:block;font-weight:500;color:var(--muted);font-size:12px}
+.tl-who{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13px}
+.tl-who .hall{font-size:12px;line-height:18px}
+.tl-x{min-width:0}
+.tl-x p{margin:3px 0 0;font-size:14px;overflow-wrap:anywhere}
+.tl-now{display:flex;align-items:center;gap:8px;color:#e0204a;font-weight:800;font-size:13px}
+.tl-now::before,.tl-now::after{content:"";flex:1;border-top:2px solid #e0204a}
+/* 게임별 굿즈 판매처 */
+.ip-cols{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.ip-g{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.ip-g h3{margin:0 0 8px;font-size:15px}
+.ip-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.ip-list li{display:flex;gap:8px;align-items:flex-start}
+.ip-list .t{flex:1;min-width:0;font-size:13px;overflow-wrap:anywhere}
+.ip-list .t b{margin-right:6px}
+.ip-list .t .hall{font-size:12px;line-height:18px}
+.ip-list small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
 
 footer.page{border-top:1px solid var(--line);margin-top:8px}
 footer.page .wrap{padding-block:18px 36px;font-size:12px;color:var(--muted);display:grid;gap:6px}
@@ -488,6 +526,7 @@ body{margin:0}
     <button class="tab" role="tab" id="tab-booths" aria-controls="view-booths" data-view="booths">부스·굿즈·증정<span class="n" id="n-booths"></span></button>
     <button class="tab" role="tab" id="tab-cosplay" aria-controls="view-cosplay" data-view="cosplay">12/4 코스어<span class="n" id="n-cos"></span></button>
     <button class="tab" role="tab" id="tab-official" aria-controls="view-official" data-view="official">공식 굿즈·무대</button>
+    <button class="tab" role="tab" id="tab-timeline" aria-controls="view-timeline" data-view="timeline">12/4 시간표</button>
     <button class="tab" role="tab" id="tab-route" aria-controls="view-route" data-view="route">내 동선</button>
     <button class="tab" role="tab" id="tab-goods" aria-controls="view-goods" data-view="goods">굿즈 먼저</button>
     <button class="tab" role="tab" id="tab-budget" aria-controls="view-budget" data-view="budget">예산</button>
@@ -527,6 +566,9 @@ body{margin:0}
 
     <section class="view" id="view-official" role="tabpanel" aria-labelledby="tab-official" hidden>
       <div class="off" id="official"></div>
+    </section>
+    <section class="view" id="view-timeline" role="tabpanel" aria-labelledby="tab-timeline" hidden>
+      <div class="tl" id="timeline"></div>
     </section>
 
     <section class="view" id="view-route" role="tabpanel" aria-labelledby="tab-route" hidden>
@@ -764,7 +806,7 @@ const INFO = {
     day:'11:00 코스플레이쇼 (전원) · 11:30 퀴즈·1대1 데이트권 추첨 · 13:00 코스플레이쇼 (캐시벨·테라라·루루카) · 14:00 (애니스·멧사·한요요) · 14:30 퀴즈·데이트권 추첨 · 16:30 (도산소옥·살레) · 17:00 럭키드로우',
     st:'ok', src:[['AGF 특별 페이지','https://azurpromilia.nexon.com/events/2026/11/agf2026'],['코스어 공지 11/17','https://azurpromilia.nexon.com/news/notice/3582194'], NOTION]},
   A17:{what:'「승리의 날개호」 부스 · 탑승 포토 이벤트',
-    g:['홍련: 신살 스카잔 290,000원','2026 AGF 갓데스 패키지 84,000원','마리안: 퀸 라스트 어펙션 오르골 패키지 58,000원 (1인 2개)','홍련: 신살 망토 담요 58,000원','도로롱 크로스백 39,000원','데스크 장패드 2종 32,000원','글리터 스탠드 3종 32,000원','DORO 스노우볼 28,000원','목단 - 화중지향 부채 19,000원','무기 메탈 키링 4종 (레드 후드·마리안: 퀸·홍련: 신살·라푼젤: 생츄어리) 18,000원','랜덤 홀로그램 캔뱃지 11종 6,000원 외 (일반 상품 옵션별 5개까지)'],
+    g:['2026 AGF 갓데스 패키지 84,000원','랜덤 홀로그램 캔뱃지: 2026 AGF (11종) 6,000원','무기 메탈 키링 4종 (레드 후드·마리안: 퀸·홍련: 신살·라푼젤: 생츄어리) 18,000원','목단 - 화중지왕 부채 19,000원','홍련: 신살 망토 담요 58,000원','도로롱 크로스백 39,000원','슈로롱 동전 지갑 27,000원','아크릴 스탠드 3종 (마리안: 퀸·홍련: 신살·라푼젤: 생츄어리) 19,000원','아크릴 스탠드 3종 (라플라스: 얼티밋 히어로·드레이크: 그레이트 빌런·맥스웰: 오디너리 미케닉) 18,000원','랜덤 버스트 키링 (7종) 9,000원','마리안: 퀸 - 라스트 어펙션 오르골 패키지 58,000원 (1인 2개)','데스크 장패드 2종 32,000원','홍련: 신살 스카잔 290,000원 (L·XXL)','랜야드 패키지 2종 (렌티큘러 포토카드 포함) 18,000원','글리터 스탠드 3종 32,000원','DORO 플레잉카드 28,000원','DORO 스노우볼 더 메모리즈 28,000원','DORO의 몽글몽글 가습기 39,000원','공식 굿즈 리스트 18종 · 일반 상품은 옵션별 5개까지, 랜덤 상품은 수량 제한 없음'],
     gift:['스탬프 3개 (앱 설치 인증·공식 채널 구독·부스 사진 SNS 업로드) → 돌림판: AGF 캔뱃지·아크릴 스탠드·4주년 금속 메달 중 1 (1인 하루 1회)','스탬프 완료 + 럭키드로우 티켓 → 승리의 날개호 탑승권 추첨 (13:30·14:50 회차, 니케들과 포토)','11:00 퀴즈 쇼 정답 → 아크릴 스탠드 3종','13:50 미니게임 참가 → 4주년 금속 메달 (결과별 추가 굿즈)'],
     cos:[['야살','마리안: 퀸'],['릴루','홍련: 신살'],['윤선요','라푼젤: 생츄어리'],['에키홀릭','라피: 레드 후드'],['셀포','아니스: 스타'],['슈마','네온: 비전 아이']], cosDay:'all',
     cosNote:'공식 코스플레이어 6명 (공지 원문 확인) · 일자별 출연 미표기 · 무대 코스프레 쇼는 3일 모두 있음',
@@ -1023,8 +1065,8 @@ const ROUTE_STEPS = [
       {l:'무기 메탈 키링 (마리안: 퀸)', p:18000, q:1, g:'nikke', i:'무기 메탈 키링 (4종 중 1개)'},
       {l:'무기 메탈 키링 (홍련: 신살)', p:18000, q:1, g:'nikke', i:'무기 메탈 키링 (4종 중 1개)'},
       {l:'마리안: 퀸 - 라스트 어펙션 오르골 패키지', p:58000, q:1, d:'아크릴 오르골 + 웨딩 AR 카드 · 1인 2개까지', g:'nikke', i:'마리안: 퀸 라스트 어펙션 오르골 패키지'},
-      {l:'목단 - 화중지향 부채', p:19000, q:1, g:'nikke', i:'목단 - 화중지향 부채'},
-      {l:'DORO 스노우볼', p:28000, q:1, g:'nikke', i:'DORO 스노우볼'},
+      {l:'목단 - 화중지왕 부채', p:19000, q:1, g:'nikke', i:'목단 - 화중지왕 부채'},
+      {l:'DORO 스노우볼 더 메모리즈', p:28000, q:1, g:'nikke', i:'DORO 스노우볼 더 메모리즈'},
     ],
     perk:'구매 금액 특전은 공지되지 않았습니다. 일반 상품은 옵션별 5개까지, 랜덤 상품은 제한 없이 살 수 있습니다.'},
   {id:'nikke-stamp', t:'10:30', code:'A17', title:'니케 스탬프와 돌림판', body:'스탬프는 앱 설치 인증·공식 채널 구독·부스 사진 SNS 업로드 3개입니다. 돌림판은 1인 하루 1회이고, 그날 경품이 떨어지면 끝납니다. 럭키 드로우 티켓은 13:10 1차 추첨 전에 냅니다.',
@@ -1157,7 +1199,8 @@ const BUDGET = [
     tiers:[[0,'타포린백'],[50000,'뽑기권 10장 (쿠폰, 계정당 1회)'],[100000,'윾돌이 자석 3종 중 택1','per',3],[200000,'산타 유스티아 금속 책갈피 (1회)']],
     note:'성인 인증(사진이 있는 신분증)이 있어야 살 수 있습니다. 키오스크로 주문하고 픽업존에서 받으며, 일반 상품은 옵션별 5개까지입니다.'},
   {id:'nikke', code:'A17', main:1, name:'승리의 여신: 니케 굿즈',
-    items:[['홍련: 신살 스카잔',290000],['2026 AGF 갓데스 패키지',84000],['마리안: 퀸 라스트 어펙션 오르골 패키지',58000,2],['홍련: 신살 망토 담요',58000],['도로롱 크로스백',39000],['데스크 장패드 (2종 중 1개)',32000],['글리터 스탠드 (3종 중 1개)',32000],['랜덤 홀로그램 캔뱃지 (11종)',6000],['무기 메탈 키링 (4종 중 1개)',18000],['목단 - 화중지향 부채',19000],['DORO 스노우볼',28000]],
+    items:[['홍련: 신살 스카잔',290000],['2026 AGF 갓데스 패키지',84000],['마리안: 퀸 라스트 어펙션 오르골 패키지',58000,2],['홍련: 신살 망토 담요',58000],['도로롱 크로스백',39000],['데스크 장패드 (2종 중 1개)',32000],['글리터 스탠드 (3종 중 1개)',32000],['랜덤 홀로그램 캔뱃지 (11종)',6000],['무기 메탈 키링 (4종 중 1개)',18000],['목단 - 화중지왕 부채',19000],['DORO 스노우볼 더 메모리즈',28000],
+      ['슈로롱 동전 지갑',27000],['아크릴 스탠드 (마리안·홍련·라푼젤 중 1개)',19000],['아크릴 스탠드 (라플라스·드레이크·맥스웰 중 1개)',18000],['랜덤 버스트 키링 (7종)',9000],['랜야드 패키지 (2종 중 1개)',18000],['DORO 플레잉카드',28000],['DORO의 몽글몽글 가습기',39000]],
     note:'금액별 구매 특전은 공지되지 않았습니다. 일반 상품은 옵션별 5개까지입니다.'},
   {id:'ao', code:'A33', main:1, name:'아스트라에 오라티오 굿즈',
     items:[['티저 아트북',25000,2],['2027 캘린더',20000,2],['아크릴 액자',28000,2],['데스크 매트',25000,2],['캐릭터 캔뱃지 (2종 중 1개)',6000],['하프컷 스티커 낱개 (2종 중 1개)',3000],['하프컷 스티커 2종 세트',5000],['미니 아크릴 블록',6000,2]],
@@ -1358,6 +1401,157 @@ const GOODS_UNK = [
   '이동 시간은 추정입니다 (같은 홀 안 5분, 1홀↔4홀은 붐빌 때 10분 안팎).',
 ];
 
+/* 12/4 통합 시간표: [시작, 끝(없으면 ''), 부스(행사 전체는 '', 블루 스테이지는 'BLUE'), 프로그램]
+   출처: 각 부스 공지 이미지(노션 정리본 경유)와 공식 스테이지 페이지. 시각이 공개된 것만 싣는다 (12/1 정리) */
+const TIMELINE = [
+  ['09:30','','','패스트 티켓 입장 (검표는 08:00부터)'],
+  ['09:50','10:20','A17','웰컴 오프닝'],
+  ['10:00','','','일반 입장'],
+  ['10:00','','A10','매 정각 부스 깜짝 타임 시작 (18:00까지, 경품 없음)'],
+  ['10:00','','A11','카제나 핫피 배부 시작 (함장 Lv.55 이상, 하루 150장 · EVENT 존)'],
+  ['10:00','','A11','카제나 코스어 그리팅'],
+  ['10:00','','A33','영지관리회 웰컴 그리팅'],
+  ['10:00','','A33','시나리오 상영 첫 회 (1관 프롤로그 · 관마다 회차 다름)'],
+  ['10:00','10:30','A14','타소가레관에 어서오세요!'],
+  ['10:20','10:50','A17','코스프레 쇼'],
+  ['10:30','','A06','퀴즈 오브 페이트'],
+  ['10:30','','A12','코스프레 포토타임'],
+  ['11:00','11:50','A17','퀴즈 쇼 (정답 시 아크릴 스탠드 3종)'],
+  ['11:00','12:00','A17','포토존 코스어 (11:00 윤선요·에키홀릭 · 11:20 야살·셀포 · 11:40 릴루·슈마)'],
+  ['11:00','','A02','코스프레 갈라쇼 「은빛 스테이지」'],
+  ['11:00','','A11','카제나 퀴즈 타임과 코스어 포토타임'],
+  ['11:00','11:30','A16','코스플레이쇼 (공식 코스어 전원)'],
+  ['11:00','11:30','A14','메이츠 호흡 테스트'],
+  ['11:00','','B01','웹툰 퀴즈 타임 〈더 복서〉 (메인 스테이지)'],
+  ['11:00','','D02','아이바배 흑백 주사위 챌린지 예선 (회차당 준결승권 25장)'],
+  ['11:00','17:30','D20','미스틱뮤즈 체키 (시간대별 3명)'],
+  ['11:30','','A02','추리쇼 「늑대인간의 정체를 밝혀라」'],
+  ['11:30','12:00','A16','아비의 냠냠 퀴즈 · 1대1 데이트권 추첨'],
+  ['11:30','','A12','리베르타·베일라 오디오 쇼'],
+  ['11:30','','A33','인플루언서 초청 이벤트 (고뇨·앙리형)'],
+  ['11:30','','A06','RZ COS 코스프레 스테이지'],
+  ['11:45','12:30','BLUE','VO6 ON STAGE (큐랑·니야·만디 + 오토카도 루키)'],
+  ['12:00','12:30','A17','VOICE OF NIKKE 성우 토크·낭독 (김보나·전숙경, 진행 박요한)'],
+  ['12:00','12:30','A16','타임어택 대결'],
+  ['12:00','12:30','A14','메이츠 호흡 테스트'],
+  ['12:00','','D20','미스틱뮤즈 전원 포토타임'],
+  ['12:30','','A11','카제나 오타게 배우기 (응원봉 하루 50개)'],
+  ['12:30','','A06','퀴즈 오브 페이트'],
+  ['12:30','','D02','아이바배 흑백 주사위 챌린지 예선'],
+  ['12:30','13:00','A14','Dev Playthrough 상영회'],
+  ['12:40','13:00','A17','코스프레 포토 타임'],
+  ['13:00','13:30','A17','방문 코스플레이어 포토타임 (포토존)'],
+  ['13:00','','A02','성우 토크쇼 (신나리·강성우·김채림 외 2명)'],
+  ['13:00','','A04','명일방주 성우 토크쇼 〈로도스 라운지〉'],
+  ['13:00','','A11','카제나 DJ ESAI'],
+  ['13:00','','A12','도전! 쁘든벨 퀴즈'],
+  ['13:00','13:30','A16','코스플레이쇼 (캐시벨·테라라·루루카)'],
+  ['13:00','14:00','A14','파레이돌리아 개발자 토크 (김용하 EPD·차민서 PD·미플 디렉터)'],
+  ['13:00','','B03','니벨아레나 니케 코스어 런웨이·촬영회'],
+  ['13:00','13:45','BLUE','V-LUP 미니 콘서트 (시트리·리미·헤도·키키모라·루벨린)'],
+  ['13:10','13:30','A17','럭키 드로우 1차 (그 전에 티켓 제출)'],
+  ['13:30','13:50','A17','승리의 날개호 탑승 1회차 (당첨자 · 야살·윤선요·릴루)'],
+  ['13:30','','A33','웰컴 그리팅'],
+  ['13:30','','A06','코스프레 페스티벌'],
+  ['13:50','','A17','미니게임 〈Let’s Play Soda!〉 (참가자 전원 메달)'],
+  ['14:00','','A04','스텔라 소라 드로잉쇼 (일러스트레이터 nemoga)'],
+  ['14:00','','A11','카제나 퍼스트존 우선 관람 시작'],
+  ['14:00','14:30','A16','코스플레이쇼 (애니스·멧사·한요요)'],
+  ['14:00','','B01','웹툰 퀴즈 타임 〈입학용병〉'],
+  ['14:00','','B03','니벨아레나 카드 퀴즈 (MC 기무기훈)'],
+  ['14:15','15:00','BLUE','Magical World☆MEU! (지한·이비·수아·카나·초은)'],
+  ['14:30','','A02','퀴즈쇼'],
+  ['14:30','15:00','A16','아비의 냠냠 퀴즈 · 1대1 데이트권 추첨'],
+  ['14:30','','A06','퀴즈 오브 페이트'],
+  ['14:30','','D02','아이바배 흑백 주사위 챌린지 예선'],
+  ['14:30','','D20','미스틱뮤즈 전원 포토타임'],
+  ['14:30','15:00','A14','Dev Playthrough 상영회'],
+  ['14:50','15:30','A17','승리의 날개호 탑승 2회차 (당첨자 · 슈마·에키홀릭·셀포)'],
+  ['14:50','','A04','1차 럭키드로우 (스텔라 소라·작혼)'],
+  ['15:00','','A33','특구청 입문 퀴즈쇼'],
+  ['15:00','','A04','스페셜 인터랙션'],
+  ['15:00','','A12','리베르타의 글루톡 타임'],
+  ['15:00','15:30','A16','타임어택 대결'],
+  ['15:00','16:00','D17','그린기린 코스프레 모델 12명 무료 포토타임'],
+  ['15:15','','A04','명일방주 디펜스 쇼'],
+  ['15:30','16:30','A17','OST 밴드 미니 콘서트'],
+  ['15:30','','A11','카시우스의 마술쇼'],
+  ['15:30','','A06','RZ COS 코스프레 스테이지'],
+  ['15:30','16:00','A14','타소가레관 리스닝 파티 (Mitsukiyo·미플 디렉터)'],
+  ['15:30','16:15','BLUE','h.a.l.o 스페셜 스테이지 (하로하·모아·레비얀·유키)'],
+  ['16:00','','A02','럭키드로우'],
+  ['16:00','','A11','성우 라이브 더빙 (달리아·레노아)'],
+  ['16:00','','A12','코스프레 포토타임'],
+  ['16:00','16:30','A16','다같이 가위바위보'],
+  ['16:00','','B01','웹툰 퀴즈 타임 〈별을 품은 소드마스터〉'],
+  ['16:00','','B03','니벨아레나 니케 코스어 런웨이·촬영회'],
+  ['16:00','16:30','A14','Dev Playthrough 상영회'],
+  ['16:00','17:00','D17','그린기린 체키 촬영 (17:30부터 수령)'],
+  ['16:20','','A04','코스프레 쇼 〈올스타 앙상블〉'],
+  ['16:20','','A33','상영 마지막 회차 (2관 16:20 · 3관 16:50 · 1관 17:05)'],
+  ['16:30','17:00','A17','코스프레 쇼'],
+  ['16:30','17:00','A17','방문 코스플레이어 포토타임 (포토존)'],
+  ['16:30','','A33','스페셜 럭키드로우'],
+  ['16:30','17:00','A16','코스플레이쇼 (도산소옥·살레)'],
+  ['16:30','','A06','대미지 트라이얼'],
+  ['16:30','','D02','아이바배 흑백 주사위 챌린지 준결승'],
+  ['16:30','17:00','A14','메이츠 호흡 테스트'],
+  ['16:45','17:30','BLUE','LIGHTSUM 미니 콘서트'],
+  ['16:50','','A04','파이널 럭키드로우'],
+  ['17:00','17:30','A17','럭키 드로우 2차'],
+  ['17:00','17:30','A17','포토존 코스어 (릴루·슈마)'],
+  ['17:00','','A11','OX 퀴즈 · 24K 골드카드 럭키드로우'],
+  ['17:00','','A16','아주르 특별 교역소 (럭키드로우: 갤럭시 S26 울트라·캐릭터 쿠션)'],
+  ['17:00','','A12','덕후찌개 피날레 공연'],
+  ['17:00','','A10','특특대 우로롱 쿠션 추첨 (SNS 인증 참여자 5명)'],
+  ['17:00','17:30','A14','Dev Playthrough 상영회'],
+  ['17:15','','A02','코스프레 갈라쇼'],
+  ['17:30','17:50','A17','코스프레 포토 타임'],
+  ['17:30','','D20','미스틱뮤즈 전원 포토타임'],
+  ['17:45','','A02','클로징 (MC 도티·김효진)'],
+  ['17:50','18:00','A17','피날레 무대 인사'],
+  ['18:00','','','행사 종료'],
+];
+
+/* 공식 부스 배치도 위 부스 위치: [왼쪽, 위, 너비, 높이] (배치도 너비·높이의 1만분율)
+   배치도: AGF 2026 공식 「부스 배치도」 (agfkorea.com/event?idx=3, floor_2.jpg) 를 3000px로 줄인 것 (12/1) */
+const MAP_IMG = {"src": "img/map/floor.webp", "w": 3000, "h": 1768}; /* @@MAPIMG@@ */
+const BOOTH_POS = Object.fromEntries([["A01",4024,7801,374,467],["A02",4770,7475,922,793],["A03",6116,7479,275,793],["A04",6750,7647,704,626],["A05",660,6628,270,304],["A06",2162,6219,735,780],["A07",3180,6373,449,613],["A08",6664,5364,372,776],["A09",7381,5725,275,326],["A10",7909,5267,275,467],["A11",346,3676,307,1869],["A12",922,3680,941,934],["A13",3027,3922,369,793],["A14",4461,4099,925,762],["A15",4230,3354,465,304],["A16",5074,2874,933,784],["A17",6622,2556,621,736],["A18",933,3028,187,150],["A19",2211,3023,94,150],["A20",346,2874,187,145],["A21",933,2874,187,145],["A22",1530,2869,270,145],["A23",346,2393,187,145],["A24",1278,2389,96,150],["A25",1530,2398,270,145],["A26",1962,2389,91,150],["A27",933,2239,187,150],["A28",346,1820,91,141],["A29",1309,1816,182,145],["A30",777,1657,184,150],["A31",1904,1657,177,150],["A32",2468,599,174,626],["A33",2957,595,1850,626],["A34",5144,815,273,410],["A35",5794,599,182,626],["B01",3076,7479,644,793],["B02",8722,7479,553,793],["B03",4024,5408,909,1578],["B04",5230,6523,465,467],["B05",6100,6223,187,776],["B06",7906,6214,278,771],["B07",9382,6677,81,304],["B08",1720,5245,169,480],["B09",2432,5421,182,304],["B10",2276,4385,478,467],["B11",2403,3671,239,309],["B12",1962,3023,96,150],["B13",3146,3028,179,150],["C01",1242,7638,559,630],["C02",7454,6686,177,295],["C03",3177,5104,449,621],["C04",3713,3354,182,304],["C05",686,3023,96,150],["C06",1278,3023,94,150],["C07",1530,3028,270,145],["C08",2463,3028,179,145],["C09",2803,2865,182,309],["C10",686,2869,96,145],["C11",2211,2869,94,145],["C12",2463,2869,179,145],["C13",6695,1490,548,626],["C14",346,2234,187,150],["C15",686,2234,96,150],["C16",1530,2239,270,150],["C17",1962,2230,91,150],["C18",2221,2230,91,150],["C19",1120,1816,184,150],["C20",1904,1816,177,150],["C21",346,1662,91,145],["C22",590,1657,184,150],["C23",1120,1657,372,150],["C24",1650,1657,96,150],["C25",351,917,465,304],["C26",1471,599,174,626],["C27",1969,599,174,626],["D01",839,7629,133,225],["D02",2162,7475,468,793],["D03",7867,7748,491,524],["D04",9384,6051,75,604],["D05",1063,5421,273,304],["D06",5144,5408,548,317],["D07",5916,5403,372,322],["D08",5643,4099,364,762],["D09",6454,4099,800,762],["D10",346,3028,187,145],["D11",1281,2869,91,145],["D12",1964,2869,91,145],["D13",3146,2874,179,145],["D14",688,2393,91,145],["D15",933,2398,187,145],["D16",2221,2389,91,150],["D17",2463,2230,179,304],["D18",5329,1811,361,613],["D19",1281,2230,94,150],["D20",590,1816,369,145],["D21",1650,1816,96,145],["D22",2247,1657,179,304],["D23",1063,921,179,304],["E01",6415,599,374,150],["E02",6794,599,273,150],["E03",7069,599,179,150],["R01",1346,6320,449,613],["R02",6643,6518,457,630],["R03",3715,4099,449,617],["R04",2949,1639,478,665],["R05",4341,1639,478,661],["R06",6412,758,837,353]].map(([k, ...v]) => [k, v]));
+/* 부스가 아닌 곳 (시간표에 나오는 무대) */
+const MAP_SPOTS = {BLUE: {name: '블루 스테이지', hall: 5, pos: [8415, 4883, 720, 1595]}};
+
+/* 게임별 굿즈 판매처: 게임 부스 밖에서도 같은 게임 굿즈를 파는 곳 (각 부스 공지 기준, 12/1) */
+const IP_SELLERS = [
+  {ip: '승리의 여신: 니케', rows: [
+    ['A17', '공식 굿즈 18종 (갓데스 패키지·오르골·DORO 굿즈 등), 가격은 부스 정보에 있습니다'],
+    ['C25', '라이선스 굿즈: DORO 몽글몽글 가습기·레비아탄 목베개·랜덤 렌티큘러 뱃지 6종 · 테마 구역별 5만 원 이상이면 키비주얼 포스터'],
+    ['B03', '학산(코믹팝): 대원모집 초콜릿 1탄 스페셜 에디션 9,900원 선행 판매 (초콜릿 + 랜덤 포토카드) · 10만 원 이상이면 A4 일러스트 보드'],
+    ['B02', '애니플러스샵: 니케 × 굿스마일 상품'],
+    ['A35', '지니뮤직: 니케 CD PLAYER·4주년 앨범 「AKR/IVE: Complete Edition」 · 10만 원 이상이면 니케 쇼핑백'],
+  ]},
+  {ip: '블루 아카이브', rows: [
+    ['B03', '코믹팝 「세미나」 WINTER NIGHT PARTY MD · 학산 블루 아카이브 오피셜 아트웍스'],
+    ['B02', '애니플러스샵: 블루 아카이브 × 굿스마일 상품'],
+  ]},
+  {ip: '카오스 제로 나이트메어', rows: [
+    ['A11', '공식 굿즈: 응원봉 7종·랜덤 포토카드팩·LD 아크릴 스탠드·장패드 · 3만·5만·10만 원 구매 특전'],
+    ['B02', '애니플러스샵: 카제나 아크릴 블록 4종 각 35,000원 · 3만 원마다 홀로그램 KV 포스터'],
+    ['E02', '애니플러스 콜라보카페: 드링크·푸드를 사면 카제나 포토카드나 스티커'],
+  ]},
+  {ip: '브라운더스트2', rows: [
+    ['A12', '공식 굿즈샵 (키오스크 주문, 사진이 있는 신분증 필요)'],
+    ['C13', '아미아미 (Hobby JAPAN): 아크릴 스탠드 5종 각 21,000원·아크릴 키링 5종·트레이딩 캔뱃지·러버 장패드·태피스트리'],
+  ]},
+  {ip: '봇치 더 록!', rows: [
+    ['B03', '대원씨아이: 봇치 더 록! 외전 7권 특별판·애니 봇치 더 록! 원화집 선행 판매'],
+    ['B04', '애니메이트: 2027 애니메이트 페어 일러스트 굿즈 선행 판매 · 콜라보 자판기 캔 메뉴와 포토존'],
+  ]},
+  {ip: '마법소녀 마도카 마기카', rows: [
+    ['B02', '애니플러스샵: 〈발푸르기스의 회천〉 MD (아크릴 스탠드·태피스트리·캔뱃지) · 2만 원마다 스틸컷 포토카드'],
+    ['E02', '애니플러스 콜라보카페: 「발푸르기스의 밤 스파클링 에이드」 등 테마 메뉴와 특전'],
+  ]},
+];
+
 const CAT = {A:'게임',B:'애니메이션',C:'굿즈·출판',D:'기타',R:'휴게·식음'};
 const ST = {ok:'확인',part:'일부 확인',none:'미공개'};
 const esc = s => String(s ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
@@ -1382,6 +1576,11 @@ const slice = (x, alt, eager) => `<div class="sp" style="aspect-ratio:${SW}/${x.
 const coverOf = code => { const k = imgKeys(code).find(k => IMGS[k].c); return k ? IMGS[k].c : null; };
 const photoCount = code => imgsOf(code).length;
 const pbtn = (code, n, label) => n ? `<button type="button" class="pbtn" data-gal="${esc(code)}">${CAM}${label || '사진'} <b>${n}</b></button>` : '';
+/* 공식 배치도에서 부스 위치 보기 */
+const PIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
+const posOf = code => (code && BOOTH_POS[code]) || (code && MAP_SPOTS[code] && MAP_SPOTS[code].pos) || null;
+const placeName = code => byCode[code] ? byCode[code].name : MAP_SPOTS[code] ? MAP_SPOTS[code].name : String(code || '');
+const mapBtn = code => posOf(code) ? `<button type="button" class="pbtn" data-map="${esc(code)}" aria-label="${esc(placeName(code))} 위치 보기">${PIN}위치</button>` : '';
 
 const state = {hall: 0, cat: '', gift: false, cos: false, photo: false, q: ''};
 
@@ -1446,7 +1645,7 @@ function card(b){
     ${has(b,'gift') ? `<div class="row gift"><span class="lbl">증정 · 특전</span><ul class="list">${b.gift.map(x => `<li>${giftHTML(x)}</li>`).join('')}</ul></div>` : ''}
     ${cos}
     ${has(b,'day') ? `<div class="row"><span class="lbl">12/4 일정</span><p class="day">${esc(b.day)}</p></div>` : ''}
-    <footer class="card-f">${pbtn(b.code, n)}<span class="st st-${st}">${ST[st]}</span>${srcHTML(b)}</footer>
+    <footer class="card-f">${pbtn(b.code, n)}${mapBtn(b.code)}<span class="st st-${st}">${ST[st]}</span>${srcHTML(b)}</footer>
   </article>`;
 }
 
@@ -1483,7 +1682,7 @@ function renderBooths(){
   document.getElementById('quiet').hidden = without.length === 0;
   document.getElementById('quiet-list').innerHTML = without.map(b => {
     const n = photoCount(b.code);
-    return `<li><span class="code sm ${b.cat}">${b.code}</span><span class="t">${esc(b.name)}${b.what ? `<small>${esc(b.what)}${(b.src||[]).map(([l,u]) => ` · <a href="${esc(u)}" target="_blank" rel="noopener">${esc(l)}</a>`).join('')}</small>` : ''}${n ? pbtn(b.code, n) : ''}</span><span class="hall">${b.hall}홀</span></li>`;
+    return `<li><span class="code sm ${b.cat}">${b.code}</span><span class="t">${esc(b.name)}${b.what ? `<small>${esc(b.what)}${(b.src||[]).map(([l,u]) => ` · <a href="${esc(u)}" target="_blank" rel="noopener">${esc(l)}</a>`).join('')}</small>` : ''}${n ? pbtn(b.code, n) : ''}${mapBtn(b.code)}</span><span class="hall">${b.hall}홀</span></li>`;
   }).join('');
   document.getElementById('result-line').innerHTML = `<b>${shown.length}</b>곳 중 내용 공개 <b>${withInfo.length}</b>곳`;
 }
@@ -1557,9 +1756,14 @@ const hm = t => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
 const fmtHM = min => String(Math.floor(min / 60)).padStart(2, '0') + ':' + String(min % 60).padStart(2, '0');
 let DONE = {}, GOT = {};
 try { DONE = JSON.parse(localStorage.getItem('agf-done') || '{}') || {}; GOT = JSON.parse(localStorage.getItem('agf-got') || '{}') || {}; } catch (err) { DONE = {}; GOT = {}; }
+/* 품목 이름을 공식 표기로 바꾼 줄: 예전 체크 키를 새 키로 옮긴다 (12/1) */
+const GOT_RENAME = {'buy|A17|목단 - 화중지향 부채': 'buy|A17|목단 - 화중지왕 부채', 'buy|A17|DORO 스노우볼': 'buy|A17|DORO 스노우볼 더 메모리즈'};
+const renameGot = g => { let ch = false; if (g && typeof g === 'object') Object.entries(GOT_RENAME).forEach(([a, b]) => { if (a in g) { if (!(b in g)) g[b] = g[a]; delete g[a]; ch = true; } }); return ch; };
+const gotRenamed = renameGot(GOT);
 const stepKey = s => s.t + ' ' + s.title;
 const inTxt = left => left <= 0 ? '지금' : left < 60 ? left + '분 뒤' : Math.floor(left / 60) + '시간' + (left % 60 ? ' ' + (left % 60) + '분' : '') + ' 뒤';
 const saveLive = () => { try { localStorage.setItem('agf-done', JSON.stringify(DONE)); localStorage.setItem('agf-got', JSON.stringify(GOT)); } catch (err) {} };
+if (gotRenamed) saveLive();
 /* 현장 카드가 따를 동선: 'prio' 우선순위 동선 / 'goods' 굿즈 먼저. 고른 값은 레벨과 같은 곳(LV.plan)에 저장되어 입력 옮기기에도 담긴다 */
 const planId = () => LV.plan === 'goods' ? 'goods' : 'prio';
 const routeSteps = () => planId() === 'goods' ? GOODS_STEPS : ROUTE_STEPS;
@@ -1570,7 +1774,7 @@ function setPlan(p){
   LV.plan = p === 'goods' ? 'goods' : 'prio';
   try { localStorage.setItem(LV_KEY, JSON.stringify(LV)); } catch (err) {}
   document.querySelectorAll('[data-plan-set]').forEach(b => b.setAttribute('aria-pressed', String(b.getAttribute('data-plan-set') === planId())));
-  updateRoute(); updateLive();
+  updateRoute(); updateLive(); renderTimeline();
 }
 /* 그 부스의 살 것이 동선 단계에 들어 있는지 (있으면 현장 카드에서 예산 탭 목록을 겹쳐 보이지 않는다) */
 const planBuys = code => !!code && ROUTE_STEPS.some(s => s.code === code && s.buy && s.buy.length);
@@ -1605,7 +1809,7 @@ function updateLive(){
   if (!p.cur) nowEl.innerHTML = '<span class="lbl">지금 할 일</span><h3>오늘 계획을 모두 마쳤습니다</h3>';
   else {
     const s = p.cur, wait = hm(s.t) - c.min, n = s.code ? photoCount(s.code) : 0;
-    nowEl.innerHTML = `<span class="lbl">${wait > 0 ? `다음 할 일 · ${inTxt(wait)} (${esc(s.t)})` : `지금 할 일 · ${esc(s.t)}부터`}</span><h3>${rtChip(s.code)}${esc(s.title)}${rtHall(s.code)}</h3><p>${esc(s.body)}</p>${planHTML(s)}${planBuys(s.code) ? '' : bgCart(s.code, true)}${updRows(s.code, 2)}<div class="live-act"><button type="button" class="live-done" data-done="${esc(stepKey(s))}">완료하고 다음으로</button>${n ? pbtn(s.code, n, '부스 사진') : ''}</div>${p.skipped && c.mode === 'live' ? `<p class="fine">앞 단계 ${p.skipped}개가 아직 체크되지 않았습니다.</p>` : ''}`;
+    nowEl.innerHTML = `<span class="lbl">${wait > 0 ? `다음 할 일 · ${inTxt(wait)} (${esc(s.t)})` : `지금 할 일 · ${esc(s.t)}부터`}</span><h3>${rtChip(s.code)}${esc(s.title)}${rtHall(s.code)}</h3><p>${esc(s.body)}</p>${planHTML(s)}${planBuys(s.code) ? '' : bgCart(s.code, true)}${updRows(s.code, 2)}<div class="live-act"><button type="button" class="live-done" data-done="${esc(stepKey(s))}">완료하고 다음으로</button>${n ? pbtn(s.code, n, '부스 사진') : ''}${mapBtn(s.code)}</div>${p.skipped && c.mode === 'live' ? `<p class="fine">앞 단계 ${p.skipped}개가 아직 체크되지 않았습니다.</p>` : ''}`;
   }
   document.getElementById('live-next').textContent = p.next ? `그다음: ${p.next.t} ${p.next.title}` + (hm(p.next.t) > c.min ? ` (${inTxt(hm(p.next.t) - c.min)})` : '') : '';
   const evs = LIVE_EVENTS.filter(e => hm(e[0]) >= c.min && !(e[4] === 'czn55' && czn != null && czn < 55));
@@ -1740,7 +1944,7 @@ function bgGroup(g){
     (items ? `<ul class="bg-items">${items}</ul>` : '') +
     `<div class="bg-extra"><label for="bg-x-${g.id}">${items ? '가격표에 없는 물건 합계 (원)' : '살 금액 합계 (원)'}</label><input type="number" id="bg-x-${g.id}" data-bg-extra="${g.id}" inputmode="numeric" min="0" step="1000" placeholder="0" value="${x || ''}"></div>` +
     (g.tiers ? `<div class="gift"><span class="lbl">구매 금액 특전</span><ul class="bg-tiers" id="bg-tiers-${g.id}">${bgTierRows(g, sub)}</ul></div>` : '') +
-    `<div class="bg-foot">${g.note ? `<p class="fine">${esc(g.note)}</p>` : ''}${n ? pbtn(g.code, n, '부스 사진') : ''}</div></div></details>`;
+    `<div class="bg-foot">${g.note ? `<p class="fine">${esc(g.note)}</p>` : ''}${n ? pbtn(g.code, n, '부스 사진') : ''}${mapBtn(g.code)}</div></div></details>`;
 }
 
 /* 현장 카드에 붙이는 살 것 목록: 그 부스에서 고른 품목, 받는 특전, 가장 가까운 다음 특전 */
@@ -1882,6 +2086,7 @@ function moveSummary(d){
     .filter(([, n]) => n).map(([l, n]) => `${l} ${n}개`).join(', ');
 }
 function moveApply(d){
+  renameGot(d['agf-got']);
   MOVE_KEYS.forEach(k => { try { localStorage.setItem(k, JSON.stringify(d[k])); } catch (err) {} });
   LV = d['agf-levels'];
   DONE = d['agf-done'];
@@ -1959,7 +2164,7 @@ function updateRoute(){
   document.getElementById('rt-steps').innerHTML = steps.map(s => {
     const n = s.code ? photoCount(s.code) : 0;
     const k = stepKey(s), i = steps.indexOf(s);
-    return `<li class="step${DONE[k] ? ' is-done' : ''}" data-key="${esc(k)}"><time>${esc(s.t)}</time><div><h3>${rtChip(s.code)}${esc(s.title)}${rtHall(s.code)}${s.key ? '<span class="st st-ok">선입장 효과 큼</span>' : ''}<label class="step-done" for="done-${i}"><input type="checkbox" id="done-${i}" data-done="${esc(k)}"${DONE[k] ? ' checked' : ''}>완료</label></h3><p>${esc(s.body)}</p>${whyHTML(s)}${planHTML(s)}${n ? `<p>${pbtn(s.code, n, '부스 사진')}</p>` : ''}</div></li>`;
+    return `<li class="step${DONE[k] ? ' is-done' : ''}" data-key="${esc(k)}"><time>${esc(s.t)}</time><div><h3>${rtChip(s.code)}${esc(s.title)}${rtHall(s.code)}${s.key ? '<span class="st st-ok">선입장 효과 큼</span>' : ''}<label class="step-done" for="done-${i}"><input type="checkbox" id="done-${i}" data-done="${esc(k)}"${DONE[k] ? ' checked' : ''}>완료</label></h3><p>${esc(s.body)}</p>${whyHTML(s)}${planHTML(s)}${(n || posOf(s.code)) ? `<p class="step-btns">${n ? pbtn(s.code, n, '부스 사진') : ''}${mapBtn(s.code)}</p>` : ''}</div></li>`;
   }).join('');
   document.querySelectorAll('[data-plan-set]').forEach(b => b.setAttribute('aria-pressed', String(b.getAttribute('data-plan-set') === planId())));
   updateMine();
@@ -2007,21 +2212,55 @@ function renderGoods(){
   const plain = arr => `<ul class="plain">${arr.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
   const steps = GOODS_STEPS.map(s => {
     const n = s.code ? photoCount(s.code) : 0;
-    return `<li class="step"><time>${esc(s.t)}</time><div><h3>${rtChip(s.code)}${esc(s.title)}${rtHall(s.code)}${s.key ? '<span class="st st-ok">선입장 효과 큼</span>' : ''}</h3><p>${esc(s.body)}</p>${whyHTML(s)}${planHTML(s)}${n ? `<p>${pbtn(s.code, n, '부스 사진')}</p>` : ''}</div></li>`;
+    return `<li class="step"><time>${esc(s.t)}</time><div><h3>${rtChip(s.code)}${esc(s.title)}${rtHall(s.code)}${s.key ? '<span class="st st-ok">선입장 효과 큼</span>' : ''}</h3><p>${esc(s.body)}</p>${whyHTML(s)}${planHTML(s)}${(n || posOf(s.code)) ? `<p class="step-btns">${n ? pbtn(s.code, n, '부스 사진') : ''}${mapBtn(s.code)}</p>` : ''}</div></li>`;
   }).join('');
   const notes = GOODS_NOTES.map(g => `<div class="gn"><h3>${esc(g.h)}</h3><ul class="plain">${g.items.map(([x, i]) => `<li>${esc(x)}${tag(i)}</li>`).join('')}</ul></div>`).join('');
   const cmp = `<div class="cmp-wrap"><table class="cmp"><thead><tr><th scope="col">항목</th><th scope="col">우선순위 동선</th><th scope="col">굿즈 먼저</th></tr></thead><tbody>${GOODS_COMPARE.map(r => `<tr><th scope="row">${esc(r[0])}</th><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('')}</tbody></table></div>`;
   const check = GOODS_CHECK.map(([id, who, what]) => `<li><label for="prep-${id}"><input type="checkbox" id="prep-${id}"${saved['prep-' + id] ? ' checked' : ''}><span><b>${esc(who)}</b>${esc(what)}</span></label></li>`).join('');
+  const ip = IP_SELLERS.map(g => `<article class="ip-g"><h3>${esc(g.ip)}</h3><ul class="ip-list">${g.rows.map(([code, what]) => `<li>${rtChip(code)}<span class="t"><b>${esc(placeName(code))}</b>${rtHall(code)}<small>${esc(what)}</small></span>${mapBtn(code)}</li>`).join('')}</ul></article>`).join('');
   el.innerHTML =
     `<div class="cos-intro"><h2 class="sec-h">굿즈 먼저 동선 (패스트 티켓)</h2><p class="rt-lead">${GOODS_LEAD}</p><div class="mine" id="mine-g" aria-label="구매·참여 체크 진행"></div>${planSwitch()}<p>당일에 이 순서로 움직이려면 위에서 「굿즈 먼저」를 고르세요. 내 동선 탭의 현장 카드와 시간대별 계획이 이 순서로 바뀝니다.</p></div>` +
     `<section class="cos-group"><h2>방문 순서</h2><p>노란 번호가 처음 들르는 순서입니다. 아스오라와 니케는 오후에 한 번 더 갑니다.</p><div class="rt-map">${hallMap(GOODS_MAP)}</div></section>` +
     `<section class="cos-group"><h2>시간대별 계획</h2><p>시각은 작년 후기를 바탕으로 한 추정이고, 무대·상영·추첨 시각만 공지된 시간입니다. 구매·참여 체크는 내 동선 탭과 같은 줄이라 어느 쪽에서 체크해도 같이 바뀝니다.</p><ol class="steps">${steps}</ol></section>` +
+    `<section class="cos-group" id="ip-sellers"><h2>게임별 굿즈 판매처</h2><p>게임 부스 말고도 같은 게임 굿즈를 파는 곳입니다. 가격과 특전은 각 부스 정보와 사진을 함께 보세요.</p><div class="ip-cols">${ip}</div></section>` +
     `<section class="cos-group"><h2>줄 상황에 따라 바꾸기</h2>${plain(GOODS_ALT)}</section>` +
     `<section class="cos-group"><h2>작년 AGF 2025에서 확인한 것</h2><p>2025년 12월 5~7일, 같은 킨텍스 제1전시장 행사의 기사와 후기입니다. 개인 후기는 사람마다 다를 수 있습니다.</p><div class="gn-cols">${notes}</div><p class="fine">출처: ${GOODS_SRC.map(s => link(s[1], s[0])).join(' · ')}</p></section>` +
-    `<section class="cos-group"><h2>우선순위 동선과 비교</h2><p>두 동선 모두 니케 굿즈는 09:30에 삽니다. 차이는 그 뒤에 나머지 굿즈 3곳을 먼저 사느냐, 수량이 정해진 증정을 먼저 받느냐입니다.</p>${cmp}</section>` +
+    `<section class="cos-group"><h2>우선순위 동선과 비교</h2><p>두 동선 모두 니케 굿즈는 09:30에 삽니다. 차이는 그 뒤에 나머지 굿즈 2곳을 먼저 사느냐, 수량이 정해진 증정을 먼저 받느냐입니다.</p>${cmp}</section>` +
     `<section class="cos-group"><h2>줄 서기 전 체크</h2><p>체크 표시는 이 기기에만 저장됩니다.</p><ul class="prep">${check}</ul></section>` +
     `<section class="cos-group"><h2>확인하지 못한 것</h2>${plain(GOODS_UNK)}</section>`;
   updateMine();
+}
+
+/* 12/4 통합 시간표: 부스 무대·이벤트를 시간순으로. 필터는 이 화면에서만 쓰고 저장하지 않는다 */
+let tlFilter = 'all';
+const tlHall = code => byCode[code] ? byCode[code].hall : (MAP_SPOTS[code] ? MAP_SPOTS[code].hall : 0);
+const tlChip = code => byCode[code] ? rtChip(code) : MAP_SPOTS[code] ? '<span class="code sm X">무대</span>' : '<span class="code sm X">행사</span>';
+const tlEnd = r => r[1] ? hm(r[1]) : hm(r[0]) + 30;   /* 끝 시각이 없으면 30분으로 본다 */
+function renderTimeline(){
+  const el = document.getElementById('timeline');
+  if (!el) return;
+  const mine = new Set(routeSteps().map(s => s.code).filter(Boolean));
+  const c = liveClock(), showNow = c.mode === 'live' || c.mode === 'preview';
+  const rows = TIMELINE.map((r, i) => ({r, i})).sort((a, b) => (hm(a.r[0]) - hm(b.r[0])) || (tlHall(a.r[2]) - tlHall(b.r[2])) || (a.i - b.i)).map(x => x.r);
+  const keep = r => !r[2] || tlFilter === 'all' || (tlFilter === 'mine' ? mine.has(r[2]) : String(tlHall(r[2])) === tlFilter);
+  const list = rows.filter(keep);
+  const plan = planId() === 'goods' ? '굿즈 먼저' : '우선순위';
+  const btn = (v, label) => `<button type="button" data-tl="${v}" aria-pressed="${tlFilter === v}">${label}</button>`;
+  let nowDone = !showNow;
+  const items = [];
+  list.forEach(r => {
+    if (!nowDone && hm(r[0]) >= c.min){ items.push(`<li class="tl-now" id="tl-now"><span>${c.mode === 'live' ? '지금' : '미리보기'} ${esc(fmtHM(c.min))}</span></li>`); nowDone = true; }
+    const code = r[2], past = showNow && tlEnd(r) <= c.min, my = code && mine.has(code);
+    items.push(`<li class="tl-row${my ? ' mine' : ''}${past ? ' past' : ''}"><span class="tl-t">${esc(r[0])}${r[1] ? `<small>~${esc(r[1])}</small>` : ''}</span><div class="tl-x"><div class="tl-who">${tlChip(code)}<b>${esc(code ? placeName(code) : 'AGF 2026')}</b>${code ? `<span class="hall">${tlHall(code)}홀</span>` : ''}${my ? '<span class="st st-ok">내 동선</span>' : ''}</div><p>${esc(r[3])}</p></div>${mapBtn(code)}</li>`);
+  });
+  if (!nowDone) items.push(`<li class="tl-now" id="tl-now"><span>${c.mode === 'live' ? '지금' : '미리보기'} ${esc(fmtHM(c.min))}</span></li>`);
+  const nBooth = new Set(TIMELINE.map(r => r[2]).filter(Boolean)).size;
+  el.innerHTML =
+    `<div class="cos-intro"><h2 class="sec-h">12/4 (금) 통합 시간표</h2><p class="rt-lead">부스 ${nBooth}곳의 무대·이벤트 <b>${TIMELINE.filter(r => r[2]).length}개</b>를 시간순으로 모았습니다. 노란 테두리는 지금 고른 동선(${plan})에 있는 부스입니다.</p>` +
+    `<div class="tl-filters" role="group" aria-label="시간표 거르기">${btn('all', '전체')}${btn('mine', '내 동선 부스')}${[1, 2, 3, 4, 5].map(h => btn(String(h), h + '홀')).join('')}</div>` +
+    `<p class="fine">${showNow ? (c.mode === 'live' ? '지금 시각 줄 위는 이미 지난 프로그램입니다 (흐리게 표시).' : '내 동선 탭에서 고른 시각으로 미리 봅니다.') : '12월 4일 당일에는 지금 시각이 줄로 표시됩니다.'} 각 줄의 「위치」를 누르면 공식 배치도에서 그 부스를 보여 줍니다.</p></div>` +
+    `<ul class="tl-list">${items.join('')}</ul>` +
+    `<p class="fine">출처: 각 부스 공식 공지(노션 정리본 경유)와 공식 스테이지 페이지. 시각이 공개된 것만 실었고 같은 시간대 프로그램은 겹칩니다. 현장 사정으로 바뀔 수 있습니다. 레드 스테이지는 12/5·12/6에만 열립니다.</p>`;
 }
 
 /* 커뮤니티 반응: 한 번 집계한 값 (자동 갱신 아님). 글 제목·작성자는 싣지 않고 건수만 둔다. */
@@ -2234,6 +2473,7 @@ function openGallery(code, focus){
   document.getElementById('gal-code').className = 'code sm ' + (b ? b.cat : 'X');
   document.getElementById('gal-title').textContent = b ? b.name : (GAL_NAMES[code] || '공식 안내');
   document.getElementById('gal-n').textContent = items.length + '장';
+  document.getElementById('gal').classList.remove('is-map');
   const multi = imgKeys(code).length > 1;
   let lastK = null, lastSec = null;
   const html = [];
@@ -2257,16 +2497,57 @@ function openGallery(code, focus){
   }
   document.getElementById('gal-close').focus();
 }
+/* 위치 보기: 사진 창을 같이 쓰고, 공식 배치도 위에 그 부스를 테두리로 표시한다 */
+let mapCode = '', mapZoom = 'full';
+function openMap(code){
+  const p = posOf(code);
+  if (!p) return;
+  const b = byCode[code], spot = MAP_SPOTS[code];
+  const codeEl = document.getElementById('gal-code');
+  codeEl.textContent = b ? code : '무대';
+  codeEl.className = 'code sm ' + (b ? b.cat : 'X');
+  document.getElementById('gal-title').textContent = placeName(code) + ' 위치';
+  document.getElementById('gal-n').textContent = (b ? b.hall : spot.hall) + '홀';
+  const pc = v => (v / 100).toFixed(2) + '%';
+  document.getElementById('gal-inner').innerHTML =
+    `<div class="map-tools" role="group" aria-label="배치도 크기"><button type="button" data-mapzoom="full">크게</button><button type="button" data-mapzoom="fit">전체</button><span class="fine">1홀이 왼쪽, 5홀이 오른쪽입니다.</span></div>` +
+    `<div class="map-wrap" id="map-wrap"><img src="${esc(MAP_IMG.src)}" width="${MAP_IMG.w}" height="${MAP_IMG.h}" alt="AGF 2026 공식 부스 배치도"><span class="map-hl" style="left:${pc(p[0])};top:${pc(p[1])};width:${pc(p[2])};height:${pc(p[3])}"></span></div>` +
+    `<p class="gal-note">출처: AGF 2026 공식 부스 배치도 (agfkorea.com). 표시는 배치도 기준이고 현장 배치는 바뀔 수 있습니다.</p>`;
+  mapCode = code;
+  galOpener = document.activeElement;
+  const g = document.getElementById('gal');
+  g.classList.add('is-map');
+  g.hidden = false;
+  document.documentElement.classList.add('lock');
+  applyMapZoom();
+  document.getElementById('gal-close').focus();
+}
+function applyMapZoom(){
+  const body = document.getElementById('gal-body'), wrap = document.getElementById('map-wrap');
+  if (!body || !wrap) return;
+  const w = mapZoom === 'fit' ? Math.max(240, Math.min(MAP_IMG.w, (body.clientWidth || 360) - 32)) : MAP_IMG.w;
+  wrap.style.width = w + 'px';
+  document.querySelectorAll('[data-mapzoom]').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.mapzoom === mapZoom)));
+  const p = posOf(mapCode);
+  if (!p) return;
+  const h = w * MAP_IMG.h / MAP_IMG.w;
+  const cx = (p[0] + p[2] / 2) / 10000 * w, cy = (p[1] + p[3] / 2) / 10000 * h;
+  const go = () => { body.scrollLeft = Math.max(0, wrap.offsetLeft + cx - body.clientWidth / 2); body.scrollTop = Math.max(0, wrap.offsetTop + cy - body.clientHeight / 2); };
+  go();
+  if (typeof requestAnimationFrame === 'function') requestAnimationFrame(go);
+}
 function closeGallery(){
   const g = document.getElementById('gal');
   if (g.hidden) return;
   g.hidden = true;
+  g.classList.remove('is-map');
+  mapCode = '';
   document.documentElement.classList.remove('lock');
   document.getElementById('gal-inner').innerHTML = '';
   if (galOpener && galOpener.focus) galOpener.focus();
 }
 
-const VIEWS = ['booths','cosplay','official','route','goods','budget','trend','agfgal'];
+const VIEWS = ['booths','cosplay','official','timeline','route','goods','budget','trend','agfgal'];
 function show(view){
   if (!VIEWS.includes(view)) view = 'booths';
   VIEWS.forEach(v => {
@@ -2277,6 +2558,7 @@ function show(view){
   const tab = document.getElementById('tab-' + view), bar = tab && tab.parentElement;
   if (bar && tab.getBoundingClientRect) bar.scrollLeft += tab.getBoundingClientRect().left - bar.getBoundingClientRect().left - (bar.clientWidth - tab.offsetWidth) / 2;
   if (view === 'trend') markTrendSeen();
+  if (view === 'timeline') renderTimeline();
 }
 
 document.addEventListener('click', e => {
@@ -2284,6 +2566,9 @@ document.addEventListener('click', e => {
   if (!t) return;
   if (t.id === 'gal-close'){ closeGallery(); return; }
   if (t.dataset.gal){ openGallery(t.dataset.gal, t.dataset.focus != null ? Number(t.dataset.focus) : null); return; }
+  if (t.dataset.map){ openMap(t.dataset.map); return; }
+  if (t.dataset.mapzoom){ mapZoom = t.dataset.mapzoom === 'fit' ? 'fit' : 'full'; applyMapZoom(); return; }
+  if (t.dataset.tl){ tlFilter = ['all', 'mine', '1', '2', '3', '4', '5'].includes(t.dataset.tl) ? t.dataset.tl : 'all'; renderTimeline(); return; }
   if (t.dataset.view){ show(t.dataset.view); if (location.hash !== '#' + t.dataset.view) history.replaceState(null, '', '#' + t.dataset.view); window.scrollTo({top: 0}); return; }
   if (t.dataset.hall){ const h = Number(t.dataset.hall); state.hall = state.hall === h ? 0 : h; }
   else if (t.dataset.cat !== undefined){ state.cat = state.cat === t.dataset.cat ? '' : t.dataset.cat; }
@@ -2306,6 +2591,7 @@ document.addEventListener('input', onLiveChange);
 document.addEventListener('change', onLiveChange);
 document.addEventListener('visibilitychange', updateLive);
 setInterval(updateLive, 20000);
+setInterval(() => { const v = document.getElementById('view-timeline'); if (v && !v.hidden) renderTimeline(); }, 60000);
 document.addEventListener('click', onBudgetClick);
 document.addEventListener('input', onBudgetInput);
 document.addEventListener('click', onMoveClick);
@@ -2335,13 +2621,13 @@ document.addEventListener('click', e => {
 });
 
 applyTheme();
-renderFacts(); renderControls(); renderBooths(); renderCos(); renderOfficial(); renderRoute(); renderGoods(); renderBudget(); renderTrend(); renderGallery();
+renderFacts(); renderControls(); renderBooths(); renderCos(); renderOfficial(); renderTimeline(); renderRoute(); renderGoods(); renderBudget(); renderTrend(); renderGallery();
 show(location.hash.slice(1));
 </script>
 <script>
 /* 별도 사이트 전용: 오프라인 저장 등록, 사진 미리 받기, 설치 안내, 새 버전 알림, 최신 소식 */
 (() => {
-  const BUILD = '20261201-221611', IMG_MB = 60;
+  const BUILD = '20261201-232701', IMG_MB = 60;
   const IMG_CACHE = 'agf-img-v1', SHELL_CACHE = 'agf-shell-v1';
   const RUN_URL = 'https://github.com/mintconcert721/agf2026-guide/actions/workflows/collect.yml';
   const bar = document.getElementById('pwa');
