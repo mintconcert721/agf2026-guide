@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-03T06:24:28+09:00",
+ "generated_at": "2026-12-03T07:46:15+09:00",
  "booths": {
   "A17": {
    "items": [
@@ -14,27 +14,27 @@
      "first_seen": "2026-12-01T07:22:19+09:00"
     }
    ],
-   "checked_at": "2026-12-02T15:50:22+09:00",
+   "checked_at": "2026-12-03T07:46:15+09:00",
    "status": "no_news"
   },
   "A02": {
    "items": [],
-   "checked_at": "2026-12-02T15:50:22+09:00",
+   "checked_at": "2026-12-03T07:46:15+09:00",
    "status": "no_news"
   },
   "A11": {
    "items": [],
-   "checked_at": "2026-12-02T15:50:22+09:00",
+   "checked_at": "2026-12-03T07:46:15+09:00",
    "status": "no_news"
   },
   "A12": {
    "items": [],
-   "checked_at": "2026-12-02T15:50:22+09:00",
+   "checked_at": "2026-12-03T07:46:15+09:00",
    "status": "no_news"
   },
   "A15": {
    "items": [],
-   "checked_at": "2026-12-02T15:50:22+09:00",
+   "checked_at": "2026-12-03T07:46:15+09:00",
    "status": "no_news"
   },
   "A25": {
@@ -65,7 +65,7 @@
   },
   "A33": {
    "items": [],
-   "checked_at": "2026-12-02T15:50:22+09:00",
+   "checked_at": "2026-12-03T07:46:15+09:00",
    "status": "no_news"
   },
   "A34": {
@@ -226,11 +226,11 @@
   }
  },
  "last_run": {
-  "at": "2026-12-03T06:24:28+09:00",
-  "source": "schedule",
-  "run_id": 46973954191,
-  "search": false,
-  "requested_search": false,
+  "at": "2026-12-03T07:46:15+09:00",
+  "source": "site",
+  "run_id": 46988237389,
+  "search": true,
+  "requested_search": true,
   "skipped": null,
   "new_items": 0,
   "community_new": 0,
