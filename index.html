@@ -31,6 +31,7 @@
   --gift-bg:#FFF4D4; --gift-ink:#4F3B00; --gift-line:#EED38A;
   --cos-bg:#EDF0FF; --cos-ink:#222C66; --cos-line:#CBD3FA;
   --ok:#1C8648; --part:#A96500; --none:#868B9C; --focus:#3651E6; --scrim:rgba(10,12,20,.55); --bar:#3651E6;
+  --hm1:#E4E9FC; --hm2:#CAD3F9; --hm3:#A9B7F5; --hm4:#7389EF; --hm5:#3651E6; --hm-ink3:#151826; --hm-ink4:#151826; --hm-ink5:#FFFFFF;
   --f-display:"Do Hyeon","IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
   --f-body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
   --f-code:"Barlow Condensed","Arial Narrow","IBM Plex Sans KR",sans-serif;
@@ -43,6 +44,7 @@
     --gift-bg:#2C2410; --gift-ink:#FFE2A0; --gift-line:#594716;
     --cos-bg:#1C2244; --cos-ink:#CCD3FF; --cos-line:#323C78;
     --ok:#4CC27F; --part:#F0A93B; --none:#8A90A3; --focus:#8496FF; --scrim:rgba(0,0,0,.6); --bar:#7488F2;
+  --hm1:#222C4E; --hm2:#2A3A76; --hm3:#3A4FA8; --hm4:#6A80EC; --hm5:#9AABF7; --hm-ink3:#E8EBF4; --hm-ink4:#0C0F16; --hm-ink5:#0C0F16;
     color-scheme:dark;
   }
 }
@@ -53,6 +55,7 @@
   --gift-bg:#2C2410; --gift-ink:#FFE2A0; --gift-line:#594716;
   --cos-bg:#1C2244; --cos-ink:#CCD3FF; --cos-line:#323C78;
   --ok:#4CC27F; --part:#F0A93B; --none:#8A90A3; --focus:#8496FF; --scrim:rgba(0,0,0,.6); --bar:#7488F2;
+  --hm1:#222C4E; --hm2:#2A3A76; --hm3:#3A4FA8; --hm4:#6A80EC; --hm5:#9AABF7; --hm-ink3:#E8EBF4; --hm-ink4:#0C0F16; --hm-ink5:#0C0F16;
   color-scheme:dark;
 }
 *{box-sizing:border-box}
@@ -238,6 +241,44 @@ main .wrap{padding-block:20px 48px}
 .reads li:last-child{border-bottom:0}
 .reads .code.sm{margin-right:6px;vertical-align:1px}
 .reads .v{font-family:var(--f-code);font-weight:700;font-size:15px;font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap}
+/* AGF 갤러리: 날짜별 흐름 (글 수 막대, 주제×날짜 표, 날짜 카드) */
+.flow .flow-h{margin:6px 0 -2px;font-size:16px;font-weight:700}
+.flow .fine{margin:-4px 0 0;font-size:12px;color:var(--muted);max-width:80ch}
+.bar-fill.part{background:repeating-linear-gradient(135deg,var(--bar) 0 3px,transparent 3px 6px);box-shadow:inset 0 0 0 1px var(--bar)}
+.hm-wrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:6px 4px}
+.hm-table{border-collapse:separate;border-spacing:2px;font-size:13px;line-height:1.25;margin:0 auto}
+.hm-table th{font-weight:700;text-align:left}
+.hm-table thead th{font-size:12px;font-weight:500;text-align:center;color:var(--muted);padding:0 2px 5px;vertical-align:bottom;white-space:nowrap}
+.hm-table thead th span{display:block}
+.hm-table thead .hm-d{color:var(--ink);font-family:var(--f-code);font-weight:700;font-size:15px}
+.hm-table .hm-corner,.hm-table tbody th{position:sticky;left:0;z-index:1;background:var(--surface)}
+.hm-table .hm-corner{text-align:left;vertical-align:bottom}
+.hm-table tbody th{font-size:12px;padding:3px 6px 3px 2px;width:78px;min-width:78px;line-height:1.3;word-break:keep-all;overflow-wrap:anywhere}
+.hm-table td{min-width:48px;text-align:center;padding:4px 3px;border-radius:4px;font-variant-numeric:tabular-nums}
+.hm-table td b{display:block;font-family:var(--f-code);font-size:16px;line-height:1.1}
+.hm-table td small{display:block;font-size:11px;line-height:1.2}
+.hm.s0{background:transparent;color:var(--muted)}
+.hm.s1{background:var(--hm1);color:var(--ink)}
+.hm.s2{background:var(--hm2);color:var(--ink)}
+.hm.s3{background:var(--hm3);color:var(--hm-ink3)}
+.hm.s4{background:var(--hm4);color:var(--hm-ink4)}
+.hm.s5{background:var(--hm5);color:var(--hm-ink5)}
+.hm-legend{margin:-4px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:4px 5px;font-size:12px;color:var(--muted)}
+.hm-legend .hm{border-radius:4px;padding:1px 7px;font-variant-numeric:tabular-nums}
+.hm-legend .hm.s0{box-shadow:inset 0 0 0 1px var(--line)}
+.dcards{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));align-items:start}
+.dcard{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:grid;gap:8px;min-width:0}
+.dcard h3{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:17px;line-height:1.3}
+.dcard .dd{font-family:var(--f-code);font-size:14px;font-weight:700;background:var(--band);color:var(--band-ink);border-radius:4px;padding:0 6px;letter-spacing:.02em}
+.dcard .dn{font-size:12px;font-weight:400;color:var(--muted)}
+.dcard .dlab{margin:2px 0 -3px;font-size:12px;font-weight:700;color:var(--muted)}
+.dcard .plain{padding-left:16px}
+.dcard .reads{padding:0 10px 2px;background:var(--bg)}
+.kchip small{margin-left:6px;font-size:11px;color:var(--muted);white-space:nowrap}
+.kbtn{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:3px 10px 3px 4px;cursor:pointer;color:var(--ink);text-align:left}
+.kbtn b{margin-left:0}
+.kbtn svg{width:14px;height:14px;flex:none;color:var(--muted)}
+.kbtn .code.sm{min-width:38px;height:22px;font-size:15px}
 
 /* 현장 모드 */
 .live{background:var(--band);color:var(--band-ink);border-radius:12px;padding:14px;display:grid;gap:12px;min-width:0}
@@ -2407,25 +2448,84 @@ function renderTrend(){
 
 /* AGF 마이너 갤러리 동향: 요청할 때 내장 브라우저로 목록만 읽어 센 값 (자동 수집 아님). 제목·작성자는 싣지 않고 주제로 바꿔 적는다 */
 const GALLERY = {
-  at: '12/1 21:30', url: 'https://gall.dcinside.com/mgallery/board/lists/?id=agf',
-  from: '11/30 16:32', to: '12/1 21:16', hours: 29, pages: 5, total: 243, views: 55100, comments: 720, pics: 46,
-  note: '12/1 15:25 집계 뒤 새로 올라온 글은 93건입니다.',
-  days: [['11/30 18시 이전', 18], ['11/30 18~24시', 66], ['12/1 0~6시', 14], ['12/1 6~12시', 24], ['12/1 12~18시', 55], ['12/1 18~21시', 66]],
-  heads: [['일반', 217], ['질문', 14], ['정보/팁', 10], ['양도', 1], ['뉴스', 1]],
+  at: '12/2 10:15', url: 'https://gall.dcinside.com/mgallery/board/lists/?id=agf',
+  from: '11/30 22:14', to: '12/2 10:07', hours: 36, pages: 5, total: 243, views: 63600, comments: 781, pics: 41,
+  note: '12/1 21:30 집계 뒤 새로 올라온 글은 74건입니다.',
+  days: [['11/30 22시 이후', 13], ['12/1 0~6시', 14], ['12/1 6~12시', 24], ['12/1 12~18시', 54], ['12/1 18~24시', 92], ['12/2 0~6시', 30], ['12/2 6~10시', 16]],
+  heads: [['일반', 216], ['질문', 17], ['정보/팁', 10]],
   talk: [
-    '12/1 17시쯤 넥슨게임즈·디나미스원(A33 아스트라에 오라티오 개발사) 소식이 나온 뒤, A33 부스가 예정대로 열릴지, 메인 스폰서는 그대로인지 묻는 글이 이어졌습니다. 행사는 그대로 진행될 거라는 글도 있고, 21시 기준으로 부스 운영이 바뀐다는 공식 발표는 없습니다.',
-    '패스트 이야기(23건)가 날씨 이야기와 함께 가장 많습니다. 패스트 입장객이 한꺼번에 들어가면 어떤지, 금요일 패스트로 인기 부스를 몇 곳 돌 수 있는지 묻는 글과, 토·일 일반권과 패스트를 바꾸자는 글이 있습니다.',
-    '취소 이야기(11건)도 늘었습니다. 취소표가 실제로 나온다는 글, 3일권으로 바꾸려고 레드 스테이지 예매를 취소해도 되는지 묻는 글이 있습니다. 귀멸의 칼날 레드 스테이지가 취소된다는 글도 있었지만, 21시 기준 공식 스테이지 페이지에는 12/5 14:15 무대가 그대로 있습니다.',
-    '날씨 이야기(23건)도 계속 많습니다. 주말 비 소식과 함께, 날이 따뜻해 패딩까지는 필요 없겠다는 글이 올라왔습니다.',
-    '보조배터리 용량(댓글 8), GTX 이용(댓글 8), 금요일에 같이 줄 설 사람 찾기(댓글 11), 친구 대신 줄 서기 같은 현장 준비 질문이 많습니다.',
+    '12/1 17시쯤 넥슨게임즈·디나미스원(A33 아스트라에 오라티오 개발사) 소식이 나온 뒤 A33 이야기가 가장 많습니다(18건). 무슨 일인지 설명한 글과, 그래서 아스오라 줄이 줄어들지 묻는 글(댓글 20)이 많이 읽혔습니다. 이 집계는 글 제목만 본 것이라, 부스 운영이 바뀌는지는 공식 공지로 확인해야 합니다.',
+    '12/2 새벽부터는 아스오라(A33) 폴딩카트와 아주르(A16) 트롤리 중 무엇을 받을지 고르는 글이 이어졌습니다. 제목에 카트·트롤리가 든 글이 10건입니다.',
+    '패스트(23건)와 취소(14건) 이야기가 많습니다. 금요일 입장권과 귀멸의 칼날 레드 스테이지 취소표를 구하는 글이 대부분이고, 3일권으로 바꾸려고 레드 스테이지 예매를 취소해도 되는지 묻는 글도 있습니다. 귀멸의 칼날 레드 스테이지가 취소된다는 글도 있었지만, 12/1 21시에 확인한 공식 스테이지 페이지에는 12/5 14:15 무대가 그대로 있었습니다.',
+    '날씨 이야기(15건)는 주말 비 소식이 중심입니다. 토요일에 비가 오면 실내에서 줄을 서려면 몇 시에 가야 하는지 묻는 글과, 날이 따뜻해 패딩까지는 필요 없겠다는 글이 이어졌습니다.',
+    '행사장에서 같이 놀 사람 찾기(댓글 33), 보조배터리 용량(댓글 12), 금요일에 같이 줄 설 사람 찾기(댓글 11) 같은 글이 댓글을 많이 모았습니다.',
   ],
-  words: [['패스트', 23], ['날씨·비', 23], ['줄·대기', 15], ['사람·인파', 14], ['취소', 11], ['처음 (첫 방문)', 9], ['첫차', 6], ['작년', 6], ['3일권', 6], ['철야', 4], ['몇 시', 4]],
-  topics: [['티켓·입장권', 30], ['금요일 (12/4·첫날 포함)', 25], ['날씨·비·옷차림', 23], ['굿즈·MD', 17], ['대기·오픈런', 8], ['무대·성우·방송', 6], ['코스어·코스프레', 5], ['토요일', 4], ['숙소·교통', 4], ['일요일', 3], ['나눔·양도', 2], ['스탬프·미션', 2]],
-  goods: [['가방·백팩', 5], ['피규어·인형', 1]],
-  booths: [['A33', 10], ['A16', 4], ['A17', 4], ['B03', 4], ['A11', 3], ['A06', 2], ['A10', 2], ['A12', 2], ['B08', 2], ['A04', 1]],
+  words: [['패스트', 23], ['날씨·비', 15], ['취소', 14], ['사람·인파', 12], ['줄·대기', 11], ['처음 (첫 방문)', 10], ['카트·트롤리', 10], ['첫차', 5], ['작년', 5], ['3일권', 5], ['몇 시', 4], ['철야', 3]],
+  topics: [['티켓·입장권', 26], ['금요일 (12/4·첫날 포함)', 26], ['굿즈·MD', 16], ['날씨·비·옷차림', 15], ['토요일', 13], ['무대·성우·방송', 9], ['대기·오픈런', 8], ['숙소·교통', 5], ['일요일', 4], ['코스어·코스프레', 3], ['나눔·양도', 2], ['스탬프·미션', 1]],
+  goods: [['카트·트롤리', 10], ['가방·백팩', 6], ['보조배터리', 2]],
+  booths: [['A33', 18], ['A16', 6], ['A06', 4], ['A11', 3], ['A14', 3], ['A17', 3], ['A10', 2], ['B08', 2]],
   readsNote: '농담 글 1건은 뺐습니다.',
-  reads: [['카도카와 판매 굿즈 정보','B08',682,4], ['처음인데 아침부터 줄을 서야 굿즈를 살 수 있는지 묻는 글','',615,6], ['올해 부스 증정품에 원형 가방이 많다는 글','',570,6], ['추위를 많이 타면 챙길 방한용품 추천','',530,4], ['행사 기간 날씨 예보를 전한 글','',507,4], ['옷차림을 짧게 정리해 준 글','',499,3], ['AGF에 안 가는 게 나을지 고민하는 글','',494,8], ['표는 없지만 행사장에 가 보겠다는 글','',484,4]],
-  hot: [['직접 짠 동선을 올리고 몇 곳을 돌 수 있을지 묻는 글','',401,15], ['패스트 티켓 양도가 되는지 묻는 글','',384,14], ['금요일에 같이 줄 설 사람을 찾는 글','',226,11], ['니케 부스 진행 방식을 묻는 글','A17',333,11], ['패스트 혜택을 늘려야 한다는 글','',256,9], ['작년 패스트 철야 경험을 나눈 글','',274,9], ['금요일에 처음 가 본다는 글','',168,9], ['표가 없으면 아예 들어갈 수 없는지 묻는 질문','',355,9]],
+  reads: [['카도카와 판매 굿즈 정보','B08',751,4], ['아스오라에 무슨 일이 있었는지 설명한 글','A33',734,2], ['처음인데 아침부터 줄을 서야 굿즈를 살 수 있는지 묻는 글','',649,6], ['아스오라 줄이 줄어들지 묻는 글','A33',632,20], ['아주르 부스에 갈 생각에 들떠 있었다는 글','A16',595,8], ['라스트오리진 굿즈 목록','A32',573,0], ['아스오라 소식이 신기하다는 글','A33',552,8], ['AGF가 알차 보인다는 글','',551,3]],
+  hotNote: '행사와 관계없는 잡담 2건은 뺐습니다.',
+  hot: [['행사장에서 같이 놀 사람을 찾는 글','',460,33], ['아스오라 줄이 줄어들지 묻는 글','A33',632,20], ['직접 짠 동선을 올리고 몇 곳을 돌 수 있을지 묻는 글','',453,15], ['보조배터리 용량을 얼마나 챙길지 묻는 글','',292,12], ['금요일에 같이 줄 설 사람을 찾는 글','',278,11], ['니케 부스 진행 방식을 묻는 글','A17',399,11], ['일요일 최애의 아이 레드 스테이지 앞자리 이야기','',222,10], ['금요일에 몇 시에 가야 안전한지 묻는 글','',321,9]],
+};
+/* AGF 갤러리 날짜별 흐름: 요청을 받아 11/28 0시까지 목록을 거슬러 읽은 값 (자동 수집 아님). 제목·작성자는 싣지 않고 주제로 바꿔 적는다.
+   topics는 아래 topics 순서의 건수, rise는 [낱말, 건수, 그날 비율 %, 다른 날 평균 %], booths는 제목에 2건 이상 나온 부스, hot은 [주제, 부스, 조회, 댓글] */
+const GALLERY_DAYS = {
+  at: '12/2 10:15', pages: 13, total: 620, from: '11/28 0:01', to: '12/2 10:07',
+  topics: ['티켓·입장권', '금요일·첫날', '날씨·비·옷차림', '토요일', '대기·오픈런', '굿즈·MD', '무대·성우·방송', '일요일', '숙소·교통', '나눔·양도', '코스어·코스프레', '스탬프·미션'],
+  days: [
+    {d: '11/28', w: '토', dd: 'D-6', n: 99, pics: 16,
+     topics: [12, 12, 5, 7, 7, 8, 0, 3, 5, 2, 0, 0],
+     rise: [['주차·교통', 5, 5.1, 1.2], ['몇 시', 4, 4.0, 2.8], ['처음 (첫 방문)', 5, 5.1, 3.8]],
+     booths: [['A33', 3], ['A17', 2]],
+     talk: [
+       '처음 가는 사람들의 준비 질문이 많았습니다. 주차·KTX 같은 교통편(5건), 몇 시에 가야 하는지(4건), 초대권과 패스트 중 어느 쪽이 먼저 들어가는지 묻는 글이 이어졌습니다.',
+       '아스오라(A33) 폴딩카트를 금요일 몇 시쯤 받을 수 있는지 묻는 글이 이날 가장 많이 읽혔고(조회 704), 코믹팝(B03)의 블루 아카이브 「세미나」 굿즈 판매 소식도 올라왔습니다.',
+       '역대급으로 따뜻한 AGF가 될 것 같다는 글이 많이 읽혔고(조회 602), 날씨가 좋아 철야가 많겠다는 글도 있었습니다. 저녁에는 주말 비 소식이 처음 나왔습니다.',
+     ],
+     hot: [['초대권이 패스트보다 먼저 들어가는지 묻는 글', '', 455, 18], ['되팔이보다 먼저 사려면 몇 시에 가야 하는지 묻는 질문', '', 345, 13]]},
+    {d: '11/29', w: '일', dd: 'D-5', n: 96, pics: 13,
+     topics: [15, 5, 6, 11, 5, 3, 2, 3, 1, 4, 4, 0],
+     rise: [['리제로', 3, 3.1, 0.1], ['레드 스테이지', 4, 4.2, 2.8]],
+     booths: [['A16', 4], ['A17', 2], ['B03', 2]],
+     talk: [
+       '토요일 이야기(11건)가 다른 날보다 많았습니다. 처음 가는데 토요일 아침 7시 반에 가면 어떤지 묻는 글이 이날 가장 많이 읽혔습니다(조회 2,448).',
+       '리제로 레드 스테이지 취소표를 구했다는 글이 나오고 레드 스테이지 질문이 이어졌습니다. 주말 비 소식도 계속 나왔습니다(6건).',
+       '코스프레를 하려다 그만두겠다는 글(댓글 14)과 질문 글을 나무라는 글이 너무 많다는 글(댓글 13)이 댓글을 많이 모았습니다. 입장 위치, 보조배터리 추천, 작년 폴딩카트 경험을 묻는 글도 있었습니다.',
+     ],
+     hot: [['코스프레를 하려다 그만두겠다는 글', '', 516, 14], ['질문 글을 나무라는 글이 너무 많다는 글', '', 531, 13]]},
+    {d: '11/30', w: '월', dd: 'D-4', n: 195, pics: 35,
+     topics: [24, 21, 13, 9, 14, 8, 4, 4, 3, 2, 2, 1],
+     rise: [['작년', 14, 7.2, 2.4], ['줄·대기', 14, 7.2, 4.2], ['첫차', 8, 4.1, 2.1]],
+     booths: [['A17', 10], ['A11', 3], ['A16', 2], ['A33', 2], ['B03', 2]],
+     talk: [
+       '글이 전날의 두 배로 늘었습니다. 금·토 인파를 묻는 글이 많아 작년 현장 사진을 올린 글(댓글 19)이 나왔고, 작년 니케(A17) 부스 줄 사진이 잇따라 올라와 제목에 「작년」이 든 글이 14건, 니케가 든 글이 10건이었습니다.',
+       '처음 철야를 해 보려는 사람의 질문(댓글 20)과 줄·대기(14건), 첫차(8건) 이야기가 이어졌습니다. 패스트 양도가 되는지 묻는 글(댓글 14)도 있었습니다.',
+       '옷차림을 묻는 글(댓글 12)이 있었고 저녁에는 주말 비 예보가 퍼졌습니다. 동선을 짜는 글이 처음 올라왔고, 밤에는 카도카와(B08) 판매 굿즈 정보가 이날 가장 많이 읽혔습니다(조회 751).',
+     ],
+     hot: [['처음 철야를 해 보려는 사람의 질문', '', 318, 20], ['금·토 인파를 묻는 글이 많아 작년 현장 사진을 올린 글', '', 624, 19]]},
+    {d: '12/1', w: '화', dd: 'D-3', n: 184, pics: 33,
+     topics: [21, 20, 13, 4, 5, 11, 7, 4, 4, 1, 3, 1],
+     rise: [['취소', 14, 7.6, 2.6], ['레드 스테이지', 10, 5.4, 2.5], ['동선', 4, 2.2, 0.5]],
+     booths: [['A33', 13], ['A06', 3], ['A11', 3], ['A10', 2], ['A14', 2], ['A16', 2]],
+     talk: [
+       '제목에 「취소」가 든 글이 14건으로 가장 많이 늘었습니다. 금요일 입장권과 귀멸의 칼날 레드 스테이지 취소표를 구하는 글이 대부분이고, 레드 스테이지 이야기(10건)도 늘었습니다.',
+       '낮에는 직접 짠 동선을 올리고 몇 곳을 돌 수 있을지 묻는 글(댓글 15)과 니케(A17) 부스 진행 방식을 묻는 글(댓글 11)이 있었습니다.',
+       '17시쯤 넥슨게임즈·디나미스원(A33 개발사) 소식이 나온 뒤 아스오라(A33) 이야기가 몰렸습니다(13건). 무슨 일인지 설명한 글(조회 734)과 아스오라 줄이 줄어들지 묻는 글(댓글 20)이 많이 읽혔고, 밤에는 보조배터리 용량(댓글 12)과 금요일에 같이 줄 설 사람 찾기(댓글 11) 글이 이어졌습니다.',
+     ],
+     hot: [['아스오라 줄이 줄어들지 묻는 글', 'A33', 632, 20], ['직접 짠 동선을 올리고 몇 곳을 돌 수 있을지 묻는 글', '', 453, 15]]},
+    {d: '12/2', w: '수', dd: 'D-2', n: 46, pics: 4, part: true, until: '10:07',
+     topics: [5, 4, 2, 8, 3, 1, 2, 0, 1, 1, 0, 0],
+     rise: [['카트·트롤리', 7, 15.2, 2.5], ['가방', 3, 6.5, 1.3]],
+     booths: [['A33', 5], ['A16', 4]],
+     talk: [
+       '아스오라(A33) 폴딩카트와 아주르(A16) 트롤리 중 무엇을 받을지 고르는 글이 이어져, 제목에 카트·트롤리가 든 글이 7건(이날 글의 15%)이었습니다.',
+       '토요일 이야기(8건)가 다시 늘었습니다. 토요일 비 소식과, 일반권으로 몇 시부터 줄을 서야 하는지 묻는 글이 많습니다.',
+       '행사장에서 같이 놀 사람을 찾는 글(댓글 33)이 댓글을 가장 많이 모았고, 니케 성우 사인을 받을 수 있는지 묻는 글도 있었습니다.',
+     ],
+     hot: [['행사장에서 같이 놀 사람을 찾는 글', '', 460, 33], ['금요일에 몇 시에 가야 안전한지 묻는 글', '', 321, 9]]},
+  ],
 };
 const isAgfGallery = u => /^https:\/\/(?:gall|m)\.dcinside\.com\/[^?#]*\?(?:[^#]*&)?id=agf(?:[&#]|$)/.test(String(u || '')) || /^https:\/\/m\.dcinside\.com\/board\/agf(?:\/|$)/.test(String(u || ''));
 function renderGallery(){
@@ -2438,6 +2538,35 @@ function renderGallery(){
   const kchips = arr => `<div class="kchips">${arr.map(([k, n]) => `<span class="kchip">${esc(k)}<b>${n}</b></span>`).join('')}</div>`;
   const plain = arr => `<ul class="plain">${arr.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
   const list = (rows, first) => `<ul class="reads">${rows.map(([t, code, v, c]) => `<li><span>${chip(code)}${esc(t)}</span><span class="v">${first === 'c' ? `댓글 ${num(c)} · 조회 ${num(v)}` : `조회 ${num(v)} · 댓글 ${num(c)}`}</span></li>`).join('')}</ul>`;
+  /* 날짜별 흐름 (GALLERY_DAYS): 날짜끼리는 글 수와 주제 비율만 비교한다. 조회 수는 오래된 글일수록 쌓여 있어 비교하지 않는다 */
+  const flow = () => {
+    const D = typeof GALLERY_DAYS === 'object' ? GALLERY_DAYS : null;
+    if (!D || !Array.isArray(D.days) || !D.days.length) return '';
+    const hourOf = t => String(t || '').split(':')[0] + '시';
+    const dname = x => `${x.d} (${x.w})`;
+    const share = (c, n) => { const p = n ? c / n * 100 : 0; return p > 0 && p < 1 ? Math.round(p * 10) / 10 : Math.round(p); };   /* 1% 미만만 소수 한 자리 */
+    const step = p => p <= 0 ? 0 : p < 3 ? 1 : p < 6 ? 2 : p < 10 ? 3 : p < 15 ? 4 : 5;   /* 칸에 적힌 비율로 진하기를 정한다 */
+    const part = D.days.filter(x => x.part);
+    const maxN = Math.max(...D.days.map(x => x.n));
+    const vol = `<ul class="bars">${D.days.map(x => `<li class="bar-row" title="${esc(dname(x) + ' 글 ' + x.n + '건' + (x.part ? ' (' + x.until + '까지)' : ''))}"><span class="nm"><span>${esc(dname(x))}</span>${x.part ? `<small>~${esc(hourOf(x.until))}</small>` : ''}</span><span class="bar-track"><span class="bar-fill${x.part ? ' part' : ''}" style="display:block;width:${(x.n / maxN * 100).toFixed(1)}%"></span></span><span class="val">${x.n}</span></li>`).join('')}</ul>`;
+    const thead = `<tr><th scope="col" class="hm-corner">주제</th>${D.days.map(x => `<th scope="col"><span class="hm-d">${esc(x.d)}</span><span>${esc(x.w)}${x.part ? ' ~' + esc(hourOf(x.until)) : ''}</span><span>${x.n}건</span></th>`).join('')}</tr>`;
+    const tbody = D.topics.map((t, i) => `<tr><th scope="row">${esc(t)}</th>${D.days.map(x => { const c = x.topics[i] || 0, p = share(c, x.n); return `<td class="hm s${step(p)}" title="${esc(`${x.d} ${t}: ${c}건, 그날 글의 ${p}%`)}"><b>${c}</b><small>${p}%</small></td>`; }).join('')}</tr>`).join('');
+    const legend = `<p class="hm-legend"><span>칸 색 = 그날 글 중 비율</span>${[['0', 0], ['3% 미만', 1], ['3~6%', 2], ['6~10%', 3], ['10~15%', 4], ['15% 이상', 5]].map(([l, s]) => `<span class="hm s${s}">${l}</span>`).join('')}</p>`;
+    const booth = ([code, n]) => { const nm = (byCode[code] || {}).name || code; return posOf(code) ? `<button type="button" class="kchip kbtn" data-map="${esc(code)}" aria-label="${esc(nm)} ${n}건, 위치 보기">${chip(code)}<span>${esc(nm)}</span><b>${n}</b>${PIN}</button>` : `<span class="kchip">${chip(code)} ${esc(nm)}<b>${n}</b></span>`; };
+    const card = x => `<article class="dcard"><h3><span class="dd">${esc(x.dd)}</span>${esc(dname(x))}<span class="dn">글 ${x.n}건${x.part ? ` (${esc(x.until)}까지)` : ''} · 사진 ${x.pics}건</span></h3>` +
+      (x.rise && x.rise.length ? `<p class="dlab">떠오른 낱말</p><div class="kchips">${x.rise.map(([k, n, s, o]) => `<span class="kchip" title="${esc(`그날 글의 ${s}%, 다른 날 평균 ${o}%`)}">${esc(k)}<b>${n}</b><small>${s}% · 다른 날 ${o}%</small></span>`).join('')}</div>` : '') +
+      plain(x.talk || []) +
+      (x.hot && x.hot.length ? `<p class="dlab">댓글이 많은 글</p>${list(x.hot, 'c')}` : '') +
+      (x.booths && x.booths.length ? `<p class="dlab">제목에 2건 이상 나온 부스 · 누르면 위치</p><div class="kchips">${x.booths.map(booth).join('')}</div>` : '') +
+      `</article>`;
+    return `<section class="cos-group flow" id="gal-flow"><h2>날짜별 흐름 (${esc(D.days[0].d)} ~ ${esc(D.days[D.days.length - 1].d)})</h2>` +
+      `<p>${esc(D.from)} ~ ${esc(D.to)}에 올라온 글 ${num(D.total)}건(목록 ${D.pages}쪽)을 올라온 날짜로 나눴습니다.${part.length ? ` ${part.map(x => esc(x.d)).join('·')}은 ${part.map(x => esc(hourOf(x.until))).join('·')}까지만 들어 있어 다른 날과 글 수를 그대로 비교하면 안 됩니다.` : ''} 조회 수는 오래된 글일수록 쌓여 있어 날짜끼리 비교하지 않았습니다.</p>` +
+      `<h3 class="flow-h">날짜별 글 수</h3>${vol}` +
+      `<h3 class="flow-h">주제 흐름</h3><p class="fine">큰 숫자는 제목에 그 주제가 든 글 수, 작은 숫자는 그날 글 중 비율입니다. 비율이 높을수록 진하게 칠했습니다. 한 글이 여러 주제에 걸릴 수 있습니다.</p>` +
+      `<div class="hm-wrap" role="region" aria-label="날짜별 주제 흐름 표" tabindex="0"><table class="hm-table"><thead>${thead}</thead><tbody>${tbody}</tbody></table></div>${legend}` +
+      `<h3 class="flow-h">날짜별 화제</h3><p class="fine">떠오른 낱말은 그날 글 중 비율이 다른 날 평균보다 1%p 이상 높은 낱말(3건 이상)입니다. 날마다 제목을 읽고 정리했고, 글 제목과 작성자는 싣지 않았습니다.</p>` +
+      `<div class="dcards">${D.days.map(card).join('')}</div></section>`;
+  };
   const topW = G.words.filter(w => w[1] === G.words[0][1]).slice(0, 3);   /* 1위가 같은 건수로 여럿이면 함께 적는다 */
   const auto = trdItems().filter(it => isAgfGallery(it.url));
   const autoBody = !siteMode() ? '<p>설치형 사이트에서만 보입니다.</p>'
@@ -2446,18 +2575,22 @@ function renderGallery(){
   el.innerHTML =
     `<div class="cos-intro"><h2 class="sec-h">AGF 갤러리 동향</h2><span class="tr-stamp">${esc(G.at)} 집계 · 요청할 때만 갱신</span><p class="rt-lead">디시인사이드 AGF 마이너 갤러리에 ${esc(G.from)} ~ ${esc(G.to)} (약 ${G.hours}시간) 동안 글 <b>${num(G.total)}건</b>이 올라왔고, 제목에 ${topW.map(w => `「${esc(w[0])}」`).join('·')}가 든 글이 ${topW.length > 1 ? '각각 ' : ''}<b>${G.words[0][1]}건</b>으로 가장 많았습니다.</p></div>` +
     `<section class="cos-group"><h2>지금 화제</h2><p>글 제목을 읽고 정리한 것입니다. 본문과 댓글은 보지 않았습니다.</p>${plain(G.talk)}</section>` +
+    flow() +
     `<section class="cos-group"><h2>시간대별 글 수</h2><p>읽은 ${num(G.total)}건을 올라온 시각으로 나눴습니다. 조회 합계 ${num(G.views)}, 댓글 합계 ${num(G.comments)}, 사진이 있는 글 ${num(G.pics)}건입니다.${G.note ? ' ' + esc(G.note) : ''}</p>${bars(G.days.map(([name, n]) => ({name, n})))}</section>` +
     `<section class="cos-group"><h2>말머리별 글 수</h2>${bars(G.heads.map(([name, n]) => ({name, n})))}</section>` +
     `<section class="cos-group"><h2>제목에 나온 주제</h2><p>커뮤니티 반응 탭의 아카라이브 기준에 「첫날·몇 시·날씨·비」 같은 낱말을 조금 더했습니다. 한 글이 여러 주제에 걸릴 수 있습니다.</p>${bars(G.topics.map(([name, n]) => ({name, n})))}<p>자주 나온 낱말</p>${kchips(G.words)}<p>제목에 이름이 나온 굿즈</p>${kchips(G.goods)}</section>` +
     `<section class="cos-group"><h2>제목에 나온 부스·게임</h2><p>게임·부스 이름이 제목에 직접 나온 글만 셌습니다.</p>${bars(G.booths.map(([code, n]) => ({name: (byCode[code] || {}).name || code, code, n})))}</section>` +
     `<section class="cos-group"><h2>많이 본 글</h2><p>주제만 적었고 글 제목과 작성자는 싣지 않았습니다.${G.readsNote ? ' ' + esc(G.readsNote) : ''}</p>${list(G.reads, 'v')}</section>` +
-    `<section class="cos-group"><h2>댓글이 많은 글</h2>${list(G.hot, 'c')}</section>` +
+    `<section class="cos-group"><h2>댓글이 많은 글</h2>${G.hotNote ? `<p>${esc(G.hotNote)}</p>` : ''}${list(G.hot, 'c')}</section>` +
     `<section class="cos-group"><h2>자동 수집 화제 중 이 갤러리 글</h2><p>커뮤니티 반응 탭의 자동 수집(웹 검색)에 이 갤러리 글이 걸리면 여기에도 보입니다.</p>${autoBody}</section>` +
     `<section class="cos-group"><h2>집계 방법과 한계</h2>${plain([
-      `${G.at}에 내장 브라우저로 갤러리 목록 ${G.pages}쪽을 쪽마다 8초 간격으로 읽었습니다. 공지·설문·광고 줄은 뺐습니다.`,
+      typeof GALLERY_DAYS === 'object' && GALLERY_DAYS.at === G.at
+        ? `${G.at}에 내장 브라우저로 갤러리 목록 ${GALLERY_DAYS.pages}쪽을 쪽마다 8초 간격으로 읽었습니다. 위쪽 최근 집계는 그중 앞 ${G.pages}쪽, 날짜별 흐름은 ${GALLERY_DAYS.days[0].d} 0시 이후 글 전체입니다. 공지·설문·광고 줄은 뺐습니다.`
+        : `${G.at}에 내장 브라우저로 갤러리 목록 ${G.pages}쪽을 쪽마다 8초 간격으로 읽었습니다. 공지·설문·광고 줄은 뺐습니다.`,
       '목록에 보이는 말머리·제목·시각·조회·추천·댓글 수만 봤습니다. 작성자 칸, 글 본문, 댓글은 읽지 않았습니다.',
       '주제와 낱말은 제목만 보고 셌습니다. 제목에 없는 내용은 세지 못했고, 같은 낱말이 다른 뜻으로 쓰인 글이 섞일 수 있습니다.',
       '이 갤러리는 행사에 가는 사람들의 질문이 많아, 입장·줄·티켓 이야기가 실제 현장보다 크게 보일 수 있습니다.',
+      '디시 목록에는 지워진 글이 빠져 있어, 오래된 날일수록 실제보다 적게 잡혔을 수 있습니다.',
       '자동으로 갱신되지 않습니다. 「갤러리 갱신」이라고 요청하면 다시 집계합니다.',
     ])}<p class="src"><a href="${G.url}" target="_blank" rel="noopener">AGF 마이너 갤러리</a></p></section>`;
 }
@@ -2627,7 +2760,7 @@ show(location.hash.slice(1));
 <script>
 /* 별도 사이트 전용: 오프라인 저장 등록, 사진 미리 받기, 설치 안내, 새 버전 알림, 최신 소식 */
 (() => {
-  const BUILD = '20261201-232701', IMG_MB = 60;
+  const BUILD = '20261202-103635', IMG_MB = 60;
   const IMG_CACHE = 'agf-img-v1', SHELL_CACHE = 'agf-shell-v1';
   const RUN_URL = 'https://github.com/mintconcert721/agf2026-guide/actions/workflows/collect.yml';
   const bar = document.getElementById('pwa');
