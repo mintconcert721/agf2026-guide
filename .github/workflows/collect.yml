@@ -28,6 +28,20 @@ on:
           - claude-sonnet-5-5
           - claude-haiku-5-5
         default: claude-sonnet-5-5
+      source:
+        description: 'Who started the run (the guide site sends "site"; web search from the site is capped at 6 a day)'
+        type: choice
+        options:
+          - actions
+          - site
+        default: actions
+      mode:
+        description: 'full = Notion + web search, notion = Notion check only (cheap)'
+        type: choice
+        options:
+          - full
+          - notion
+        default: full
 
 permissions:
   contents: write
@@ -43,6 +57,8 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v5
+        with:
+          ref: main   # the tip when this job starts, so a run that waited in the queue sees the run before it
 
       - name: Install
         run: |
@@ -56,10 +72,13 @@ jobs:
           MODEL: ${{ inputs.model || 'claude-sonnet-5-5' }}
           EVENT: ${{ github.event_name }}
           SCHED: ${{ github.event.schedule }}
+          SOURCE: ${{ inputs.source || 'actions' }}
+          MODE: ${{ inputs.mode || 'full' }}
         run: |
           args=(--model "$MODEL")
           if [ -n "$ONLY" ]; then args+=(--only "$ONLY"); fi
-          if [ "$EVENT" = "schedule" ]; then args+=(--scheduled); fi
+          if [ "$EVENT" = "schedule" ]; then args+=(--scheduled --source schedule); else args+=(--source "$SOURCE"); fi
+          if [ "$MODE" = "notion" ]; then args+=(--no-search); fi
           case "$SCHED" in
             '7 0 29,30 11 *'|'7 0 1-3 12 *'|'7 0,4,8 4 12 *') args+=(--no-search) ;;
           esac

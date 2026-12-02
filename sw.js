@@ -40,15 +40,17 @@ async function staleWhileRevalidate(e, name){
   return net;
 }
 
-/* 최신 소식(updates.json)·커뮤니티 화제(trend.json): 통신이 되면 늘 새로 받고, 안 되면 마지막 저장본 */
+/* 최신 소식(updates.json)·커뮤니티 화제(trend.json): 통신이 되면 늘 새로 받고, 안 되면 마지막 저장본.
+   「지금 수집」 반영 확인용 ?run=…&t=… 요청도 주소 뒷부분을 떼고 한 칸에만 저장한다 */
 async function networkFirst(e, name){
   const cache = await caches.open(name);
+  const key = e.request.url.split('?')[0];
   try {
     const res = await fetch(e.request);
-    if (res.ok) later(e, cache.put(e.request, res.clone()));
+    if (res.ok) later(e, cache.put(key, res.clone()));
     return res;
   } catch (err) {
-    const hit = await cache.match(e.request, {ignoreVary: true, ignoreSearch: true});
+    const hit = await cache.match(key, {ignoreVary: true}) || await cache.match(e.request, {ignoreVary: true, ignoreSearch: true});
     if (hit) return hit;
     throw err;
   }

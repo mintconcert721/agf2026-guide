@@ -49,6 +49,11 @@ MAX_ITEMS = 5                # per booth, newest first
 SUMMARY_MAX = 80
 KINDS = ('goods', 'gift', 'cosplay', 'schedule', 'soldout', 'notice')
 
+SEARCH_GAP_MIN = 30          # web search at most once per 30 minutes, whatever started the run
+SEARCH_PER_DAY = 10          # web-search runs per Korea-time day, all sources together
+SITE_SEARCH_PER_DAY = 6      # of those, runs started from the guide site's button (--source site)
+SOURCES = ('schedule', 'actions', 'site')
+
 MODEL_DEFAULT = 'claude-sonnet-5-5'
 MODELS = ('claude-sonnet-5-5', 'claude-haiku-5-5')
 # USD per 1M tokens: input, output, cache read. Unknown models (e.g. a fallback) use the Opus row.
@@ -778,6 +783,39 @@ def merge(old_items, new_items, stamp):
     return keep[:MAX_ITEMS]
 
 
+def search_history(runs, logged):
+    """Earlier web-search runs as [{'at', 'source'}]: state/search_runs.json plus runs.json (which keeps only 40 runs)."""
+    out, seen = [], set()
+    rows = (logged if isinstance(logged, list) else []) + \
+        [r for r in (runs if isinstance(runs, list) else []) if isinstance(r, dict) and r.get('search')]
+    for h in rows:
+        at = h.get('at') if isinstance(h, dict) else None
+        if isinstance(at, str) and at not in seen:
+            seen.add(at)
+            out.append({'at': at, 'source': h.get('source') or 'actions'})
+    return out
+
+
+def search_guard(history, now, source):
+    """Why this run may not use web search ('' = it may). The caps hold whatever started the run
+    (schedule, the Actions page, the guide site), so a leaked site token cannot run up the bill."""
+    times = []
+    for h in history:
+        try:
+            t = dt.datetime.fromisoformat(h['at'])
+        except (KeyError, TypeError, ValueError):
+            continue
+        times.append(((t if t.tzinfo else t.replace(tzinfo=KST)).astimezone(KST), h.get('source')))
+    today = [s for t, s in times if t.date() == now.date()]
+    if len(today) >= SEARCH_PER_DAY:
+        return 'daily_cap'
+    if source == 'site' and today.count('site') >= SITE_SEARCH_PER_DAY:
+        return 'site_cap'
+    if any(now - t < dt.timedelta(minutes=SEARCH_GAP_MIN) for t, _ in times):   # a future stamp also blocks
+        return 'interval'
+    return ''
+
+
 def main(argv=None, client=None):
     ap = argparse.ArgumentParser()
     ap.add_argument('--only', default='')
@@ -787,6 +825,7 @@ def main(argv=None, client=None):
     ap.add_argument('--no-search', action='store_true', help='Notion check only (cheap runs)')
     ap.add_argument('--no-community', action='store_true', help='skip the community talk step')
     ap.add_argument('--dry-run', action='store_true', help='Notion check only, no Claude calls, writes nothing')
+    ap.add_argument('--source', choices=SOURCES, default='actions', help='who started the run (the guide site sends site)')
     a = ap.parse_args(argv)
 
     now = now_kst()
@@ -804,6 +843,21 @@ def main(argv=None, client=None):
     if a.model not in MODELS:
         log('::error::unsupported model', a.model)
         return 1
+
+    # 0. Web search at most every 30 minutes and 10 times a day (6 from the site); past that, Notion only
+    source = 'schedule' if a.scheduled else a.source
+    runs_path = os.path.join(os.path.dirname(STATE), 'runs.json')
+    search_path = os.path.join(os.path.dirname(STATE), 'search_runs.json')
+    runs = load_json(runs_path, [])
+    runs = runs if isinstance(runs, list) else []
+    history = search_history(runs, load_json(search_path, []))
+    requested = not a.no_search
+    skipped = search_guard(history, now, source) if requested else ''
+    if skipped:
+        log(f'web search skipped ({skipped}); Notion check only')
+        a.no_search = True
+    run_id = os.environ.get('GITHUB_RUN_ID', '')
+    run_id = int(run_id) if run_id.isdigit() else None
 
     booths = load_booths()
     upd = load_json(UPDATES, {'generated_at': None, 'booths': {}})
@@ -894,7 +948,13 @@ def main(argv=None, client=None):
         entry['status'] = st if code in status else entry.get('status', 'ok')
         upd['booths'][code] = entry
     upd['generated_at'] = stamp
+    searched = bool(targets) or community is not None
+    # the guide site reads this to tell the button's user what the run did (run_id ties it to the run it started)
+    upd['last_run'] = {'at': stamp, 'source': source, 'run_id': run_id, 'search': searched, 'requested_search': requested,
+                       'skipped': skipped or None, 'new_items': total_new,
+                       'community_new': (community or {}).get('new', 0), 'notion_changed': len(changes)}
 
+    log(f'source {source} search {searched} skipped {skipped or "-"} run {run_id or "-"}')
     log(f'cost ~${meter.usd:.3f} calls {meter.calls} searches {meter.searches} fetches {meter.fetches} '
         f'tokens in {meter.tin} out {meter.tout}; new items {total_new}')
     for code in sorted(status):
@@ -909,10 +969,12 @@ def main(argv=None, client=None):
     save_json(TREND, trend)   # written every run so the file always exists for the site and the commit step
     if new_state is not None:
         save_json(STATE, new_state)
-    runs_path = os.path.join(os.path.dirname(STATE), 'runs.json')
-    runs = load_json(runs_path, [])
-    runs = (runs if isinstance(runs, list) else [])[-39:] + [{
-        'at': stamp, 'model': a.model, 'only': only, 'search': not a.no_search, 'cost_usd': round(meter.usd, 4), 'calls': meter.calls,
+    if searched:
+        keep = day_shift(today, -1)
+        save_json(search_path, [h for h in history if h['at'][:10] >= keep] + [{'at': stamp, 'source': source}])
+    runs = runs[-39:] + [{
+        'at': stamp, 'source': source, 'run_id': run_id, 'model': a.model, 'only': only, 'search': searched,
+        'requested_search': requested, 'skipped': skipped or None, 'cost_usd': round(meter.usd, 4), 'calls': meter.calls,
         'searches': meter.searches, 'fetches': meter.fetches, 'tokens_in': meter.tin, 'tokens_out': meter.tout,
         'new_items': total_new, 'notion_changed': sorted(changes),
         'booths': {c: dict(detail.get(c) or {}, status=status[c], new=len(found.get(c) or [])) for c in sorted(status)},
@@ -924,6 +986,7 @@ def main(argv=None, client=None):
     if summary_path:
         lines = ['### 부스 최신 소식 수집', '',
                  f'- 시각: {stamp}', f'- 모델: {a.model}',
+                 f'- 실행: {source}' + (f' (웹 검색 건너뜀: {skipped})' if skipped else ''),
                  f'- 추정 비용: ${meter.usd:.3f} (검색 {meter.searches}회, 입력 {meter.tin} / 출력 {meter.tout} 토큰)',
                  f'- 새 소식: {total_new}건', '']
         lines += [f'- {c}: {status[c]}, 새 {len(found.get(c) or [])}건' for c in sorted(status)]

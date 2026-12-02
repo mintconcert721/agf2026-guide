@@ -533,6 +533,36 @@ body{margin:0}
 .news-list{margin:0;padding:0;list-style:none;display:grid;gap:8px}
 .upd{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:30;display:flex;align-items:center;gap:10px;background:var(--band);color:var(--band-ink);border-radius:10px;padding:8px 8px 8px 14px;font-size:14px;box-shadow:0 6px 20px rgba(0,0,0,.28);max-width:calc(100vw - 24px)}
 .upd button{border:0;background:var(--sign);color:var(--sign-ink);border-radius:7px;padding:7px 12px;font-weight:700;cursor:pointer}
+/* 지금 수집 (토큰을 넣은 기기에서만 버튼이 보인다) */
+.linkbtn{font:inherit;color:inherit;background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.run-btn:empty,.run-panel:empty,.run-ctl:empty{display:none}
+.pbtn.run-go{font-weight:700}
+.pbtn.run-go[disabled]{opacity:.6;cursor:default}
+.run-box{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:grid;gap:8px;max-width:760px;min-width:0}
+.run-box > *{margin:0}
+.run-box.bad{border-color:var(--b)}
+.run-box.ok{border-color:var(--c)}
+.run-box .fine{margin:0}
+.run-msg{font-size:14px;overflow-wrap:anywhere}
+.run-msg.bad{color:var(--b);font-weight:700}
+.run-steps{display:flex;flex-wrap:wrap;gap:4px 6px;padding:0;list-style:none;font-size:12px;color:var(--muted)}
+.run-steps li{border:1px solid var(--line);border-radius:999px;padding:1px 9px;white-space:nowrap}
+.run-steps li.done{color:var(--ink)}
+.run-steps li.done::before{content:"✓ "}
+.run-steps li[aria-current]{background:var(--sign);color:var(--sign-ink);border-color:var(--sign);font-weight:700}
+.run-opts{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.run-opt{display:grid;gap:2px;align-content:start;text-align:left;border:1px solid var(--line);background:var(--sunk);color:var(--ink);border-radius:8px;padding:9px 11px;cursor:pointer}
+.run-opt b{font-size:14px}
+.run-opt small{font-size:12px;color:var(--muted);line-height:1.4}
+.run-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.run-row button:not(.pbtn){border:1px solid var(--line);background:var(--sunk);color:var(--ink);border-radius:8px;padding:7px 13px;font-weight:700;cursor:pointer}
+.run-row button.run-pri{background:var(--sign);color:var(--sign-ink);border-color:var(--sign)}
+.run-row button[disabled]{opacity:.6;cursor:default}
+.run-setup h3{font-size:15px}
+.run-howto{padding-left:20px;font-size:13px;display:grid;gap:2px;overflow-wrap:anywhere}
+.run-setup label{font-size:12px;font-weight:700;color:var(--muted)}
+.run-setup input[type="password"]{width:100%;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px;padding:8px 9px;font:13px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace}
+.run-setup label.run-chk{display:flex;gap:6px;align-items:center;font-size:13px;font-weight:400;color:var(--ink)}
 </style>
 </head>
 <body>
@@ -2410,9 +2440,12 @@ function trendFeedHTML(){
   else st = TRD_STATE === 'offline' ? '오프라인이라 불러오지 못했습니다.' : TRD_STATE === 'error' ? '불러오지 못했습니다. 잠시 뒤 다시 눌러 보세요.' : '불러오는 중입니다.';
   const btn = site ? `<button type="button" class="pbtn" id="trd-refresh"${TRD_STATE === 'loading' ? ' aria-busy="true"' : ''}>${TRD_STATE === 'loading' ? '불러오는 중…' : '최신화'}</button>` : `<a class="pbtn" href="${SITE_URL}" target="_blank" rel="noopener">사이트 열기</a>`;
   const list = items.length ? `<ul class="news-list trd-list">${items.map(trdItemHTML).join('')}</ul>` : gen ? '<p>최근 48시간 안에 검색에 걸린 화제가 없습니다.</p>' : '';
-  return `<section class="cos-group" id="trd-sec"><h2>최근 커뮤니티 화제 <small class="tr-at">자동 수집</small></h2><div class="trd-top"><span class="trd-st" id="trd-st" aria-live="polite">${esc(st)}</span>${btn}</div>${list}` +
+  /* 별도 사이트에서는 「지금 수집」 자리(data-run-ctl)를 둔다. 토큰을 넣은 기기에서만 사이트 스크립트가 버튼을 채운다 */
+  return `<section class="cos-group" id="trd-sec"><h2>최근 커뮤니티 화제 <small class="tr-at">자동 수집</small></h2><div class="trd-top"><span class="trd-st" id="trd-st" aria-live="polite">${esc(st)}</span>${btn}${site ? '<span class="run-btn" data-run-ctl="btn"></span>' : ''}</div>` +
+    (site ? '<div class="run-panel" data-run-ctl="panel"></div>' : '') + list +
     `<p class="fine">검색에 걸린 공개 글만 모은 것이라 전체 반응을 대표하지 않습니다. 작성자와 글 제목은 싣지 않고 주제만 적습니다. 자동 수집은 행사 전 하루 한 번(18시 전후, 몇 시간 늦을 수 있음), 12월 4일에는 07·11·15시 전후에 돕니다.` +
-    (site ? ` 바로 다시 모으려면 <a href="${COLLECT_URL}" target="_blank" rel="noopener">GitHub Actions</a>에서 「Run workflow」를 누르세요 (5~10분, 부스 소식도 함께 모읍니다).` : '') + `</p></section>`;
+    (site ? ` 저장소 주인은 <a href="${COLLECT_URL}" target="_blank" rel="noopener">GitHub Actions</a>에서 바로 다시 모을 수 있고, 토큰을 넣으면 이 화면에서도 됩니다 (부스 소식도 함께 모읍니다): <button type="button" class="linkbtn" data-run="setup">직접 수집 설정</button>` : '') + `</p>` +
+    (site ? '<div class="run-panel" data-run-ctl="setup"></div>' : '') + `</section>`;
 }
 
 function renderTrend(){
@@ -2441,6 +2474,7 @@ function renderTrend(){
       '맨 위 「최근 커뮤니티 화제」는 자동 수집기가 웹 검색 결과만으로 모읍니다. 커뮤니티 페이지를 직접 열지 않고, 글 수 같은 숫자도 내지 않습니다.',
       '숫자 집계는 새로고침해도 바뀌지 않습니다. 다시 집계해 달라고 요청하면 갱신합니다.',
     ])}<p class="src"><a href="https://arca.live/b/breaking?target=all&keyword=AGF" target="_blank" rel="noopener">아카라이브 검색</a> · <a href="https://search.dcinside.com/post/q/AGF" target="_blank" rel="noopener">디시인사이드 검색</a></p></section>`;
+  if (typeof window.agfRunPaint === 'function') window.agfRunPaint();   /* 별도 사이트: 「지금 수집」 자리 채우기 */
   /* 보이는 동안 다시 그렸으면 지금 목록을 본 것으로 기록 (새 표시는 다음에 그릴 때 사라짐) */
   if (TRD && !document.getElementById('view-trend').hidden) markTrendSeen();
 }
@@ -2759,9 +2793,9 @@ renderFacts(); renderControls(); renderBooths(); renderCos(); renderOfficial(); 
 show(location.hash.slice(1));
 </script>
 <script>
-/* 별도 사이트 전용: 오프라인 저장 등록, 사진 미리 받기, 설치 안내, 새 버전 알림, 최신 소식 */
+/* 별도 사이트 전용: 오프라인 저장 등록, 사진 미리 받기, 설치 안내, 새 버전 알림, 최신 소식, 「지금 수집」 */
 (() => {
-  const BUILD = '20261202-214234', IMG_MB = 60;
+  const BUILD = '20261202-225336', IMG_MB = 60;
   const IMG_CACHE = 'agf-img-v1', SHELL_CACHE = 'agf-shell-v1';
   const RUN_URL = 'https://github.com/mintconcert721/agf2026-guide/actions/workflows/collect.yml';
   const bar = document.getElementById('pwa');
@@ -2772,6 +2806,7 @@ show(location.hash.slice(1));
   const isApp = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
   const urls = [...new Set(Object.values(IMGS).flatMap(v => [v.c && v.c[0]].concat((v.i || []).map(x => x[0]))).filter(Boolean))];
   const abs = u => new URL(u, location.href).href;
+  const paintRun = () => { if (typeof window.agfRunPaint === 'function') window.agfRunPaint(); };
   let installEvt = null, saved = 0, busy = false, stopped = false;
   let newsState = 'idle';   // idle | ok | error
 
@@ -2786,9 +2821,10 @@ show(location.hash.slice(1));
     return m < 1 ? '방금' : m < 60 ? `${m}분 전` : m < 1440 ? `${Math.round(m / 60)}시간 전` : `${Math.round(m / 1440)}일 전`;
   };
 
-  async function loadNews(){
+  /* q: 「지금 수집」이 끝난 뒤 새 파일을 받으려고 붙이는 ?run=…&t=… (없으면 평소대로) */
+  async function loadNews(q){
     try {
-      const r = await fetch('./updates.json', {cache: 'no-store'});
+      const r = await fetch('./updates.json' + (typeof q === 'string' ? q : ''), {cache: 'no-store'});
       if (!r.ok) throw new Error(String(r.status));
       const j = await r.json();
       if (!j || typeof j !== 'object' || !j.booths || typeof j.booths !== 'object') throw new Error('shape');
@@ -2800,14 +2836,16 @@ show(location.hash.slice(1));
       newsState = 'error';
     }
     render();
+    if (sheet && !sheet.hidden) { sheet.querySelector('#news-body').innerHTML = newsBody(); paintRun(); }
   }
+  window.agfNewsLoad = loadNews;
 
   /* ---------- 커뮤니티 화제 (trend.json, 커뮤니티 반응 탭의 「최신화」 버튼) ---------- */
-  async function loadTrend(){
+  async function loadTrend(q){
     TRD_STATE = 'loading';
     renderTrend();
     try {
-      const r = await fetch('./trend.json', {cache: 'no-store'});
+      const r = await fetch('./trend.json' + (typeof q === 'string' ? q : ''), {cache: 'no-store'});
       if (r.status === 404) { TRD = {generated_at: null, items: []}; TRD_STATE = 'ok'; }
       else {
         if (!r.ok) throw new Error(String(r.status));
@@ -2837,9 +2875,10 @@ show(location.hash.slice(1));
     }).sort((a, b) => (b.fresh - a.fresh) || (b.latest > a.latest ? 1 : b.latest < a.latest ? -1 : 0));
     const list = groups.map(g => `<section class="news-g"><h3>${rtChip(g.code)}<span>${esc((byCode[g.code] || {}).name || g.code)}</span></h3><ul class="news-list">${g.items.map(updItemHTML).join('')}</ul></section>`).join('');
     return `<p class="news-st" aria-live="polite">${esc(head)}</p>` +
+      '<div class="run-ctl" data-run-ctl="news"></div>' +
       '<p class="fine">자동으로 모은 소식이라 틀릴 수 있습니다. 원문 링크로 확인하세요. 「노션 정리」는 팬이 만든 정리본입니다.</p>' +
       (list || (gen ? '<p>아직 새 소식이 없습니다.</p>' : '')) +
-      `<p class="fine">수집은 행사 전 하루 두 번, 12월 4일에는 두 시간마다 자동으로 돕니다. 저장소 주인은 <a href="${RUN_URL}" target="_blank" rel="noopener">GitHub Actions</a>에서 「Run workflow」로 바로 다시 모을 수 있습니다 (5~10분 걸림).</p>`;
+      `<p class="fine">수집은 행사 전 하루 두 번, 12월 4일에는 두 시간마다 자동으로 돕니다. 저장소 주인은 <a href="${RUN_URL}" target="_blank" rel="noopener">GitHub Actions</a>에서 바로 다시 모을 수 있고, 토큰을 넣은 기기에서는 이 창 위쪽 「지금 수집」으로도 됩니다 (3~4분).</p>`;
   }
   function openNews(btn){
     opener = btn || null;
@@ -2852,10 +2891,11 @@ show(location.hash.slice(1));
       sheet.querySelector('#news-close').addEventListener('click', closeNews);
     }
     sheet.querySelector('#news-body').innerHTML = newsBody();
+    paintRun();
     sheet.hidden = false;
     document.documentElement.classList.add('lock');
     sheet.querySelector('#news-close').focus();
-    loadNews().then(() => { if (!sheet.hidden) sheet.querySelector('#news-body').innerHTML = newsBody(); });
+    loadNews();
   }
   function closeNews(){
     if (!sheet || sheet.hidden) return;
@@ -2974,6 +3014,347 @@ show(location.hash.slice(1));
   count();
   loadNews();
   loadTrend();
+})();
+
+/* 「지금 수집」: 토큰을 넣은 기기에서 수집기(GitHub Actions)를 바로 돌린다.
+   토큰은 이 기기 브라우저 저장소에만 두고 api.github.com으로만 보낸다. 주소·화면·로그에는 넣지 않는다.
+   비용 상한(웹 검색 30분 간격, 하루 10회, 이 화면에서 6회)은 수집기 쪽에서 지킨다. */
+(() => {
+  if (!document.getElementById('pwa') || typeof fetch !== 'function') return;
+  const API = 'https://api.github.com', REPO = 'mintconcert721/agf2026-guide', WF = 'collect.yml';
+  const WFP = `/repos/${REPO}/actions/workflows/${WF}`, RUNS = WFP + '/runs';
+  const ACTIONS = `https://github.com/${REPO}/actions/workflows/${WF}`;
+  const NEW_TOKEN = 'https://github.com/settings/personal-access-tokens/new';
+  const CHECK_REF = 'agf-token-check-no-such-branch';   // 없는 브랜치로 요청해 권한만 확인한다 (실행되지 않음)
+  const KEY = 'agf-gh-token', RUN_KEY = 'agf-run';
+  const END = Date.parse('2026-12-06T23:59:00+09:00');
+  const BUSY = new Set(['sending', 'queued', 'running', 'deploying']);
+  const STEPS = [['sending', '요청'], ['queued', 'GitHub 대기'], ['running', '수집'], ['deploying', '사이트 반영']];
+  const MODE = {full: '전체 수집', notion: '노션만', other: '이미 돌고 있던 수집'};
+  const SKIP = {
+    interval: '웹 검색은 30분 안에 이미 해서 이번에는 노션만 확인했습니다.',
+    daily_cap: '오늘 웹 검색 10회를 다 써서 노션만 확인했습니다.',
+    site_cap: '이 화면에서 부르는 웹 검색은 하루 6회까지라 노션만 확인했습니다.',
+  };
+  const st = name => { try { return window[name] || null; } catch (err) { return null; } };
+  const sget = (name, k) => { try { return (st(name) && st(name).getItem(k)) || ''; } catch (err) { return ''; } };
+  const sset = (name, k, v) => { try { st(name).setItem(k, v); return true; } catch (err) { return false; } };
+  const sdel = (name, k) => { try { st(name).removeItem(k); } catch (err) {} };
+  const pollMs = base => { const v = Number(sget('localStorage', 'agf-run-poll-ms')); return v >= 250 ? v : base; };   // 검사용으로만 줄인다
+  const ghUrl = u => typeof u === 'string' && /^https:\/\/github\.com\/[^\s"'<>]+$/.test(u) ? u : '';
+  const hm = s => /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(s || '') ? `${Number(s.slice(5, 7))}/${Number(s.slice(8, 10))} ${s.slice(11, 16)}` : '';
+  const runsOf = res => (res.json && Array.isArray(res.json.workflow_runs) ? res.json.workflow_runs : []).filter(r => r && typeof r.id === 'number');
+
+  let token = sget('localStorage', KEY) || sget('sessionStorage', KEY);
+  let draft = '', remember = true, ticket = 0, timer = 0, next = null;
+  const R = {phase: 'idle', mode: '', run: null, note: '', warn: '', err: null, result: null, setupMsg: null, from: ''};
+
+  async function gh(path, opt){
+    const o = opt || {};
+    try {
+      const r = await fetch(API + path, {
+        method: o.method || 'GET', cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer',
+        headers: Object.assign({Accept: 'application/vnd.github+json', Authorization: 'Bearer ' + (o.tok || token)}, o.body ? {'Content-Type': 'application/json'} : {}),
+        body: o.body ? JSON.stringify(o.body) : undefined,
+      });
+      let json = null;
+      if (r.status !== 204) { try { json = await r.json(); } catch (err) {} }
+      return {status: r.status, json};
+    } catch (err) {
+      return {status: 0, json: null};
+    }
+  }
+
+  function errText(res){
+    const s = res.status, msg = res.json && typeof res.json.message === 'string' ? res.json.message : '';
+    if (s === 0) return {text: navigator.onLine ? 'GitHub에 연결하지 못했습니다. 잠시 뒤 다시 눌러 주세요.' : '오프라인입니다. 통신이 될 때 다시 눌러 주세요.'};
+    if (s === 401) return {text: '토큰이 틀렸거나 만료됐습니다. 토큰을 다시 넣어 주세요.', setup: true};
+    if ((s === 403 || s === 429) && /rate limit/i.test(msg)) return {text: 'GitHub 요청 한도에 걸렸습니다. 잠시 뒤 다시 눌러 주세요.'};
+    if (s === 403 || s === 404) return {text: '토큰 권한이 모자랍니다. 저장소 agf2026-guide를 고르고 Actions 권한을 「Read and write」로 준 토큰인지 확인해 주세요.', setup: true};
+    if (s === 422) return {text: 'GitHub이 실행 요청을 받지 않았습니다' + (msg ? ` (${msg.slice(0, 80)})` : '') + '.', link: ACTIONS};
+    if (s >= 500) return {text: 'GitHub에 장애가 있는 것 같습니다. 잠시 뒤 다시 눌러 주세요.', link: ACTIONS};
+    return {text: `GitHub 응답이 이상합니다 (${s}). 잠시 뒤 다시 눌러 주세요.`, link: ACTIONS};
+  }
+
+  /* ---------- 그리기 ---------- */
+  function btnHTML(){
+    if (!token || Date.now() > END) return '';
+    const busy = BUSY.has(R.phase);
+    return `<button type="button" class="pbtn run-go" data-run="choose" aria-expanded="${R.phase === 'choose'}"${busy ? ' disabled aria-busy="true"' : ''}>${busy ? '수집 중…' : '지금 수집'}</button>`;
+  }
+  function setupHTML(){
+    const m = R.setupMsg, checking = R.phase === 'checking';
+    return '<div class="run-box run-setup" role="group" aria-labelledby="run-setup-h"><h3 id="run-setup-h">직접 수집 설정</h3>' +
+      '<p>GitHub 토큰을 넣으면 이 기기에서 수집기를 바로 돌릴 수 있습니다. 저장소 주인만 쓰는 기능입니다. 토큰을 확인할 때 수집은 돌리지 않습니다.</p>' +
+      (token ? '<p>이 기기에 토큰이 저장되어 있습니다. <button type="button" class="linkbtn" data-run="clear">토큰 지우기</button></p>' : '') +
+      `<ol class="run-howto"><li><a href="${NEW_TOKEN}" target="_blank" rel="noopener">GitHub 토큰 만들기</a> (Fine-grained token)</li>` +
+      '<li>이름 agf-guide-run, 만료일 2026-12-07</li><li>Repository access: Only select repositories → agf2026-guide</li>' +
+      '<li>Permissions → Repository permissions → Actions: Read and write</li><li>만든 토큰을 아래 칸에 붙여 넣기. 채팅이나 다른 곳에는 붙여 넣지 마세요.</li></ol>' +
+      `<label for="run-token">${token ? '새 토큰으로 바꾸기' : '토큰'}</label>` +
+      `<input id="run-token" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_…"${checking ? ' disabled' : ''}>` +
+      `<label class="run-chk"><input type="checkbox" id="run-remember"${remember ? ' checked' : ''}${checking ? ' disabled' : ''}> 이 기기에 저장 (끄면 앱을 닫을 때 지워집니다)</label>` +
+      `<div class="run-row"><button type="button" class="run-pri" data-run="save"${checking ? ' disabled aria-busy="true"' : ''}>${checking ? '확인하는 중…' : '확인하고 저장'}</button><button type="button" data-run="close">닫기</button></div>` +
+      (m ? `<p class="run-msg${m.bad ? ' bad' : ''}" role="${m.bad ? 'alert' : 'status'}">${esc(m.text)}</p>` : '') +
+      '<p class="fine">토큰은 이 기기 브라우저에만 저장하고 api.github.com으로만 보냅니다. 같은 주소(mintconcert721.github.io) 아래 다른 GitHub Pages 사이트가 있으면 그 사이트 스크립트도 이 저장값을 읽을 수 있습니다.</p></div>';
+  }
+  function chooseHTML(){
+    return '<div class="run-box" role="group" aria-label="수집 방식 고르기"><p class="run-msg">어떻게 모을까요?</p><div class="run-opts">' +
+      '<button type="button" class="run-opt" data-run="full"><b>전체 수집 (웹 검색 포함)</b><small>약 0.9달러 · 3~4분 · 부스 소식과 커뮤니티 화제</small></button>' +
+      '<button type="button" class="run-opt" data-run="notion"><b>노션만</b><small>거의 무료 · 1~2분 · 노션 정리본에 새로 붙은 내용</small></button>' +
+      '<button type="button" class="run-opt" data-run="cancel"><b>취소</b></button></div>' +
+      '<p class="fine">웹 검색 수집은 30분에 한 번, 하루 10회(이 화면에서 부르는 것은 6회)까지입니다. 넘으면 노션만 확인합니다. 결과는 사이트를 여는 모든 기기에 반영됩니다.</p></div>';
+  }
+  function progressHTML(){
+    const i = STEPS.findIndex(s => s[0] === R.phase), r = R.run || {};
+    const mins = r.started ? Math.max(1, Math.floor((Date.now() - r.started) / 60000) + 1) : 1;
+    const text = R.phase === 'sending' ? '실행 요청을 보내는 중입니다.'
+      : R.phase === 'queued' ? 'GitHub에서 차례를 기다리는 중입니다.'
+      : R.phase === 'running' ? `수집 중입니다 (${mins}분째).`
+      : '수집이 끝났습니다. 사이트에 반영되기를 기다리는 중입니다 (보통 1분 안팎).';
+    const mode = MODE[r.mode || R.mode] || '';
+    return `<div class="run-box" role="status"><ol class="run-steps">${STEPS.map(([, label], j) => `<li${j < i ? ' class="done"' : j === i ? ' aria-current="step"' : ''}>${label}</li>`).join('')}</ol>` +
+      `<p class="run-msg">${mode ? `<b>${esc(mode)}</b> · ` : ''}${esc(text)}</p>` +
+      (R.note ? `<p class="fine">${esc(R.note)}</p>` : '') + (R.warn ? `<p class="fine">${esc(R.warn)}</p>` : '') +
+      `<p class="fine">앱을 닫아도 수집은 GitHub에서 계속되고, 다시 열면 이어서 보여 줍니다.${r.url ? ` <a href="${esc(r.url)}" target="_blank" rel="noopener">GitHub에서 보기</a>` : ''}</p></div>`;
+  }
+  function doneHTML(){
+    const x = R.result || {};
+    return `<div class="run-box ok" role="status"><p class="run-msg"><b>수집 끝${x.at ? ' ' + esc(x.at) : ''}</b> · ${esc(x.text || '')}</p>` +
+      (x.sub ? `<p class="fine">${esc(x.sub)}</p>` : '') +
+      `<p class="fine">${x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">GitHub 실행 기록</a> · ` : ''}<button type="button" class="linkbtn" data-run="dismiss">닫기</button></p></div>`;
+  }
+  function errorHTML(main){
+    const e = R.err || {};
+    const tail = [e.link ? `<a href="${esc(e.link)}" target="_blank" rel="noopener">GitHub 실행 기록</a>` : '',
+      e.setup ? (main ? '<button type="button" class="linkbtn" data-run="setup">직접 수집 설정</button>' : '커뮤니티 반응 탭의 「직접 수집 설정」에서 바꿀 수 있습니다') : '',
+      '<button type="button" class="linkbtn" data-run="dismiss">닫기</button>'].filter(Boolean).join(' · ');
+    return `<div class="run-box bad" role="alert"><p class="run-msg">${esc(e.text || '')}</p><p class="fine">${tail}</p></div>`;
+  }
+  function panelHTML(main){
+    const p = R.phase;
+    if (p === 'choose' && token) return chooseHTML();
+    if (BUSY.has(p)) return progressHTML();
+    if (p === 'error') return errorHTML(main);
+    if (p === 'done') return doneHTML();
+    if (p === 'idle' && R.note) return `<div class="run-box" role="status"><p class="run-msg">${esc(R.note)}</p><p class="fine"><button type="button" class="linkbtn" data-run="dismiss">닫기</button></p></div>`;
+    return '';
+  }
+  function paint(){
+    document.querySelectorAll('[data-run-ctl]').forEach(el => {
+      const kind = el.getAttribute('data-run-ctl');
+      const html = kind === 'btn' ? btnHTML()
+        : kind === 'panel' ? panelHTML(true)
+        : kind === 'setup' ? (R.phase === 'setup' || R.phase === 'checking' ? setupHTML() : '')
+        : kind === 'news' ? (btnHTML() ? `<div class="run-row">${btnHTML()}</div>` : '') + panelHTML(false) : '';
+      if (el._runHTML !== html) { el.innerHTML = html; el._runHTML = html; }
+    });
+    const inp = document.getElementById('run-token');
+    if (inp && draft && !inp.value) inp.value = draft;
+  }
+  window.agfRunPaint = paint;
+  const focusSoon = sel => setTimeout(() => { const el = document.querySelector(sel); if (el && !el.disabled) el.focus(); }, 0);
+  const slot = () => R.from === 'news' ? 'news' : 'panel';
+
+  /* ---------- 토큰 ---------- */
+  function setupMsg(text, bad){ R.setupMsg = {text, bad: !!bad}; paint(); }
+  async function save(){
+    if (R.phase === 'checking') return;
+    const inp = document.getElementById('run-token'), chk = document.getElementById('run-remember');
+    const cand = ((inp && inp.value) || draft || '').trim();
+    if (chk) remember = chk.checked;
+    if (!cand) return setupMsg('토큰을 붙여 넣어 주세요.', true);
+    if (/^gh[pousr]_/.test(cand)) return setupMsg('권한이 넓은 클래식 토큰은 받지 않습니다. Fine-grained 토큰(github_pat_로 시작)을 만들어 주세요.', true);
+    if (!/^github_pat_[A-Za-z0-9_]{20,255}$/.test(cand)) return setupMsg('토큰 모양이 아닙니다. github_pat_로 시작하는 토큰을 그대로 붙여 넣어 주세요.', true);
+    draft = cand;
+    R.phase = 'checking'; R.setupMsg = {text: 'GitHub에 확인하는 중입니다.', bad: false}; paint();
+    const a = await gh(WFP, {tok: cand});
+    let res = a;
+    if (a.status === 200) res = await gh(WFP + '/dispatches', {tok: cand, method: 'POST', body: {ref: CHECK_REF, inputs: {source: 'site', mode: 'notion'}}});
+    if (R.phase !== 'checking') return;
+    if (a.status === 200 && (res.status === 422 || res.status === 204)) {
+      sdel('localStorage', KEY); sdel('sessionStorage', KEY);
+      if (!sset(remember ? 'localStorage' : 'sessionStorage', KEY, cand)) { R.phase = 'setup'; return setupMsg('이 브라우저가 저장을 막고 있어 토큰을 저장하지 못했습니다.', true); }
+      token = cand; draft = '';
+      R.phase = 'idle'; R.setupMsg = null; R.err = null; R.result = null;
+      R.note = '토큰을 확인하고 저장했습니다. 「최신화」 옆에 「지금 수집」 버튼이 생겼습니다.';
+      paint();
+      focusSoon('[data-run-ctl="btn"] .run-go');
+      checkActive();
+      return;
+    }
+    R.phase = 'setup';
+    setupMsg(errText(res).text, true);
+  }
+  function clearToken(){
+    ++ticket; clearTimeout(timer); next = null;
+    sdel('localStorage', KEY); sdel('sessionStorage', KEY); sdel('localStorage', RUN_KEY);
+    token = ''; draft = '';
+    Object.assign(R, {phase: 'idle', run: null, err: null, result: null, setupMsg: null, warn: '', note: '이 기기에서 토큰을 지웠습니다.'});
+    paint();
+  }
+
+  /* ---------- 실행 ---------- */
+  function later(fn, ms){
+    clearTimeout(timer);
+    const my = ticket;
+    next = fn;
+    timer = setTimeout(() => { if (my === ticket && next === fn) { next = null; fn(my); } }, ms);
+  }
+  function fail(e){
+    ++ticket; clearTimeout(timer); next = null;
+    sdel('localStorage', RUN_KEY);
+    Object.assign(R, {phase: 'error', err: e, warn: ''});
+    paint();
+  }
+  async function start(mode){
+    if (!token || BUSY.has(R.phase)) return;
+    const my = ++ticket;
+    Object.assign(R, {phase: 'sending', mode, run: null, note: '', warn: '', err: null, result: null});
+    paint();
+    const list = await gh(RUNS + '?per_page=10');
+    if (my !== ticket) return;
+    if (list.status !== 200) return fail(errText(list));
+    const runs = runsOf(list);
+    const active = runs.find(r => r.status !== 'completed');
+    if (active) return follow(active, 'other', '이미 돌고 있는 수집이 있어 새로 실행하지 않고 그 진행을 보여 줍니다.');
+    const before = new Set(runs.map(r => r.id));
+    const d = await gh(WFP + '/dispatches', {method: 'POST', body: {ref: 'main', inputs: {source: 'site', mode}}});
+    if (my !== ticket) return;
+    if (d.status !== 204 && d.status !== 200) return fail(errText(d));
+    later(m => find(m, before, mode, 1), pollMs(3000));
+  }
+  async function find(my, before, mode, n){
+    const l = await gh(RUNS + '?event=workflow_dispatch&per_page=5');
+    if (my !== ticket) return;
+    const hit = l.status === 200 ? runsOf(l).find(r => !before.has(r.id)) : null;
+    if (hit) return follow(hit, mode);
+    if (l.status === 401 || l.status === 403 || l.status === 404) return fail(errText(l));
+    if (n >= 40) return fail({text: '실행 요청은 보냈지만 GitHub에서 그 실행을 찾지 못했습니다. GitHub에서 확인해 주세요.', link: ACTIONS});
+    later(m => find(m, before, mode, n + 1), pollMs(3000));
+  }
+  function follow(run, mode, note){
+    ++ticket;
+    R.run = {id: run.id, mode, url: ghUrl(run.html_url), created: Date.parse(run.created_at) || Date.now(), started: Date.parse(run.run_started_at) || 0};
+    Object.assign(R, {phase: run.status === 'in_progress' ? 'running' : 'queued', mode, note: note || '', warn: '', err: null, result: null});
+    sset('localStorage', RUN_KEY, JSON.stringify({id: R.run.id, mode, url: R.run.url, created: R.run.created, at: Date.now()}));
+    paint();
+    later(tick, 0);
+  }
+  async function tick(my){
+    if (Date.now() - R.run.created > 40 * 60000) return fail({text: '40분이 지나도 끝나지 않았습니다. GitHub 실행 기록에서 확인해 주세요.', link: R.run.url || ACTIONS});
+    const g = await gh(`/repos/${REPO}/actions/runs/${R.run.id}`);
+    if (my !== ticket) return;
+    if (g.status === 200 && g.json && g.json.id === R.run.id) {
+      const r = g.json;
+      R.run.url = ghUrl(r.html_url) || R.run.url;
+      R.run.started = Date.parse(r.run_started_at) || R.run.started;
+      R.warn = '';
+      if (r.status === 'completed') {
+        if (r.conclusion === 'success') { R.phase = 'deploying'; paint(); return later(m => deploy(m, 1), 0); }
+        const link = R.run.url || ACTIONS;
+        return fail(r.conclusion === 'cancelled' ? {text: '수집이 취소됐습니다.', link}
+          : r.conclusion === 'failure' ? {text: '수집이 실패했습니다. GitHub 실행 기록에서 이유를 볼 수 있습니다.', link}
+          : {text: `수집이 끝나지 못했습니다 (${String(r.conclusion || '알 수 없음').slice(0, 30)}).`, link});
+      }
+      R.phase = r.status === 'in_progress' ? 'running' : 'queued';
+      paint();
+      return later(tick, pollMs(10000));
+    }
+    if (g.status === 0 || g.status === 429 || g.status >= 500 || (g.status === 403 && errText(g).text.includes('한도'))) {
+      R.warn = navigator.onLine ? 'GitHub 응답이 늦어 다시 확인하는 중입니다.' : '오프라인입니다. 통신이 되면 이어서 확인합니다.';
+      paint();
+      return later(tick, pollMs(20000));
+    }
+    fail(errText(g));
+  }
+  async function deploy(my, n){
+    let j = null;
+    try {
+      const r = await fetch(`./updates.json?run=${R.run.id}&t=${Date.now()}`, {cache: 'no-store'});
+      if (r.ok) j = await r.json();
+    } catch (err) {}
+    if (my !== ticket) return;
+    const lr = j && j.last_run && typeof j.last_run === 'object' ? j.last_run : null;
+    const mine = !!lr && lr.run_id === R.run.id;
+    const newer = !!lr && !mine && Date.parse(lr.at) > R.run.created;
+    if (mine || newer) return finish(lr, newer);
+    if (n >= 30) return finish(null, false);
+    later(m => deploy(m, n + 1), pollMs(10000));
+  }
+  function finish(lr, newer){
+    ++ticket; clearTimeout(timer); next = null;
+    sdel('localStorage', RUN_KEY);
+    let res;
+    if (!lr) res = {text: '수집은 끝났지만 사이트 반영을 아직 확인하지 못했습니다.', sub: '잠시 뒤 「최신화」를 누르거나 앱을 다시 열어 보세요.', at: ''};
+    else {
+      const n = Number(lr.new_items) || 0, c = Number(lr.community_new) || 0;
+      const text = lr.search ? (n || c ? `새 소식 ${n}건 · 화제 ${c}건` : '새 소식·화제 없음')
+        : (n ? `새 소식 ${n}건 (노션만 확인)` : '새 소식 없음 (노션만 확인)');
+      const sub = [SKIP[lr.skipped] || '', newer ? '그 뒤에 돈 수집 결과까지 사이트에 반영되어 있습니다.' : ''].filter(Boolean).join(' ');
+      res = {text, sub, at: hm(lr.at)};
+    }
+    res.url = R.run.url;
+    Object.assign(R, {phase: 'done', result: res, note: '', warn: ''});
+    paint();
+    const q = `?run=${R.run.id}&t=${Date.now()}`;
+    if (typeof window.agfNewsLoad === 'function') window.agfNewsLoad(q);
+    if (typeof window.agfTrendLoad === 'function') window.agfTrendLoad(q);
+  }
+  async function checkActive(){
+    if (!token || BUSY.has(R.phase) || Date.now() > END) return;
+    const my = ticket;
+    const l = await gh(RUNS + '?per_page=5');
+    if (my !== ticket || BUSY.has(R.phase)) return;
+    if (l.status === 401) { Object.assign(R, {phase: 'error', err: errText(l)}); paint(); return; }
+    const active = l.status === 200 ? runsOf(l).find(r => r.status !== 'completed') : null;
+    if (active) follow(active, 'other', '다른 곳에서 시작한 수집이 돌고 있어 그 진행을 보여 줍니다.');
+  }
+
+  /* ---------- 누름 ---------- */
+  document.addEventListener('click', e => {
+    const b = e.target && e.target.closest ? e.target.closest('[data-run]') : null;
+    if (!b || b.disabled) return;
+    const act = b.getAttribute('data-run'), ctl = b.closest('[data-run-ctl]');
+    R.from = ctl ? ctl.getAttribute('data-run-ctl') : '';
+    if (act === 'setup') {
+      if (BUSY.has(R.phase) || R.phase === 'checking') return;
+      Object.assign(R, {phase: 'setup', setupMsg: null, note: '', err: null});
+      paint();
+      focusSoon('#run-token');
+    } else if (act === 'close') {
+      draft = '';
+      Object.assign(R, {phase: 'idle', setupMsg: null});
+      paint();
+    } else if (act === 'save') save();
+    else if (act === 'clear') clearToken();
+    else if (act === 'choose') {
+      if (BUSY.has(R.phase)) return;
+      Object.assign(R, {phase: R.phase === 'choose' ? 'idle' : 'choose', note: '', err: null, result: null});
+      paint();
+      if (R.phase === 'choose') focusSoon(`[data-run-ctl="${slot()}"] .run-opt`);
+    } else if (act === 'full' || act === 'notion') start(act);
+    else if (act === 'cancel' || act === 'dismiss') {
+      Object.assign(R, {phase: 'idle', note: '', err: null, result: null});
+      paint();
+      focusSoon(R.from === 'news' ? '[data-run-ctl="news"] .run-go' : '[data-run-ctl="btn"] .run-go');
+    }
+  });
+  document.addEventListener('input', e => { if (e.target && e.target.id === 'run-token') draft = e.target.value; });
+  document.addEventListener('change', e => { if (e.target && e.target.id === 'run-remember') remember = e.target.checked; });
+  const nudge = () => { if (next && BUSY.has(R.phase) && !document.hidden) { const f = next; clearTimeout(timer); next = null; f(ticket); } };
+  document.addEventListener('visibilitychange', nudge);
+  addEventListener('online', nudge);
+
+  /* 다시 열었을 때: 이 기기에서 시작한 실행이 있으면 이어서, 없으면 돌고 있는 실행이 있는지만 본다 */
+  let saved = null;
+  try { saved = JSON.parse(sget('localStorage', RUN_KEY) || 'null'); } catch (err) {}
+  if (token && saved && typeof saved.id === 'number' && Date.now() - (Number(saved.at) || 0) < 60 * 60000) {
+    follow({id: saved.id, html_url: saved.url, created_at: new Date(Number(saved.created) || Number(saved.at)).toISOString(), status: 'queued'}, MODE[saved.mode] ? saved.mode : 'other');
+  } else {
+    if (saved) sdel('localStorage', RUN_KEY);
+    paint();
+    checkActive();
+  }
 })();
 </script>
 </body>
