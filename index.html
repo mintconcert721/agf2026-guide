@@ -237,6 +237,7 @@ main .wrap{padding-block:20px 48px}
 .bgcard{scroll-margin-top:64px}
 .bgcard h3 .code.sm{vertical-align:1px}
 .bgcard .bg-mood{margin:0;font-size:15px;font-weight:600;max-width:80ch}
+.bgcard .bg-fresh{margin:0;max-width:80ch;padding:8px 12px;border-left:3px solid var(--bar);background:var(--sunk);border-radius:4px}
 .bgcard .src{margin:0;font-size:12px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}
 .bg-jump .kbtn{padding-right:12px}
 .kchip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:3px 11px;font-size:13px}
@@ -2735,6 +2736,7 @@ function renderBoothGals(){
     const url = gurl(g.id);
     return `<article class="dcard bgcard" id="bg-${esc(g.code)}"><h3>${chip(g.code)}${esc(g.name)}<span class="dn">${esc(B.since)} 이후 AGF 언급 ${num(g.agf)}건${g.capped ? ' 이상' : ''} · 목록 10쪽 ${esc(g.from)} ~ ${esc(g.to)} ${num(g.total)}건 · 본문 ${num(g.bodies)}건 읽음</span></h3>` +
       (g.mood ? `<p class="bg-mood">${esc(g.mood)}</p>` : '') +
+      (g.fresh ? `<p class="dlab">${B.prev ? `${esc(B.prev)} 집계 뒤 ` : '지난 집계 뒤 '}${g.newRows ? `새 글 ${num(g.newRows)}건에서 달라진 점` : '새 글 없음'}</p><p class="bg-fresh">${esc(g.fresh)}</p>` : '') +
       (g.talk && g.talk.length ? `<p class="dlab">AGF·부스 이야기</p>${plain(g.talk)}` : '') +
       (g.tips && g.tips.length ? `<p class="dlab">글에서 나온 현장 정보 (이용자 글이라 공식 공지로 확인 필요)</p>${plain(g.tips)}` : '') +
       (g.general && g.general.length ? `<p class="dlab">갤러리 전체 분위기</p>${plain(g.general)}` : '') +
@@ -2749,7 +2751,7 @@ function renderBoothGals(){
     `<section class="cos-group"><h2>갤러리별 정리</h2>${jump}<div class="dcards">${gals.map(card).join('')}</div></section>` +
     `<section class="cos-group"><h2>집계 방법과 한계</h2>${plain([
       `${B.at}에 갤러리마다 목록 10쪽(쪽당 50건)을 읽고, 갤러리 안 AGF 검색(제목+내용)으로 ${B.since} 이후 글을 찾았습니다(갤러리당 최대 6쪽). 요청은 한 줄로 세워 3~4초 간격으로 보냈습니다.`,
-      `본문은 ${B.since} 이후 AGF 검색에 걸린 글 전부와, 목록 10쪽 중 제목에 부스·굿즈·입장 같은 행사 낱말이 든 글, 댓글·조회가 많은 글을 읽었습니다. 작성자 칸과 댓글은 읽지 않았습니다.`,
+      `본문은 ${B.since} 이후 AGF 검색에 걸린 글 전부와, 목록 10쪽 중 제목에 부스·굿즈·입장 같은 행사 낱말이 든 글, 댓글·조회가 많은 글을 읽었습니다. 작성자 칸과 댓글은 읽지 않았습니다.` + (B.prev ? ` ${B.prev} 집계 때 읽은 본문은 다시 요청하지 않고 저장해 둔 것을 썼습니다.` : ''),
       '글 제목과 작성자는 싣지 않고 주제로 바꿔 적었습니다. 이용자 글이라 사실과 다르거나 추측인 내용이 섞일 수 있어, 현장 정보는 공식 공지로 다시 확인하세요.',
       '글이 빠른 갤러리는 10쪽이 몇 시간 분량이라 하루 흐름을 다 담지 못합니다. 갤러리끼리 글 수를 그대로 비교하면 안 됩니다.',
       '이미 확인한 글은 다음 갱신 때 다시 읽지 않습니다. 갤러리마다 이번에 본 마지막 글 번호를 기록해 두고 그 뒤 글만 읽습니다.',
