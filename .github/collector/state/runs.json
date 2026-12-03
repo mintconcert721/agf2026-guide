@@ -577,5 +577,112 @@
    "status": "no_news",
    "new": 0
   }
+ },
+ {
+  "at": "2026-12-03T12:19:20+09:00",
+  "source": "site",
+  "run_id": 47026704833,
+  "model": "claude-sonnet-5-5",
+  "only": "",
+  "search": true,
+  "requested_search": true,
+  "skipped": null,
+  "cost_usd": 0.8051,
+  "calls": 7,
+  "searches": 13,
+  "fetches": 5,
+  "tokens_in": 305913,
+  "tokens_out": 6332,
+  "new_items": 0,
+  "notion_changed": [],
+  "booths": {
+   "A02": {
+    "urls": 9,
+    "queries": [
+     "https://www.inven.co.kr/webzine/news/?news=323870",
+     "실버 팰리스 AGF 2026 부스 굿즈 이벤트"
+    ],
+    "report": "Inven article is from 11-26 (before cutoff). Search more.\nNO_NEW: 확인 가능한 출처 중 2026-12-03 이후 게시된 새 공지가 없습니다. 먼저 보라고 한 인벤 기사(https://www.inven.co.kr/webzine/news/?news=323870)는 2026-11-26 게시라 기준일보다 앞섭니다. 추가 검색은 도구 사용 한도 초과로 끝까지 하지 못했습니다. 공식 계정 @SilverPalace_KO와 다른 뉴스 사이트는 확인하지 못했습니다.",
+    "reason": "no_new",
+    "since": "2026-12-03",
+    "status": "no_news",
+    "new": 0
+   },
+   "A11": {
+    "urls": 21,
+    "queries": [
+     "스마일게이트 AGF 2026 카제나",
+     "카오스 제로 나이트메어 AGF 2026 부스",
+     "미래시 보이지 않는 미래 AGF 2026",
+     "https://page.onstove.com/chaoszeronightmare/kr/view/14606023"
+    ],
+    "report": "Those are dated 11-24, before the cutoff. One more search for anything newer.\nNO_NEW: 기준일(2026-12-03) 이후에 올라온 A11 스마일게이트 부스(카제나·미래시) 공지는 찾지 못했습니다. 검색에서 확인된 글은 2026-11-24 ZDNet Korea와 인벤 기사로, 기준일 이전이며 가이드에 있는 내용입니다. 스토브 공식 공지 페이지는 JavaScript가 필요해 내용을 읽지 못했습니다. 추가 검색은 도구 사용 한도 때문에 끝까지 하지 못했습니다.",
+    "reason": "no_new",
+    "since": "2026-12-03",
+    "status": "no_news",
+    "new": 0
+   },
+   "A12": {
+    "urls": 16,
+    "queries": [
+     "브라운더스트2 AGF 2026 부스 굿즈 코스어",
+     "브라운더스트2 AGF 12월 3일 굿즈 품절 공지 현장"
+    ],
+    "report": "Nothing on/after 12-03 visible; one more check.\nNO_NEW: 2026-12-03 이후에 게시된 브라운더스트2 AGF 2026 공지는 찾지 못했습니다. 검색된 글은 모두 그 이전에 올라온 것입니다. 여기에는 인벤, IT타임스, 경향게임스 기사와 11/30 갱신된 아카라이브 굿즈 안내가 들어 있습니다. 공식 X 계정(@BROWNDUST2_KR)의 AGF 게시물도 약 41일 전 글이었습니다. 검색 도구 사용 한도 때문에 검색은 일부만 했고, 공식 X 계정의 최신 글은 직접 확인하지 못했습니다.",
+    "reason": "no_new",
+    "since": "2026-12-03",
+    "status": "no_news",
+    "new": 0
+   },
+   "A15": {
+    "urls": 0,
+    "queries": [],
+    "report": "NO_NEW: 검색 도구 사용 한도 초과로 2026-12-03 이후에 올라온 위메이드커넥트 부스 공지를 확인하지 못했습니다. 확인된 새 소식이 없습니다.",
+    "reason": "no_new",
+    "since": "2026-12-03",
+    "status": "no_news",
+    "new": 0
+   },
+   "A17": {
+    "urls": 15,
+    "queries": [
+     "니케 AGF 2026 12월 3일 공지",
+     "승리의 여신 니케 AGF 2026 부스 굿즈 이벤트",
+     "https://bbs.ruliweb.com/news/board/320108/read/2297753"
+    ],
+    "report": "Check the MT article for Nikke details.\nNO_NEW: 2026-12-03 이후에 올라온 니케 부스의 새 공지는 찾지 못했습니다.\n\n- 루리웹 안내 글(https://bbs.ruliweb.com/news/board/320108/read/2297753)에 표시된 날짜는 2026-11-27입니다. 이 글은 기준일보다 앞서 올라왔습니다.\n- 2026-12-03자 머니투데이 기사(https://www.mt.co.kr/tech/2026/12/03/2026120310024071925)에는 니케 관련 내용이 한 줄뿐입니다. 미니 콘서트, 성우 토크쇼, 코스프레 쇼를 진행한다는 내용인데, 가이드에 이미 있는 정보입니다.\n- 공식 계정 @NIKKE_kr의 게시물은 검색으로 확인하지 못했습니다.",
+    "reason": "no_new",
+    "since": "2026-12-03",
+    "status": "no_news",
+    "new": 0
+   },
+   "A33": {
+    "urls": 21,
+    "queries": [
+     "아스트라에 오라티오 AGF 2026 부스 굿즈",
+     "https://www.inven.co.kr/webzine/news/?news=323941",
+     "https://astraeoratio.plaync.com/ko-kr/conts/agf2026",
+     "아스오라 AGF 현장 코스어 12월 4일",
+     "아스트라에 오라티오 AGF 2026 굿즈 품절"
+    ],
+    "report": "Inven is dated 11-27 (before cutoff). Check the official page body and search.\nNO_NEW: 2026-12-03 이후에 올라온 소식은 찾지 못했습니다.\n\n- 공식 AGF 특설 페이지(astraeoratio.plaync.com/ko-kr/conts/agf2026)에서는 본문 내용을 확인하지 못했습니다. 메타 정보만 보였습니다.\n- 인벤 기사(news=323941)는 2026-11-27에 게재된 글입니다.\n- 검색에서 가장 최근으로 나온 기사는 약 2일 전(12월 1일 전후)에 올라온 것들입니다. 가격, 품절, 시간 변경, 취소 같은 변경 내용은 없었습니다.",
+    "reason": "no_new",
+    "since": "2026-12-03",
+    "status": "no_news",
+    "new": 0
+   }
+  },
+  "community": {
+   "urls": 17,
+   "queries": [
+    "AGF 2026 부스 대기줄 니케 브라운더스트2",
+    "AGF 2026 굿즈 후기 커뮤니티"
+   ],
+   "report": "에 인기 부스를 먼저 돌고, 브라운더스트2는 방문 우선순위에 넣는다는 내용입니다. 댓글에서는 니케, 블루아카이브, 젠레스 등이 추가 추천 부스로 거론됩니다.\n  URL: https://bbs.ruliweb.com/community/board/300143/read/77597347\n\n**제외한 결과**\n- 브라운더스트2 아카라이브 굿즈 글(https://arca.live/b/browndust2/190498113)은 공식 안내글이라 뺐습니다. 댓글도 11-27 날짜라 기간 밖입니다.\n- 니케 아카라이브 글(https://arca.live/b/nikketgv/189491257)은 16일 전 글이라 기간 밖입니다.\n- 루리웹 라스트오리진 굿즈 공지는 공식 공지라 뺐습니다.\n- 언론 기사는 커뮤니티 글이 아니라서 뺐습니다.\n\n**참고**\n- 검색 한도 때문에 DC인사이드, 인벤, X 검색은 충분히 하지 못했습니다.\n- A11 스마일게이트, A33 아스트라에 오라티오, A02 실버팰리스, A15 위메이드커넥트에 대한 기간 내 커뮤니티 글은 찾지 못했습니다.\n- 굿즈 품절 걱정, 줄, 입장, 무대, 코스어, 증정 이야기도 이번 검색에서는 기간 내 글이 확인되지 않았습니다.",
+   "since": "2026-12-01",
+   "reason": "no_new",
+   "status": "no_news",
+   "new": 0
+  }
  }
 ]
