@@ -448,6 +448,28 @@ main .wrap{padding-block:20px 48px}
 .cmp thead th{font-size:12px;color:var(--muted);font-weight:700;white-space:nowrap}
 .cmp tbody th{font-weight:700}
 .cmp td{font-variant-numeric:tabular-nums}
+/* 12/4 결론 탭 */
+.fin-top{margin:0;padding:14px;list-style:none;display:grid;gap:12px;background:var(--band);color:var(--band-ink);border-radius:12px;max-width:760px}
+.fin-top li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;align-items:start;font-size:16px;font-weight:700;line-height:1.45}
+.fin-top .rt-ord{width:24px;height:24px;font-size:17px}
+.fin-top small{display:block;font-size:14px;font-weight:400;line-height:1.5;color:var(--band-muted);margin-top:2px}
+.fin-cnt{font-family:var(--f-code);font-weight:700;font-size:17px;color:var(--muted);margin-left:6px;font-variant-numeric:tabular-nums}
+#fin-steps .step-done{min-height:36px;padding-left:6px}
+#fin-steps .step-done input{width:20px;height:20px}
+.fin-line .st,.fin-line .src-tag{display:inline-block;vertical-align:1px;white-space:nowrap}
+.fin-line .st{background:var(--surface)}
+.fin-line .st-none{color:var(--muted)}
+.fin-card h3{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;align-items:start;line-height:1.4}
+.fin-card .rt-ord{width:20px;height:20px;font-size:14px;margin-top:1px}
+.fin-prep{margin:0;padding:0;list-style:none;display:grid;gap:6px;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
+.fin-prep li{display:grid;background:var(--surface);border:1px solid var(--line);border-radius:8px;min-width:0}
+.fin-prep label{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start;padding:9px 10px;font-size:14px;cursor:pointer}
+.fin-prep input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--a)}
+.fin-prep b{font-weight:700;margin-right:6px}
+.fin-prep input:checked + span{color:var(--muted);text-decoration:line-through}
+.fin-prep .fine{margin:-4px 10px 9px 40px}
+.fin-diff{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:14px;max-width:80ch}
+.fin-diff li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start}
 /* 커뮤니티 탭: 최근 화제 (자동 수집) */
 .trd-top{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
 .trd-st{font-size:13px;color:var(--muted)}
@@ -628,6 +650,7 @@ body{margin:0}
 
 <nav class="tabs" aria-label="보기 전환">
   <div class="wrap" role="tablist">
+    <button class="tab" role="tab" id="tab-final" aria-controls="view-final" data-view="final">12/4 결론</button>
     <button class="tab" role="tab" id="tab-booths" aria-controls="view-booths" data-view="booths">부스·굿즈·증정<span class="n" id="n-booths"></span></button>
     <button class="tab" role="tab" id="tab-cosplay" aria-controls="view-cosplay" data-view="cosplay">12/4 코스어<span class="n" id="n-cos"></span></button>
     <button class="tab" role="tab" id="tab-official" aria-controls="view-official" data-view="official">공식 굿즈·무대</button>
@@ -643,6 +666,10 @@ body{margin:0}
 
 <main>
   <div class="wrap">
+    <section class="view" id="view-final" role="tabpanel" aria-labelledby="tab-final" hidden>
+      <div class="view" id="final"></div>
+    </section>
+
     <section class="view" id="view-booths" role="tabpanel" aria-labelledby="tab-booths">
       <div class="halls">
         <div class="hall-bar" id="hall-bar"></div>
@@ -2335,7 +2362,7 @@ const isObj = v => !!v && typeof v === 'object' && !Array.isArray(v);
 function moveData(){
   let prep = {};
   try { prep = JSON.parse(localStorage.getItem('agf-prep') || '{}') || {}; } catch (err) { prep = {}; }
-  return {'agf-levels': LV, 'agf-done': DONE, 'agf-got': GOT, 'agf-budget': BG, 'agf-prep': prep};
+  return {'agf-levels': LV, 'agf-done': DONE, 'agf-got': GOT, 'agf-budget': BG, 'agf-prep': prep, [FIN_KEY]: FIN};
 }
 function moveEncode(d){
   const bytes = new TextEncoder().encode(JSON.stringify(d));
@@ -2354,6 +2381,7 @@ function moveDecode(code){
     if (!isObj(d)) return null;
     const out = {};
     MOVE_KEYS.forEach(k => { out[k] = isObj(d[k]) ? d[k] : {}; });
+    if (isObj(d[FIN_KEY])) out[FIN_KEY] = d[FIN_KEY];   /* 결론 탭이 없을 때 만든 코드에는 없다: 그때는 이 기기의 체크를 그대로 둔다 */
     return out;
   } catch (err) { return null; }
 }
@@ -2363,7 +2391,7 @@ function moveSummary(d){
   const lvKeys = LV_INPUTS.map(i => i.k).concat('adult');
   const lv = Object.entries(d['agf-levels']).filter(([k, v]) => lvKeys.includes(k) && v !== '' && v != null && v !== false).length;
   const b = d['agf-budget'], nb = (isObj(b.q) ? Object.keys(b.q).length : 0) + (isObj(b.x) ? Object.keys(b.x).length : 0) + (b.cap ? 1 : 0);
-  return [['레벨·성인 확인', lv], ['동선 체크', on(d['agf-done'])], ['구매·참여·받을 것 체크', on(d['agf-got'])], ['예산 항목', nb], ['준비물 체크', on(d['agf-prep'])]]
+  return [['레벨·성인 확인', lv], ['동선 체크', on(d['agf-done'])], ['구매·참여·받을 것 체크', on(d['agf-got'])], ['예산 항목', nb], ['준비물 체크', on(d['agf-prep'])], ['12/4 결론 체크', on(d[FIN_KEY] || {})]]
     .filter(([, n]) => n).map(([l, n]) => `${l} ${n}개`).join(', ');
 }
 function moveApply(d){
@@ -2374,7 +2402,8 @@ function moveApply(d){
   GOT = d['agf-got'];
   const b = d['agf-budget'];
   BG = {q: isObj(b.q) ? b.q : {}, x: isObj(b.x) ? b.x : {}, cap: b.cap || ''};
-  renderRoute(); renderGoods(); renderBudget();
+  if (isObj(d[FIN_KEY])) { FIN = d[FIN_KEY]; saveFin(); }
+  renderRoute(); renderGoods(); renderBudget(); updateFinal();
 }
 function moveMsg(text, err){
   const m = document.getElementById('mv-msg');
@@ -2478,7 +2507,7 @@ function renderRoute(){
     `<section class="cos-group"><h2>순서를 바꿔야 하는 경우</h2>${plain(ROUTE_ALT)}</section>` +
     `<section class="cos-group"><h2>전날 해둘 것</h2><p>현장 미션 대부분이 인증 화면 보여주기입니다. 체크 표시는 이 기기에만 저장됩니다.</p><ul class="prep">${prep}</ul></section>` +
     `<section class="cos-group"><h2>확인하지 못한 것</h2>${plain(ROUTE_UNK)}</section>` +
-    `<section class="cos-group" id="move-sec"><h2>입력 옮기기</h2><p>레벨, 동선·구매·참여·받을 것·준비물 체크, 예산 입력을 다른 기기나 별도 사이트로 옮길 때 씁니다. 보내는 쪽에서 코드를 만들어 복사하고, 받는 쪽 「받은 코드」 칸에 붙여 넣으세요.</p><div class="mv"><div class="mv-row"><button type="button" id="mv-export">내 입력을 코드로 만들기</button></div><label for="mv-code">보낼 코드</label><textarea id="mv-code" readonly placeholder="위 버튼을 누르면 코드가 나옵니다"></textarea><label for="mv-in">받은 코드</label><textarea id="mv-in" placeholder="AGF1: 로 시작하는 코드를 붙여 넣으세요" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea><div class="mv-row"><button type="button" id="mv-import">가져오기</button></div><p class="mv-msg" id="mv-msg" aria-live="polite"></p></div></section>`;
+    `<section class="cos-group" id="move-sec"><h2>입력 옮기기</h2><p>레벨, 동선·구매·참여·받을 것·준비물·12/4 결론 체크, 예산 입력을 다른 기기나 별도 사이트로 옮길 때 씁니다. 보내는 쪽에서 코드를 만들어 복사하고, 받는 쪽 「받은 코드」 칸에 붙여 넣으세요.</p><div class="mv"><div class="mv-row"><button type="button" id="mv-export">내 입력을 코드로 만들기</button></div><label for="mv-code">보낼 코드</label><textarea id="mv-code" readonly placeholder="위 버튼을 누르면 코드가 나옵니다"></textarea><label for="mv-in">받은 코드</label><textarea id="mv-in" placeholder="AGF1: 로 시작하는 코드를 붙여 넣으세요" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea><div class="mv-row"><button type="button" id="mv-import">가져오기</button></div><p class="mv-msg" id="mv-msg" aria-live="polite"></p></div></section>`;
   updateRoute(); updateLive();
 }
 
@@ -2521,6 +2550,143 @@ function updateGoods(){
   }).join('');
   updateMine();
 }
+
+/* 12/4 결론 탭: 12/3 20:40까지의 커뮤니티 조사와 공식 안내를 모은 결론 (비공식). 다른 탭은 그대로 두고 달라진 점은 이 탭에만 적는다.
+   체크는 이 기기에만 저장한다 (agf-fin: 동선 s번호, 준비물 p번호). 번호가 저장 키라서 뜻이 바뀐 줄은 새 번호를 쓴다.
+   줄 = [본문, [표시 이름], 출처 이름] */
+const FIN_KEY = 'agf-fin', FIN_AT = '2026-12-03 20:40';
+let FIN = {};
+try { const v = JSON.parse(localStorage.getItem(FIN_KEY) || '{}'); FIN = v && typeof v === 'object' && !Array.isArray(v) ? v : {}; } catch (err) { FIN = {}; }
+const saveFin = () => { try { localStorage.setItem(FIN_KEY, JSON.stringify(FIN)); } catch (err) {} };
+const FIN_TAG = {off: ['공식', 'ok'], img: ['공식 이미지', 'ok'], rev: ['작년 후기', 'part'], gal: ['갤러리 글', 'part'], news: ['기사', 'none'], est: ['추정', 'none']};
+const FIN_SRC = {
+  gate: ['공식 안내 전재', 'https://bbs.ruliweb.com/news/board/1002/read/2443095'],
+  rev1: ['후기 글', 'https://gall.dcinside.com/mgallery/board/view/?id=agf&no=43550'],
+  rev2: ['후기 글', 'https://gall.dcinside.com/mgallery/board/view/?id=agf&no=49248'],
+  ao: ['아스오라 공식 페이지', 'https://astraeoratio.plaync.com/ko-kr/conts/agf2026'],
+  czn: ['인벤', 'https://www.inven.co.kr/webzine/news/?news=324171'],
+  rail: ['재경일보', 'https://news.jkn.co.kr/post/1143166'],
+  cult: ['글 보기', 'https://gall.dcinside.com/mgallery/board/view/?id=agf&no=55016'],
+  sp: ['실버 팰리스 채널의 최신 안내 글', 'https://arca.live/b/silverpalace/191091744'],
+};
+const FIN_TOP = [
+  ['09:30에 니케 굿즈 줄부터 섭니다', 'QR 대기로 바뀌면 번호만 받고 빠져나옵니다.'],
+  ['아스오라 카트는 오전에 끝냅니다', ''],
+  ['카제나는 13시, 브더2는 15시 전후에 갑니다', '11/29에 짠 동선의 카제나 16:20과 니케 돌림판 17:20은 늦습니다.'],
+];
+const FIN_STEPS = [
+  {id:'s1', t:'08:00', codes:[], hall:'1홀', title:'패스트 전용 입구 도착', lines:[['늦어도 08:30까지 갑니다. 검표는 08:00, 입장은 09:30입니다.', ['off'], 'gate']]},
+  {id:'s2', t:'09:30', codes:['A17'], hall:'4홀', title:'니케 굿즈 대기', lines:[['굿즈 대기 줄을 먼저 잡고, 그다음 스탬프 줄은 10:10까지만 섭니다.']]},
+  {id:'s3', t:'10:10', est:1, codes:['A33'], hall:'2~3홀', title:'아스오라', lines:[['상영 예약 → SNS 3 → 퀴즈 2 → 굿즈 → 상영 순서입니다.']]},
+  {id:'s4', t:'11:00', to:'11:30', est:1, codes:['A17'], hall:'4홀', title:'니케 굿즈 결제', lines:[['번호가 호출되면 갑니다. 작년 금요일에 QR 150~250번이 호출된 시각을 기준으로 잡았습니다.', ['rev']]]},
+  {id:'s5', t:'12:30', est:1, codes:['A02'], hall:'3홀', title:'실버 팰리스', lines:[['웰컴 키트, 사전예약, 코스터만 챙깁니다.']]},
+  {id:'s6', t:'13:00', est:1, codes:['A11','C25'], hall:'1홀', title:'카제나', lines:[['굿즈와 포토카드 팩을 챙기고 스탬프 릴레이를 시작합니다.'], ['같은 1홀 C25에서도 니케 가습기(39,000원)와 트럼프카드(28,000원)를 팝니다.']]},
+  {id:'s7', t:'13:45', est:1, codes:['E02','B02','D04'], hall:'4홀 → 5홀', title:'카제나 릴레이', lines:[['4홀 E02에 들른 뒤 5홀 B02와 D04로 갑니다.']]},
+  {id:'s8', t:'15:15', est:1, codes:['A12'], hall:'1홀', title:'브더2', lines:[['굿즈를 사려면 신분증이 있어야 합니다.', ['off']]]},
+  {id:'s9', t:'16:30', est:1, codes:['A11'], hall:'1홀', title:'카제나 마지막 도장', lines:[['17:00 OX 퀴즈와 24K 골드카드 럭키드로우로 이어집니다.', ['off']]]},
+];
+const FIN_FORK = [
+  ['니케가 QR 없이 현장 줄이면', '줄을 지키고 아스오라 카트를 뒤로 미룹니다.'],
+  ['카제나 Lv.55 이상이고 핫피가 꼭 필요하면', '니케 QR만 받고 10:00 전에 1홀로 갑니다. 대신 돌림판과 카트가 늦어집니다.'],
+  ['시간이 밀리면', '카제나 릴레이부터 버립니다.'],
+  ['브더2 다키마쿠라류가 목표면', '니케 다음에 바로 A12로 갑니다.'],
+];
+const FIN_WARN = [
+  {h:'입구는 1홀, 니케는 4홀입니다', lines:[
+    ['패스트 입구는 1홀이고 검표 08:00, 입장 09:30입니다. 니케(4홀)가 가장 멉니다.', ['off'], 'gate'],
+    ['작년 금요일에는 09:00에 온 900번대도 1분 만에 들어갔습니다.', ['rev'], 'rev1']]},
+  {h:'니케는 굿즈 줄과 스탬프 줄이 따로였습니다', lines:[
+    ['작년에 07:45에 와서 미션 줄에 먼저 선 사람은 180번대로 밀렸습니다.', ['rev'], 'rev2'],
+    ['올해 줄 방식은 공지되지 않았습니다. 직원에게 「굿즈 줄」인지 확인하세요.']]},
+  {h:'니케 돌림판은 오전에 합니다', lines:[
+    ['작년 일요일에는 정오 전후에 마감됐습니다.', ['rev']],
+    ['올해도 경품이 소진되면 끝납니다.', ['off']],
+    ['탑승권은 13:10 무대 추첨이 아니라 럭키 드로우 티켓을 내고 뽑는 방식으로 읽힙니다.', ['img', 'est']]]},
+  {h:'아스오라 카트는 미션 7개 중 6개입니다', lines:[
+    ['시연과 상영을 둘 다 빼면 받지 못합니다.', ['off']],
+    ['상영회는 예약제인데 예약 방법은 공개되지 않았습니다.', ['off'], 'ao'],
+    ['카트 수량은 공지되지 않았습니다. 작년 스마게 카트는 금요일 15시 무렵 소진됐습니다.', ['rev']]]},
+  {h:'카제나 릴레이는 A11에서 시작해 A11에서 끝납니다', lines:[
+    ['시작과 끝이 모두 A11입니다.', ['img']],
+    ['도장을 다 모으면 24K 골드카드 럭키드로우에 응모합니다.', ['news'], 'czn'],
+    ['16:30에 돌아오는 것은 여유를 둔 시각입니다.', ['est']]]},
+  {h:'카제나 핫피와 응원봉은 조건이 있습니다', lines:[
+    ['핫피는 함장 Lv.55 이상만, 10:00부터 하루 150장입니다. 1인 1회이고 현장에서 UID를 확인합니다.', ['off']],
+    ['응원봉은 12:30 오타게에서 하루 50개입니다.', ['off']],
+    ['인벤 기사에는 「참여자 전원」으로 나오지만 공식 안내를 따릅니다.', ['news']]]},
+  {h:'브더2는 10시대에 서지 않습니다', lines:[
+    ['작년 금요일 10시대 줄은 2시간 반~3시간 이상, 15시 무렵은 1시간 미만이었습니다. 다키마쿠라는 13:05에 품절됐습니다.', ['rev']],
+    ['굿즈 구매 성인 인증에 신분증이 꼭 필요합니다.', ['off']],
+    ['키보드는 온라인으로 판매합니다.', ['img']]]},
+  {h:'실버 팰리스는 살 굿즈가 없을 수 있습니다', lines:[
+    ['부스 지도에 판매 구역이 없어 그럴 가능성이 큽니다. 공식이 「판매 없음」이라고 쓴 것은 아닙니다.', ['est']],
+    ['11:00과 17:15 갈라쇼 전후는 피합니다.']]},
+  {h:'오후 추첨은 겹칩니다', lines:[
+    ['실버 팰리스 16:00, 아스오라 16:30, 니케와 카제나 17:00입니다. 하나만 고릅니다.']]},
+  {h:'전철은 30분 여유를 둡니다', lines:[
+    ['철도 준법투쟁이 12/4까지 이어집니다.', ['news'], 'rail'],
+    ['킨텍스 1전시장 주차는 안 된다고 보고 움직입니다.']]},
+];
+/* [저장 번호, 대상, 할 일, [표시], 출처] */
+const FIN_PREP = [
+  ['p1','게임','니케·카제나·브더2를 업데이트하고 로그인 (니케를 새로 깔면 25GB 여유 권장)'],
+  ['p2','카제나','UID와 레벨이 보이는 화면 띄워 보기'],
+  ['p3','팔로우','아스오라 X·유튜브, 카제나 X, 니케 공식 채널, 브더2(X·유튜브·라운지 중 1곳)를 팔로우하고 화면 캡처 (캡처가 인정되는지는 미확인)'],
+  ['p4','실버 팰리스','스토어 사전예약'],
+  ['p5','티켓','멜론 모바일 티켓이 뜨는지 확인'],
+  ['p6','신분증','브더2 굿즈 성인 인증'],
+  ['p7','결제','실물 카드 (작년 니케는 카드 전용)'],
+  ['p8','현금','보관소용 5,000원', ['news']],
+  ['p9','짐','큰 가방, 보조배터리'],
+  ['p10','옷','맑음, -2~12도 예보 · 겹쳐 입기'],
+  ['p11','입장할 때','패스트 구매자에게 선착순으로 주는 컬쳐랜드 5,000원권 받기', ['gal'], 'cult'],
+];
+const FIN_DIFF = [
+  ['A33', ['11:30~12:30 무대는 고뇨 단독입니다 (앙리형 제외, 12/3 공지).', ['off']]],
+  ['A02', ['12/4 13:00 성우 무대는 신나리·김채림·「붉은 장미」 역입니다. 강성우는 금요일에 없습니다.']],
+  ['A12', ['15:00 글루톡 출연은 리베르타와 베일라로 표기가 갈립니다 (12/2 방송 화면은 베일라). 개발진과의 만남은 12/5입니다.']],
+  ['A11', ['12/4는 11:00 퀴즈 타임·포토타임, 12:30 오타게, 14:00 개발진 멀티 플레이입니다.']],
+];
+const FIN_UNK = [
+  ['아카라이브 본문은 요청 제한으로 거의 읽지 못해, 커뮤니티 근거는 대부분 디시 글입니다. 실버 팰리스는 아래 글을 직접 열어 보세요.', [], 'sp'],
+  ['브더2 네이버 라운지 원문(결제 수단, 영수증 합산)은 확인하지 못했습니다.'],
+  ['공지되지 않은 것: 니케 줄 방식과 통판, 카트 수량, 부스별 하루 수량, 패스트 실내 대기 여부.'],
+  ['원문과 직접 대조한 것은 주의점 1번 입구, 3번 탑승 이미지, 4번 스탬프 조건, 5·6번 카제나, 10번 철도, 1·2번의 작년 후기입니다. 나머지는 조사 보고를 옮겼습니다.'],
+];
+function renderFinal(){
+  const el = document.getElementById('final');
+  if (!el) return;
+  const tags = a => (a || []).map(k => FIN_TAG[k] ? ` <span class="st st-${FIN_TAG[k][1]}">${esc(FIN_TAG[k][0])}</span>` : '').join('');
+  const src = k => k && FIN_SRC[k] && httpsUrl(FIN_SRC[k][1]) ? ` <a class="src-tag" href="${esc(FIN_SRC[k][1])}" target="_blank" rel="noopener">${esc(FIN_SRC[k][0])}</a>` : '';
+  const line = ([text, tg, s]) => esc(text) + tags(tg) + src(s);
+  const list = arr => `<ul class="plain">${arr.map(l => `<li class="fin-line">${line(l)}</li>`).join('')}</ul>`;
+  const pins = codes => codes.map(c => codes.length > 1 && posOf(c) ? `<button type="button" class="pbtn" data-map="${esc(c)}" aria-label="${esc(placeName(c))} 위치 보기">${PIN}${esc(c)} 위치</button>` : mapBtn(c)).join('');
+  const steps = FIN_STEPS.map(s => `<li class="step" data-fin-step="${s.id}"><time>${esc(s.t)}${s.to ? `<small class="est">~${esc(s.to)}</small>` : ''}${s.est ? '<small class="est">추정</small>' : ''}</time><div><h3>${s.codes.map(rtChip).join('')}${esc(s.title)}<span class="hall">${esc(s.hall)}</span><label class="step-done" for="fin-${s.id}"><input type="checkbox" id="fin-${s.id}" data-fin="${s.id}">완료</label></h3>${s.lines.map(l => `<p class="fin-line">${line(l)}</p>`).join('')}${s.codes.length ? `<p class="step-btns">${pins(s.codes)}</p>` : ''}</div></li>`).join('');
+  const prep = FIN_PREP.map(([id, who, what, tg, s]) => `<li><label for="fin-${id}"><input type="checkbox" id="fin-${id}" data-fin="${id}"><span><b>${esc(who)}</b>${esc(what)}</span></label>${tg || s ? `<p class="fine fin-line">${tags(tg)}${src(s)}</p>` : ''}</li>`).join('');
+  el.innerHTML =
+    `<div class="cos-intro"><h2 class="sec-h">12/4(금) 패스트 결론</h2><span class="tr-stamp">${esc(FIN_AT)} 기준 · 비공식</span><p>커뮤니티 조사와 공식 안내를 모아 정리했습니다. 「내 동선」과 「굿즈 먼저」 탭은 그대로 두어 순서와 시각이 다릅니다. 이 탭이 더 나중에 정리한 내용입니다.</p></div>` +
+    `<section class="cos-group"><h2>핵심 세 가지</h2><ol class="fin-top">${FIN_TOP.map(([a, b], i) => `<li><span class="rt-ord">${i + 1}</span><div>${esc(a)}${b ? `<small>${esc(b)}</small>` : ''}</div></li>`).join('')}</ol></section>` +
+    `<section class="cos-group"><h2>수정 동선<span class="fin-cnt" id="fin-n-s"></span></h2><p>무대와 추첨이 아닌 시각은 추정입니다. 완료 체크는 이 기기에만 저장됩니다.</p><ol class="steps" id="fin-steps">${steps}</ol></section>` +
+    `<section class="cos-group"><h2>갈림길</h2><ul class="plain">${FIN_FORK.map(([a, b]) => `<li><b>${esc(a)}</b> → ${esc(b)}</li>`).join('')}</ul></section>` +
+    `<section class="cos-group"><h2>주의점</h2><p>「작년 후기」는 AGF 2025에 다녀온 개인 글이라 사람마다 다를 수 있습니다.</p><div class="gn-cols">${FIN_WARN.map((w, i) => `<div class="gn fin-card"><h3><span class="rt-ord">${i + 1}</span><span>${esc(w.h)}</span></h3>${list(w.lines)}</div>`).join('')}</div></section>` +
+    `<section class="cos-group"><h2>오늘 밤(12/3) 준비<span class="fin-cnt" id="fin-n-p"></span></h2><p>체크는 이 기기에만 저장됩니다.</p><ul class="fin-prep">${prep}</ul></section>` +
+    `<section class="cos-group"><h2>기존 정리에서 바뀐 것</h2><p>시간표와 부스 정보 탭에는 예전 내용이 남아 있습니다. 아래가 더 새로운 내용입니다.</p><ul class="fin-diff">${FIN_DIFF.map(([c, l]) => `<li>${rtChip(c)}<span class="fin-line">${line(l)}</span></li>`).join('')}</ul></section>` +
+    `<section class="cos-group"><h2>확인 못 한 것</h2>${list(FIN_UNK)}</section>`;
+  updateFinal();
+}
+function updateFinal(){
+  const count = (id, ids) => { const e = document.getElementById(id); if (e) e.textContent = ids.filter(k => FIN[k] === true).length + '/' + ids.length; };
+  count('fin-n-s', FIN_STEPS.map(s => s.id));
+  count('fin-n-p', FIN_PREP.map(p => p[0]));
+  document.querySelectorAll('[data-fin]').forEach(cb => { cb.checked = FIN[cb.getAttribute('data-fin')] === true; });
+  document.querySelectorAll('[data-fin-step]').forEach(li => li.classList.toggle('is-done', FIN[li.getAttribute('data-fin-step')] === true));
+}
+document.addEventListener('change', e => {
+  const t = e.target;
+  if (!t || !t.dataset || t.dataset.fin === undefined) return;
+  if (t.checked) FIN[t.dataset.fin] = true; else delete FIN[t.dataset.fin];
+  saveFin(); updateFinal();
+});
 
 /* 12/4 통합 시간표: 부스 무대·이벤트를 시간순으로. 필터는 이 화면에서만 쓰고 저장하지 않는다 */
 let tlFilter = 'all';
@@ -3068,7 +3234,7 @@ function closeGallery(){
   if (galOpener && galOpener.focus) galOpener.focus();
 }
 
-const VIEWS = ['booths','cosplay','official','timeline','route','goods','budget','trend','agfgal','boothgal'];
+const VIEWS = ['final','booths','cosplay','official','timeline','route','goods','budget','trend','agfgal','boothgal'];
 function show(view){
   if (!VIEWS.includes(view)) view = 'booths';
   VIEWS.forEach(v => {
@@ -3143,13 +3309,13 @@ document.addEventListener('click', e => {
 });
 
 applyTheme();
-renderFacts(); renderControls(); renderBooths(); renderCos(); renderOfficial(); renderTimeline(); renderRoute(); renderGoods(); renderBudget(); renderTrend(); renderGallery(); renderBoothGals();
+renderFacts(); renderControls(); renderBooths(); renderCos(); renderOfficial(); renderTimeline(); renderRoute(); renderGoods(); renderBudget(); renderTrend(); renderGallery(); renderBoothGals(); renderFinal();
 show(location.hash.slice(1));
 </script>
 <script>
 /* 별도 사이트 전용: 오프라인 저장 등록, 사진 미리 받기, 설치 안내, 새 버전 알림, 최신 소식, 「지금 수집」 */
 (() => {
-  const BUILD = '20261203-195500', IMG_MB = 60;
+  const BUILD = '20261203-211036', IMG_MB = 60;
   const IMG_CACHE = 'agf-img-v1', SHELL_CACHE = 'agf-shell-v1';
   const RUN_URL = 'https://github.com/mintconcert721/agf2026-guide/actions/workflows/collect.yml';
   const bar = document.getElementById('pwa');
