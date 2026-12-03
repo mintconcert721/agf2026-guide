@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-03T12:19:20+09:00",
+ "generated_at": "2026-12-03T20:26:50+09:00",
  "booths": {
   "A17": {
    "items": [
@@ -14,27 +14,38 @@
      "first_seen": "2026-12-01T07:22:19+09:00"
     }
    ],
-   "checked_at": "2026-12-03T12:19:20+09:00",
+   "checked_at": "2026-12-03T20:26:50+09:00",
    "status": "no_news"
   },
   "A02": {
    "items": [],
-   "checked_at": "2026-12-03T12:19:20+09:00",
+   "checked_at": "2026-12-03T20:26:50+09:00",
    "status": "no_news"
   },
   "A11": {
    "items": [],
-   "checked_at": "2026-12-03T12:19:20+09:00",
+   "checked_at": "2026-12-03T20:26:50+09:00",
    "status": "no_news"
   },
   "A12": {
-   "items": [],
-   "checked_at": "2026-12-03T12:19:20+09:00",
-   "status": "no_news"
+   "items": [
+    {
+     "id": "1657287bc806",
+     "date": "2026-12-03",
+     "kind": "schedule",
+     "summary": "12/4~6 무대 시간 확인: 오디오 쇼 11:30, 쁘든벨 13:00, 개발진 만남 12/5 15:00 등",
+     "url": "https://www.gameple.co.kr/news/articleView.html?idxno=217138",
+     "source": "게임플 기사",
+     "via": "search",
+     "first_seen": "2026-12-03T20:26:50+09:00"
+    }
+   ],
+   "checked_at": "2026-12-03T20:26:50+09:00",
+   "status": "ok"
   },
   "A15": {
    "items": [],
-   "checked_at": "2026-12-03T12:19:20+09:00",
+   "checked_at": "2026-12-03T20:26:50+09:00",
    "status": "no_news"
   },
   "A25": {
@@ -65,7 +76,7 @@
   },
   "A33": {
    "items": [],
-   "checked_at": "2026-12-03T12:19:20+09:00",
+   "checked_at": "2026-12-03T20:26:50+09:00",
    "status": "no_news"
   },
   "A34": {
@@ -223,17 +234,141 @@
    ],
    "checked_at": "2026-11-29T16:10:04+09:00",
    "status": "ok"
+  },
+  "A01": {
+   "items": [
+    {
+     "id": "7d12d8a6caa5",
+     "date": "2026-12-03",
+     "kind": "gift",
+     "summary": "미션 클리어 시 DLsite 1000P 쿠폰+라라잼 포토카드(랜덤) 증정",
+     "url": "https://broad-fibula-299.notion.site/4101c2ec54b2803a92a1f4dd1acfaa4e",
+     "source": "노션 정리",
+     "via": "notion",
+     "first_seen": "2026-12-03T20:26:50+09:00"
+    },
+    {
+     "id": "b2817505c838",
+     "date": "2026-12-03",
+     "kind": "gift",
+     "summary": "미션 클리어 시 라라잼 마우스패드도 증정",
+     "url": "https://broad-fibula-299.notion.site/4101c2ec54b2803a92a1f4dd1acfaa4e",
+     "source": "노션 정리",
+     "via": "notion",
+     "first_seen": "2026-12-03T20:26:50+09:00"
+    }
+   ],
+   "checked_at": "2026-12-03T20:26:50+09:00",
+   "status": "ok"
+  },
+  "A03": {
+   "items": [
+    {
+     "id": "6e8cd0bf035e",
+     "date": "2026-12-03",
+     "kind": "gift",
+     "summary": "Steam 찜 인증 경품 디지털 피규어 사용법 공개, 설치 안내 링크 제공",
+     "url": "https://xr-marketplace.com/ko/holomodels/play/ar",
+     "source": "공식 X",
+     "via": "notion",
+     "first_seen": "2026-12-03T20:26:50+09:00"
+    },
+    {
+     "id": "849c66a3d2cd",
+     "date": "2026-12-03",
+     "kind": "gift",
+     "summary": "디지털 피규어 외 스티커 3종 세트 증정, 일별 한정이며 소진 시 피규어만 배포",
+     "url": "https://broad-fibula-299.notion.site/4001c2ec54b28060a453eb637d259aa4",
+     "source": "노션 정리",
+     "via": "notion",
+     "first_seen": "2026-12-03T20:26:50+09:00"
+    },
+    {
+     "id": "bd57bb0c5b68",
+     "date": "2026-12-03",
+     "kind": "schedule",
+     "summary": "12/5 블루 스테이지 P4R 디렉터 Q&A 토크, 성우 남도형 진행, 5홀 입구 인근",
+     "url": "https://broad-fibula-299.notion.site/4001c2ec54b28060a453eb637d259aa4",
+     "source": "노션 정리",
+     "via": "notion",
+     "first_seen": "2026-12-03T20:26:50+09:00"
+    }
+   ],
+   "checked_at": "2026-12-03T20:26:50+09:00",
+   "status": "ok"
+  },
+  "A04": {
+   "items": [
+    {
+     "id": "30ed5cb4738a",
+     "date": "2026-12-03",
+     "kind": "notice",
+     "summary": "인게임 접속이 불안정하면 요스타 계정 센터 로그인 화면(계정·레벨)을 스태프에게 제시, 사전 로그인 권장",
+     "url": "https://account.yostar.kr/login",
+     "source": "공식 X",
+     "via": "notion",
+     "first_seen": "2026-12-03T20:26:50+09:00"
+    },
+    {
+     "id": "b6a8e0370505",
+     "date": "2026-12-03",
+     "kind": "gift",
+     "summary": "스텔라 소라 '마앟을 찾아라' 인증샷 X 이벤트, 추첨 10명 공식 굿즈 (12/4~6)",
+     "url": "https://broad-fibula-299.notion.site/3ff1c2ec54b280c08f05f573a6eb1b57",
+     "source": "노션 정리",
+     "via": "notion",
+     "first_seen": "2026-12-03T20:26:50+09:00"
+    },
+    {
+     "id": "a59f8ce3bcd7",
+     "date": "2026-12-03",
+     "kind": "gift",
+     "summary": "명일방주 아미야 인형탈 인증샷 X 이벤트, 추첨 아크릴 스탠드·캔뱃지 증정 (~12/6 23:59)",
+     "url": "https://broad-fibula-299.notion.site/3ff1c2ec54b280c08f05f573a6eb1b57",
+     "source": "노션 정리",
+     "via": "notion",
+     "first_seen": "2026-12-03T20:26:50+09:00"
+    }
+   ],
+   "checked_at": "2026-12-03T20:26:50+09:00",
+   "status": "ok"
+  },
+  "A05": {
+   "items": [
+    {
+     "id": "d3c04d0df2da",
+     "date": "2026-12-03",
+     "kind": "cosplay",
+     "summary": "날짜별 코스어 방문 일정 공개: 4·5일 토로로 미에로, 치타 차냥, 나강 모모땅, 모신나강 리세 / 6일 일부 변경",
+     "url": "https://broad-fibula-299.notion.site/4221c2ec54b280d98575c163d42b7fba",
+     "source": "노션 정리",
+     "via": "notion",
+     "first_seen": "2026-12-03T20:26:50+09:00"
+    },
+    {
+     "id": "183cc10f16e0",
+     "date": "2026-12-03",
+     "kind": "gift",
+     "summary": "코스어 2명과 대결해 2연승 시 한정 폴라로이드 증정, 소진 시 종료",
+     "url": "https://broad-fibula-299.notion.site/4221c2ec54b280d98575c163d42b7fba",
+     "source": "노션 정리",
+     "via": "notion",
+     "first_seen": "2026-12-03T20:26:50+09:00"
+    }
+   ],
+   "checked_at": "2026-12-03T20:26:50+09:00",
+   "status": "ok"
   }
  },
  "last_run": {
-  "at": "2026-12-03T12:19:20+09:00",
-  "source": "site",
-  "run_id": 47026704833,
+  "at": "2026-12-03T20:26:50+09:00",
+  "source": "schedule",
+  "run_id": 47095972798,
   "search": true,
   "requested_search": true,
   "skipped": null,
-  "new_items": 0,
+  "new_items": 11,
   "community_new": 0,
-  "notion_changed": 0
+  "notion_changed": 5
  }
 }

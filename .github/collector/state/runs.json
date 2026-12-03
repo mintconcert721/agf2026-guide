@@ -684,5 +684,119 @@
    "status": "no_news",
    "new": 0
   }
+ },
+ {
+  "at": "2026-12-03T20:26:50+09:00",
+  "source": "schedule",
+  "run_id": 47095972798,
+  "model": "claude-sonnet-5-5",
+  "only": "",
+  "search": true,
+  "requested_search": true,
+  "skipped": null,
+  "cost_usd": 0.9356,
+  "calls": 13,
+  "searches": 13,
+  "fetches": 6,
+  "tokens_in": 357955,
+  "tokens_out": 8973,
+  "new_items": 11,
+  "notion_changed": [
+   "A01",
+   "A02",
+   "A03",
+   "A04",
+   "A05"
+  ],
+  "booths": {
+   "A02": {
+    "urls": 12,
+    "queries": [
+     "실버팰리스 AGF 2026 공지",
+     "https://www.inven.co.kr/webzine/news/?news=323870",
+     "실버 팰리스 AGF 2026 부스 굿즈 이벤트"
+    ],
+    "report": "Inven article is 11-26, old. Check searches.\nNO_NEW: 기준일(2026-12-03) 이후에 올라온 실버 팰리스 부스 공지는 찾지 못했습니다.\n\n확인한 기사는 모두 12-03 이전에 게재된 것으로 보입니다. 검색 결과에 표시된 게재 시점이 \"7일 전\"이거나 \"1일 전\"이었습니다.\n- 인벤 기사(https://www.inven.co.kr/webzine/news/?news=323870)는 2026-11-26 게재입니다.\n- 플레이포럼(https://www.playforum.net/news/articleView.html?idxno=635999)과 게임와이(http://www.gamey.kr/news/articleView.html?idxno=3020145) 기사는 \"1일 전\"으로 표시됩니다. 오늘이 12-03이므로 12-02 게재로 추정되며, 날짜 자체는 확인하지 못했습니다.\n\n두 기사 모두 가이드에 이미 있는 내용과 같은 취지입니다. 가격, 품절, 시간 변경, 취소 같은 변경 사항은 없었습니다. 공식 X(@SilverPalace_KO) 게시물은 검색으로 확인하지 못했습니다.",
+    "reason": "no_new",
+    "since": "2026-12-03",
+    "status": "no_news",
+    "new": 0
+   },
+   "A11": {
+    "urls": 22,
+    "queries": [
+     "스마일게이트 AGF 2026 카제나",
+     "미래시 보이지 않는 미래 AGF 2026",
+     "https://page.onstove.com/chaoszeronightmare/kr/view/14606023",
+     "카오스 제로 나이트메어 AGF 2026 부스"
+    ],
+    "report": "Need dates of results.\nNO_NEW: 2026-12-03 이후에 올라온 새 공지나 기사를 확인하지 못했습니다.\n\n- 검색에서 확인된 글은 인벤 기사 2건(news=324171, news=323763)과 ZDNet 기사 1건(2026-10-26 기사로 보이는 번호)입니다. 모두 부스 사전 안내이고, 12-03 이후 글이라는 근거가 없습니다.\n- 스토브 공지(14606023)는 자바스크립트 페이지라 본문을 읽지 못했습니다.\n- 검색 횟수 제한으로 인벤 파티 게시판과 공식 X 계정은 확인하지 못했습니다.\n- 굿즈 가격, 품절, 일정 변경, 정정에 해당하는 새 내용은 찾지 못했습니다.",
+    "reason": "no_new",
+    "since": "2026-12-03",
+    "status": "no_news",
+    "new": 0
+   },
+   "A12": {
+    "urls": 9,
+    "queries": [
+     "브라운더스트2 AGF 2026 부스 굿즈 코스어",
+     "https://www.gameple.co.kr/news/articleView.html?idxno=217138"
+    ],
+    "report": "\"로만 적혀 있었습니다.\n  - 12/4: 11:30 오디오 쇼(리베르타·베일라), 13:00 도전! 쁘든벨, 15:00 리베르타의 글루톡 타임\n  - 12/5: 15:00 개발진과의 만남\n  - 12/6: 11:30 베일라의 글루톡 타임\n  - 12/6 일정은 기사 본문이 중간에 끊겨서 이 한 줄만 확인했습니다. 덕후찌개 공연과 피날레 시간은 확인하지 못했습니다.\n  - 부스에 에어바운스(대형 유스티아·윾돌이)와 VIP존 안의 시크릿 룸(은밀한 전시)이 있다는 내용도 나옵니다. 둘 다 가이드에 없던 세부 내용입니다.\n  - URL: https://www.gameple.co.kr/news/articleView.html?idxno=217138\n\n아카라이브 공식 굿즈 공지(https://arca.live/b/browndust2/190498113)는 날짜를 확인하지 못했습니다. 제목에 \"11/30 10:54 내용 추가\"라고 적혀 있어 기준일 이전 글로 보고 제외했습니다.\n\n검색 도구 사용 한도가 걸려서 공식 X 계정(@BROWNDUST2_KR)과 공식 커뮤니티의 12/3 이후 글은 확인하지 못했습니다. 품절, 가격 변경, 정정 공지가 없다고 확정할 수는 없습니다.",
+    "reason": "ok",
+    "since": "2026-12-03",
+    "status": "ok",
+    "new": 2
+   },
+   "A15": {
+    "urls": 0,
+    "queries": [],
+    "report": "NO_NEW: 검색 도구 사용 한도 초과로 기준일(2026-12-03) 이후에 게시된 위메이드커넥트 부스 공지를 확인하지 못했습니다. 확인된 새 소식이 없으므로 가이드에 추가할 내용이 없습니다.",
+    "reason": "no_new",
+    "since": "2026-12-03",
+    "status": "no_news",
+    "new": 0
+   },
+   "A17": {
+    "urls": 17,
+    "queries": [
+     "https://bbs.ruliweb.com/news/board/320108/read/2297753",
+     "니케 AGF 2026 공지 12월 3일",
+     "승리의 여신 니케 AGF 2026 부스 굿즈 이벤트"
+    ],
+    "report": "내(https://bbs.ruliweb.com/news/board/320108/read/2297866)와 게임메카 업데이트 기사(https://www.gamemeca.com/view.php?gid=1784729)입니다. 둘 다 AGF 부스와는 관련이 없습니다.\n- 첫 번째로 보라고 하신 루리웹 행사 안내(https://bbs.ruliweb.com/news/board/320108/read/2297753)는 2026-11-27 글입니다. 기준일 이전이고, 가이드 내용과 같습니다.\n- 11-30 전후에 나온 게임 매체 기사들(ZDNet, 게임메카, 플레이포럼 등)도 가이드가 이미 싣고 있는 내용을 되풀이한 기사들입니다.\n\n가이드와 달라 보이는 부분이 하나 있습니다. 덕후브 기사(https://www.duckhub.co.kr/news/articleView.html?idxno=2625)는 돌림판 상품을 \"AGF 캔뱃지 8종 중 1개\"로 적었습니다. 이 기사는 3일 전 글이라 기준일 이전입니다. 가이드의 캔뱃지 11종은 판매용 랜덤 홀로그램 캔뱃지를 가리키는 것으로 보이고, 돌림판 상품은 이와 별개일 수 있습니다. 확인된 사실은 아니므로 새 소식으로 올리지 않았습니다.",
+    "reason": "no_new",
+    "since": "2026-12-03",
+    "status": "no_news",
+    "new": 0
+   },
+   "A33": {
+    "urls": 9,
+    "queries": [
+     "https://astraeoratio.plaync.com/ko-kr/conts/agf2026",
+     "아스트라에 오라티오 AGF 2026 부스 굿즈",
+     "https://www.inven.co.kr/webzine/news/?news=323941"
+    ],
+    "report": "Inven article is 11-27, before the cutoff. Search more.\nNO_NEW: 2026-12-03 이후에 올라온 공지나 기사를 찾지 못했습니다. 확인한 두 페이지 중 공식 AGF 2026 페이지에서는 본문을 읽지 못했고, 인벤 기사(https://www.inven.co.kr/webzine/news/?news=323941)는 2026-11-27에 올라온 것이라 기준일 이전입니다. 추가 검색은 도구 사용 한도를 넘어 하지 못했습니다.",
+    "reason": "no_new",
+    "since": "2026-12-03",
+    "status": "no_news",
+    "new": 0
+   }
+  },
+  "community": {
+   "urls": 32,
+   "queries": [
+    "AGF 2026 굿즈 후기 대기줄",
+    "AGF 2026 니케 브라운더스트2 부스 후기",
+    "AGF 2026 아카라이브 굿즈 품절 걱정",
+    "AGF 2026 인벤 커뮤니티 후기 줄"
+   ],
+   "report": "Results are JSON strings; parse.\nNO_NEW — 2026-12-01~12-03 기간에 올라온 AGF 2026 팬 커뮤니티 글(굿즈·줄·입장·무대·코스어·증정 관련 반응)은 찾지 못했습니다. 검색에서 나온 결과는 대부분 공식 공지나 언론 기사였습니다. 예를 들면 라스트오리진 굿즈 안내 공지, 아주르 프로밀리아 부스 안내, 니케와 스마일게이트 부스 프로그램 기사, 관람 가이드 기사입니다. 아카라이브 브라운더스트2 채널의 AGF 후기 글 2건은 작성일이 표시되지 않았고 2026년 행사 글인지도 확인되지 않아 제외했습니다. DC인사이드의 명일방주 굿즈 후기는 약 725일 전 글이라 다른 해 행사 글로 보고 제외했습니다.",
+   "since": "2026-12-01",
+   "reason": "no_new",
+   "status": "no_news",
+   "new": 0
+  }
  }
 ]
