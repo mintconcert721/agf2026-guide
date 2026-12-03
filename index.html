@@ -2837,13 +2837,13 @@ function renderGallery(){
     : auto.length ? `<ul class="news-list trd-list">${auto.map(trdItemHTML).join('')}</ul>`
     : `<p>${TRD ? '자동 수집에 아직 이 갤러리 글이 걸리지 않았습니다.' : '불러오는 중입니다.'}</p>`;
   el.innerHTML =
-    `<div class="cos-intro"><h2 class="sec-h">AGF 갤러리 동향</h2><span class="tr-stamp">${esc(G.at)} 집계 · 요청할 때만 갱신</span><p class="rt-lead">디시인사이드 AGF 마이너 갤러리에 ${esc(G.from)} ~ ${esc(G.to)} (약 ${G.hours}시간) 동안 글 <b>${num(G.total)}건</b>이 올라왔고, 제목에 ${topW.map(w => `「${esc(w[0])}」`).join('·')}가 든 글이 ${topW.length > 1 ? '각각 ' : ''}<b>${G.words[0][1]}건</b>으로 가장 많았습니다.</p></div>` +
-    `<section class="cos-group"><h2>지금 화제</h2><p>${G.bodies ? `지난 집계 뒤 새로 올라온 글 ${num(G.bodies)}건은 본문까지 읽고 정리했습니다. 댓글은 보지 않았습니다.` : '글 제목을 읽고 정리한 것입니다. 본문과 댓글은 보지 않았습니다.'}</p>${plain(G.talk)}</section>` +
+    `<div class="cos-intro"><h2 class="sec-h">AGF 갤러리 동향</h2><span class="tr-stamp">${esc(G.at)} 집계 · 요청할 때만 갱신</span><p class="rt-lead">디시인사이드 AGF 마이너 갤러리에 ${esc(G.from)} ~ ${esc(G.to)} (약 ${G.hours}시간) 동안 글 <b>${num(G.total)}건</b>이 올라왔고, ${G.basis === 'body' ? '제목·본문에' : '제목에'} ${topW.map(w => `「${esc(w[0])}」`).join('·')}가 든 글이 ${topW.length > 1 ? '각각 ' : ''}<b>${G.words[0][1]}건</b>으로 가장 많았습니다.</p></div>` +
+    `<section class="cos-group"><h2>지금 화제</h2><p>${G.basis === 'body' ? `목록 ${G.pages}쪽 글 ${num(G.total)}건 가운데 본문이 남아 있는 ${num(G.bodiesAll)}건을 모두 읽고 정리했습니다. 댓글은 보지 않았습니다.` : G.bodies ? `지난 집계 뒤 새로 올라온 글 ${num(G.bodies)}건은 본문까지 읽고 정리했습니다. 댓글은 보지 않았습니다.` : '글 제목을 읽고 정리한 것입니다. 본문과 댓글은 보지 않았습니다.'}</p>${plain(G.talk)}</section>` +
     flow() +
     `<section class="cos-group"><h2>시간대별 글 수</h2><p>읽은 ${num(G.total)}건을 올라온 시각으로 나눴습니다. 조회 합계 ${num(G.views)}, 댓글 합계 ${num(G.comments)}, 사진이 있는 글 ${num(G.pics)}건입니다.${G.note ? ' ' + esc(G.note) : ''}</p>${bars(G.days.map(([name, n]) => ({name, n})))}</section>` +
     `<section class="cos-group"><h2>말머리별 글 수</h2>${bars(G.heads.map(([name, n]) => ({name, n})))}</section>` +
-    `<section class="cos-group"><h2>제목에 나온 주제</h2><p>커뮤니티 반응 탭의 아카라이브 기준에 「첫날·몇 시·날씨·비」 같은 낱말을 조금 더했습니다. 한 글이 여러 주제에 걸릴 수 있습니다.</p>${bars(G.topics.map(([name, n]) => ({name, n})))}<p>자주 나온 낱말</p>${kchips(G.words)}<p>제목에 이름이 나온 굿즈</p>${kchips(G.goods)}</section>` +
-    `<section class="cos-group"><h2>제목에 나온 부스·게임</h2><p>게임·부스 이름이 제목에 직접 나온 글만 셌습니다.</p>${bars(G.booths.map(([code, n]) => ({name: (byCode[code] || {}).name || code, code, n})))}</section>` +
+    `<section class="cos-group"><h2>${G.basis === 'body' ? '제목·본문에' : '제목에'} 나온 주제</h2><p>커뮤니티 반응 탭의 아카라이브 기준에 「첫날·몇 시·날씨·비」 같은 낱말을 조금 더했습니다. 한 글이 여러 주제에 걸릴 수 있습니다.${G.basis === 'body' ? ' 제목이나 본문 어느 한쪽에만 나와도 셌습니다.' : ''}</p>${bars(G.topics.map(([name, n]) => ({name, n})))}<p>자주 나온 낱말</p>${kchips(G.words)}<p>${G.basis === 'body' ? '제목·본문에' : '제목에'} 이름이 나온 굿즈</p>${kchips(G.goods)}</section>` +
+    `<section class="cos-group"><h2>${G.basis === 'body' ? '제목·본문에' : '제목에'} 나온 부스·게임</h2><p>${G.basis === 'body' ? '게임·부스 이름이 제목이나 본문에 직접 나온 글을 셌습니다. 2건 이상인 곳만 보입니다.' : '게임·부스 이름이 제목에 직접 나온 글만 셌습니다.'}</p>${bars(G.booths.map(([code, n]) => ({name: (byCode[code] || {}).name || code, code, n})))}</section>` +
     `<section class="cos-group"><h2>많이 본 글</h2><p>주제만 적었고 글 제목과 작성자는 싣지 않았습니다.${G.readsNote ? ' ' + esc(G.readsNote) : ''}</p>${list(G.reads, 'v')}</section>` +
     `<section class="cos-group"><h2>댓글이 많은 글</h2>${G.hotNote ? `<p>${esc(G.hotNote)}</p>` : ''}${list(G.hot, 'c')}</section>` +
     `<section class="cos-group"><h2>자동 수집 화제 중 이 갤러리 글</h2><p>커뮤니티 반응 탭의 자동 수집(웹 검색)에 이 갤러리 글이 걸리면 여기에도 보입니다.</p>${autoBody}</section>` +
@@ -2853,8 +2853,10 @@ function renderGallery(){
         : typeof GALLERY_DAYS === 'object' && GALLERY_DAYS.at === G.at
         ? `${G.at}에 갤러리 목록 ${GALLERY_DAYS.pages}쪽을 ${G.gap || '쪽마다 8초'} 간격으로 읽었습니다. 위쪽 최근 집계는 그중 앞 ${G.pages}쪽, 날짜별 흐름은 ${GALLERY_DAYS.days[0].d} 0시 이후 글 전체입니다. 공지·설문·광고 줄은 뺐습니다.`
         : `${G.at}에 갤러리 목록 ${G.pages}쪽을 ${G.gap || '쪽마다 8초'} 간격으로 읽었습니다. 공지·설문·광고 줄은 뺐습니다.`,
-      G.bodies ? `목록의 말머리·제목·시각·조회·추천·댓글 수를 보고, 지난 집계 뒤 새 글 ${num(G.bodies)}건은 본문까지 읽었습니다. 작성자 칸과 댓글은 읽지 않았습니다. 이미 확인한 글은 본문을 다시 읽지 않고, 이번에 본 마지막 글 번호(${G.lastNo})를 기록해 다음에는 그 뒤 글만 읽습니다.` : '목록에 보이는 말머리·제목·시각·조회·추천·댓글 수만 봤습니다. 작성자 칸, 글 본문, 댓글은 읽지 않았습니다.',
-      '주제와 낱말은 제목만 보고 셌습니다. 제목에 없는 내용은 세지 못했고, 같은 낱말이 다른 뜻으로 쓰인 글이 섞일 수 있습니다.',
+      G.basis === 'body' ? `목록의 말머리·제목·시각·조회·추천·댓글 수와, ${G.pages}쪽 글의 본문 ${num(G.bodiesAll)}건을 읽었습니다(나머지 ${num(G.total - G.bodiesAll)}건은 지워졌거나 본문이 비어 있음). 작성자 칸과 댓글은 읽지 않았습니다. 이미 읽은 본문은 다시 요청하지 않고, 이번에 본 마지막 글 번호(${G.lastNo})를 기록해 다음에는 그 뒤 글만 읽습니다.`
+      : G.bodies ? `목록의 말머리·제목·시각·조회·추천·댓글 수를 보고, 지난 집계 뒤 새 글 ${num(G.bodies)}건은 본문까지 읽었습니다. 작성자 칸과 댓글은 읽지 않았습니다. 이미 확인한 글은 본문을 다시 읽지 않고, 이번에 본 마지막 글 번호(${G.lastNo})를 기록해 다음에는 그 뒤 글만 읽습니다.` : '목록에 보이는 말머리·제목·시각·조회·추천·댓글 수만 봤습니다. 작성자 칸, 글 본문, 댓글은 읽지 않았습니다.',
+      G.basis === 'body' ? '위쪽 주제·낱말·부스·굿즈는 제목과 본문을 함께 보고 셌습니다(본문의 링크 주소와 앱 서명 줄은 뺐습니다). 본문은 제목보다 길어 「사람」「같이」처럼 흔한 낱말이 더 자주 걸리고, 같은 낱말이 다른 뜻으로 쓰인 글이 섞일 수 있습니다. 날짜별 흐름은 날짜끼리 견주려고 지금도 제목만 셉니다.'
+      : '주제와 낱말은 제목만 보고 셌습니다. 제목에 없는 내용은 세지 못했고, 같은 낱말이 다른 뜻으로 쓰인 글이 섞일 수 있습니다.',
       '이 갤러리는 행사에 가는 사람들의 질문이 많아, 입장·줄·티켓 이야기가 실제 현장보다 크게 보일 수 있습니다.',
       '디시 목록에는 지워진 글이 빠져 있어, 오래된 날일수록 실제보다 적게 잡혔을 수 있습니다.',
       '자동으로 갱신되지 않습니다. 「갤러리 갱신」이라고 요청하면 다시 집계합니다.',
