@@ -798,5 +798,36 @@
    "status": "no_news",
    "new": 0
   }
+ },
+ {
+  "at": "2026-12-04T09:57:44+09:00",
+  "source": "schedule",
+  "run_id": 47239663203,
+  "model": "claude-sonnet-5-5",
+  "only": "",
+  "search": false,
+  "requested_search": false,
+  "skipped": null,
+  "cost_usd": 0.0844,
+  "calls": 10,
+  "searches": 0,
+  "fetches": 0,
+  "tokens_in": 28998,
+  "tokens_out": 2639,
+  "new_items": 22,
+  "notion_changed": [
+   "A06",
+   "A08",
+   "A09",
+   "A10",
+   "A11",
+   "A12",
+   "A13",
+   "A14",
+   "A15",
+   "A16"
+  ],
+  "booths": {},
+  "community": null
  }
 ]

@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-03T20:26:50+09:00",
+ "generated_at": "2026-12-04T09:57:44+09:00",
  "booths": {
   "A17": {
    "items": [
@@ -23,12 +23,63 @@
    "status": "no_news"
   },
   "A11": {
-   "items": [],
-   "checked_at": "2026-12-03T20:26:50+09:00",
+   "items": [
+    {
+     "id": "fd68f6624569",
+     "date": "2026-12-04",
+     "kind": "gift",
+     "summary": "#AGF_카제나 해시태그로 현장 사진 공유 시 추첨으로 선물 증정",
+     "url": "https://broad-fibula-299.notion.site/3ff1c2ec54b28010acfed51e84aa6e48",
+     "source": "노션 정리",
+     "via": "notion",
+     "first_seen": "2026-12-04T09:57:44+09:00"
+    },
+    {
+     "id": "d4cae23437f5",
+     "date": "2026-12-04",
+     "kind": "gift",
+     "summary": "엔데·이츠카·티에리아 커스텀 키보드+마우스 세트, 최애 리터너 선정 가챠권으로 수령",
+     "url": "https://broad-fibula-299.notion.site/3ff1c2ec54b28010acfed51e84aa6e48",
+     "source": "노션 정리",
+     "via": "notion",
+     "first_seen": "2026-12-04T09:57:44+09:00"
+    },
+    {
+     "id": "f9d58acbdad2",
+     "date": "2026-12-04",
+     "kind": "notice",
+     "summary": "꿈의 무대 설치 공사 중이며 정상 운영은 12/4~12/6",
+     "url": "https://broad-fibula-299.notion.site/3ff1c2ec54b28010acfed51e84aa6e48",
+     "source": "노션 정리",
+     "via": "notion",
+     "first_seen": "2026-12-04T09:57:44+09:00"
+    }
+   ],
+   "checked_at": "2026-12-04T09:57:44+09:00",
    "status": "no_news"
   },
   "A12": {
    "items": [
+    {
+     "id": "dc1b0c39e2c4",
+     "date": "2026-12-03",
+     "kind": "notice",
+     "summary": "VIP존과 부스 내부 모두 짐 보관 불가, 분실물 주의",
+     "url": "https://broad-fibula-299.notion.site/3ff1c2ec54b280b987f6f0de1e310bc4",
+     "source": "노션 정리",
+     "via": "notion",
+     "first_seen": "2026-12-04T09:57:44+09:00"
+    },
+    {
+     "id": "38c70145bace",
+     "date": "2026-12-03",
+     "kind": "notice",
+     "summary": "기관 및 AGF 측 요청으로 시크릿 룸 촬영 불가",
+     "url": "https://broad-fibula-299.notion.site/3ff1c2ec54b280b987f6f0de1e310bc4",
+     "source": "노션 정리",
+     "via": "notion",
+     "first_seen": "2026-12-04T09:57:44+09:00"
+    },
     {
      "id": "1657287bc806",
      "date": "2026-12-03",
@@ -40,12 +91,43 @@
      "first_seen": "2026-12-03T20:26:50+09:00"
     }
    ],
-   "checked_at": "2026-12-03T20:26:50+09:00",
+   "checked_at": "2026-12-04T09:57:44+09:00",
    "status": "ok"
   },
   "A15": {
-   "items": [],
-   "checked_at": "2026-12-03T20:26:50+09:00",
+   "items": [
+    {
+     "id": "6f63284f071a",
+     "date": "2026-12-04",
+     "kind": "gift",
+     "summary": "로스트 소드 응원 댓글 100개 이상 시 캐릭터·펫 소환권 각 5개 지급 (12/8까지)",
+     "url": "https://cafe.naver.com/f-e/cafes/31072912/menus/153?viewType=L",
+     "source": "공식 카페",
+     "via": "notion",
+     "first_seen": "2026-12-04T09:57:44+09:00"
+    },
+    {
+     "id": "3f619709b141",
+     "date": "2026-12-04",
+     "kind": "gift",
+     "summary": "로스트 소드 AGF 방문 후기 작성 시 추첨 5명에게 에바 LED 무드등 증정 (12/11 발표)",
+     "url": "https://cafe.naver.com/f-e/cafes/31072912/menus/153?viewType=L",
+     "source": "공식 카페",
+     "via": "notion",
+     "first_seen": "2026-12-04T09:57:44+09:00"
+    },
+    {
+     "id": "7d690d60de9e",
+     "date": "2026-12-04",
+     "kind": "notice",
+     "summary": "메이크 드라마 D-1 안내 공지 올라옴, 설문 참여 시 쿠폰 지급",
+     "url": "https://cafe.naver.com/makedrama/10909",
+     "source": "공식 카페",
+     "via": "notion",
+     "first_seen": "2026-12-04T09:57:44+09:00"
+    }
+   ],
+   "checked_at": "2026-12-04T09:57:44+09:00",
    "status": "no_news"
   },
   "A25": {
@@ -358,17 +440,199 @@
    ],
    "checked_at": "2026-12-03T20:26:50+09:00",
    "status": "ok"
+  },
+  "A06": {
+   "items": [
+    {
+     "id": "10f54e060d1a",
+     "date": "2026-12-04",
+     "kind": "gift",
+     "summary": "Aniplex 부스 촬영 체험 시 아오코&아리스 스티커, FGO 부스 방문 시 마법사의 밤 엽서 증정",
+     "url": "https://cafe.naver.com/fategokr/4485589",
+     "source": "공식 카페",
+     "via": "notion",
+     "first_seen": "2026-12-04T09:57:44+09:00"
+    },
+    {
+     "id": "ebe79cb2d398",
+     "date": "2026-12-04",
+     "kind": "notice",
+     "summary": "12/4 현장 판매 굿즈는 사전 구매 잔여분만 하루 한정 판매, 12/5·6 수량은 하루 전 안내",
+     "url": "https://broad-fibula-299.notion.site/4071c2ec54b28094b55bf80f1a270286",
+     "source": "노션 정리",
+     "via": "notion",
+     "first_seen": "2026-12-04T09:57:44+09:00"
+    }
+   ],
+   "checked_at": "2026-12-04T09:57:44+09:00",
+   "status": "ok"
+  },
+  "A08": {
+   "items": [
+    {
+     "id": "2db9eed132b9",
+     "date": "2026-12-04",
+     "kind": "schedule",
+     "summary": "스테이지 방송 매일 14:00 시작, 1일차 출연자는 로보코·AZKi",
+     "url": "https://youtube.com/live/ww6rLKPZMxg",
+     "source": "공식 X",
+     "via": "notion",
+     "first_seen": "2026-12-04T09:57:44+09:00"
+    }
+   ],
+   "checked_at": "2026-12-04T09:57:44+09:00",
+   "status": "ok"
+  },
+  "A09": {
+   "items": [
+    {
+     "id": "692cfeb6d3a8",
+     "date": "2026-12-04",
+     "kind": "notice",
+     "summary": "고양이와 스프 부스는 KINTEX 제1전시장 4홀 근처에서 만날 수 있음",
+     "url": "https://broad-fibula-299.notion.site/3ff1c2ec54b2805da8e1fd29cd69786f",
+     "source": "노션 정리",
+     "via": "notion",
+     "first_seen": "2026-12-04T09:57:44+09:00"
+    }
+   ],
+   "checked_at": "2026-12-04T09:57:44+09:00",
+   "status": "ok"
+  },
+  "A10": {
+   "items": [
+    {
+     "id": "4496c360bf7e",
+     "date": "2026-12-04",
+     "kind": "notice",
+     "summary": "A/B존 별도 운영, 이동 시 퇴장 후 재웨이팅 필요. 혼잡 시 카카오톡 전자웨이팅 진행",
+     "url": "https://broad-fibula-299.notion.site/3ff1c2ec54b28037a785d3f174b150b6",
+     "source": "노션 정리",
+     "via": "notion",
+     "first_seen": "2026-12-04T09:57:44+09:00"
+    },
+    {
+     "id": "422a41167205",
+     "date": "2026-12-04",
+     "kind": "notice",
+     "summary": "결제 오류 시 30분 내 자동취소, 정상 구매분은 환불 불가. 온라인 판매 없음",
+     "url": "https://broad-fibula-299.notion.site/3ff1c2ec54b28037a785d3f174b150b6",
+     "source": "노션 정리",
+     "via": "notion",
+     "first_seen": "2026-12-04T09:57:44+09:00"
+    },
+    {
+     "id": "c7887d537ff9",
+     "date": "2026-12-04",
+     "kind": "gift",
+     "summary": "담요·다키마쿠라 커버·티셔츠는 퇴장로에서 교환권으로 수령, 분실 시 교환 불가",
+     "url": "https://broad-fibula-299.notion.site/3ff1c2ec54b28037a785d3f174b150b6",
+     "source": "노션 정리",
+     "via": "notion",
+     "first_seen": "2026-12-04T09:57:44+09:00"
+    }
+   ],
+   "checked_at": "2026-12-04T09:57:44+09:00",
+   "status": "ok"
+  },
+  "A13": {
+   "items": [
+    {
+     "id": "baf55d92fb13",
+     "date": "2026-12-04",
+     "kind": "gift",
+     "summary": "AGF 한정 시루짱·수르짱 프로모 카드 공개, 카드 배틀 강습 참여 시 수령",
+     "url": "https://broad-fibula-299.notion.site/3ff1c2ec54b28001b342c8a057dbc2d6",
+     "source": "노션 정리",
+     "via": "notion",
+     "first_seen": "2026-12-04T09:57:44+09:00"
+    },
+    {
+     "id": "82b625c8202b",
+     "date": "2026-12-04",
+     "kind": "cosplay",
+     "summary": "12/4~12/6 코스프레 시간표 공개, 캐릭터별 등장 시간과 단체 포토타임 안내",
+     "url": "https://broad-fibula-299.notion.site/3ff1c2ec54b28001b342c8a057dbc2d6",
+     "source": "노션 정리",
+     "via": "notion",
+     "first_seen": "2026-12-04T09:57:44+09:00"
+    }
+   ],
+   "checked_at": "2026-12-04T09:57:44+09:00",
+   "status": "ok"
+  },
+  "A14": {
+   "items": [
+    {
+     "id": "656040018835",
+     "date": "2026-12-04",
+     "kind": "notice",
+     "summary": "현장 인터넷 지연 대비, 방문 전 센터장 등록 완료 화면을 준비하면 원활히 참여 가능",
+     "url": "https://fareidolia.nexon.com/events/2026/12/AGF2026#register",
+     "source": "공식 X",
+     "via": "notion",
+     "first_seen": "2026-12-04T09:57:44+09:00"
+    },
+    {
+     "id": "32ebc890b591",
+     "date": "2026-12-04",
+     "kind": "notice",
+     "summary": "현장 특전은 준비 수량 소진 시 조기 마감될 수 있음",
+     "url": "https://broad-fibula-299.notion.site/3ff1c2ec54b280f990b0cf3d745d0ce2",
+     "source": "노션 정리",
+     "via": "notion",
+     "first_seen": "2026-12-04T09:57:44+09:00"
+    }
+   ],
+   "checked_at": "2026-12-04T09:57:44+09:00",
+   "status": "ok"
+  },
+  "A16": {
+   "items": [
+    {
+     "id": "952efdb94599",
+     "date": "2026-12-04",
+     "kind": "goods",
+     "summary": "공식 굿즈는 옵션별 1인당 최대 5개까지 구매 가능, 상세 안내는 모펀 이벤트 X 예정",
+     "url": "https://x.com/MOFUN_Event",
+     "source": "공식 X",
+     "via": "notion",
+     "first_seen": "2026-12-04T09:57:44+09:00"
+    },
+    {
+     "id": "73b8e9fd4469",
+     "date": "2026-12-04",
+     "kind": "gift",
+     "summary": "인게임 쿠폰: 유니 3,000개·성맥 결정 4개, 2027/3/5까지 사용 가능",
+     "url": "https://coupon.nexon.com/ko-kr/azurpromilia",
+     "source": "공식 쿠폰",
+     "via": "notion",
+     "first_seen": "2026-12-04T09:57:44+09:00"
+    },
+    {
+     "id": "11c7aaed1b21",
+     "date": "2026-12-04",
+     "kind": "notice",
+     "summary": "스탬프 랠리는 넥슨ID당 1회만 참여 가능, 트롤리 가방 소진 시 이타백·부채로 대체",
+     "url": "https://broad-fibula-299.notion.site/3ff1c2ec54b28097b495f9590b705f60",
+     "source": "노션 정리",
+     "via": "notion",
+     "first_seen": "2026-12-04T09:57:44+09:00"
+    }
+   ],
+   "checked_at": "2026-12-04T09:57:44+09:00",
+   "status": "ok"
   }
  },
  "last_run": {
-  "at": "2026-12-03T20:26:50+09:00",
+  "at": "2026-12-04T09:57:44+09:00",
   "source": "schedule",
-  "run_id": 47095972798,
-  "search": true,
-  "requested_search": true,
+  "run_id": 47239663203,
+  "search": false,
+  "requested_search": false,
   "skipped": null,
-  "new_items": 11,
+  "new_items": 22,
   "community_new": 0,
-  "notion_changed": 5
+  "notion_changed": 10
  }
 }
