@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-04T20:01:50+09:00",
+ "generated_at": "2026-12-04T22:25:21+09:00",
  "booths": {
   "A17": {
    "items": [
@@ -636,13 +636,13 @@
   }
  },
  "last_run": {
-  "at": "2026-12-04T20:01:50+09:00",
+  "at": "2026-12-04T22:25:21+09:00",
   "source": "schedule",
-  "run_id": 47321382229,
-  "search": true,
-  "requested_search": true,
+  "run_id": 47343568210,
+  "search": false,
+  "requested_search": false,
   "skipped": null,
-  "new_items": 1,
+  "new_items": 0,
   "community_new": 0,
   "notion_changed": 0
  }

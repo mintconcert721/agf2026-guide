@@ -939,5 +939,25 @@
    "status": "no_news",
    "new": 0
   }
+ },
+ {
+  "at": "2026-12-04T22:25:21+09:00",
+  "source": "schedule",
+  "run_id": 47343568210,
+  "model": "claude-sonnet-5-5",
+  "only": "",
+  "search": false,
+  "requested_search": false,
+  "skipped": null,
+  "cost_usd": 0.0,
+  "calls": 0,
+  "searches": 0,
+  "fetches": 0,
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "new_items": 0,
+  "notion_changed": [],
+  "booths": {},
+  "community": null
  }
 ]
