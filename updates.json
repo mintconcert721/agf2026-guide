@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-04T09:57:44+09:00",
+ "generated_at": "2026-12-04T20:01:50+09:00",
  "booths": {
   "A17": {
    "items": [
@@ -14,12 +14,12 @@
      "first_seen": "2026-12-01T07:22:19+09:00"
     }
    ],
-   "checked_at": "2026-12-03T20:26:50+09:00",
+   "checked_at": "2026-12-04T20:01:50+09:00",
    "status": "no_news"
   },
   "A02": {
    "items": [],
-   "checked_at": "2026-12-03T20:26:50+09:00",
+   "checked_at": "2026-12-04T20:01:50+09:00",
    "status": "no_news"
   },
   "A11": {
@@ -55,7 +55,7 @@
      "first_seen": "2026-12-04T09:57:44+09:00"
     }
    ],
-   "checked_at": "2026-12-04T09:57:44+09:00",
+   "checked_at": "2026-12-04T20:01:50+09:00",
    "status": "no_news"
   },
   "A12": {
@@ -91,8 +91,8 @@
      "first_seen": "2026-12-03T20:26:50+09:00"
     }
    ],
-   "checked_at": "2026-12-04T09:57:44+09:00",
-   "status": "ok"
+   "checked_at": "2026-12-04T20:01:50+09:00",
+   "status": "no_news"
   },
   "A15": {
    "items": [
@@ -127,7 +127,7 @@
      "first_seen": "2026-12-04T09:57:44+09:00"
     }
    ],
-   "checked_at": "2026-12-04T09:57:44+09:00",
+   "checked_at": "2026-12-04T20:01:50+09:00",
    "status": "no_news"
   },
   "A25": {
@@ -157,9 +157,20 @@
    "status": "ok"
   },
   "A33": {
-   "items": [],
-   "checked_at": "2026-12-03T20:26:50+09:00",
-   "status": "no_news"
+   "items": [
+    {
+     "id": "bb9086c7e0c8",
+     "date": "2026-12-04",
+     "kind": "soldout",
+     "summary": "개막 첫날 오후 현장 취재 기준 티저 아트북 품절, 굿즈 대기줄은 짧은 편",
+     "url": "https://www.ilovepc.co.kr/news/articleView.html?idxno=61581",
+     "source": "디지털포스트 기사",
+     "via": "search",
+     "first_seen": "2026-12-04T20:01:50+09:00"
+    }
+   ],
+   "checked_at": "2026-12-04T20:01:50+09:00",
+   "status": "ok"
   },
   "A34": {
    "items": [
@@ -625,14 +636,14 @@
   }
  },
  "last_run": {
-  "at": "2026-12-04T09:57:44+09:00",
+  "at": "2026-12-04T20:01:50+09:00",
   "source": "schedule",
-  "run_id": 47239663203,
-  "search": false,
-  "requested_search": false,
+  "run_id": 47321382229,
+  "search": true,
+  "requested_search": true,
   "skipped": null,
-  "new_items": 22,
+  "new_items": 1,
   "community_new": 0,
-  "notion_changed": 10
+  "notion_changed": 0
  }
 }
