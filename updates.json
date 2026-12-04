@@ -1,8 +1,18 @@
 {
- "generated_at": "2026-12-04T22:25:21+09:00",
+ "generated_at": "2026-12-04T22:41:57+09:00",
  "booths": {
   "A17": {
    "items": [
+    {
+     "id": "186fdb3e3581",
+     "date": "2026-12-04",
+     "kind": "cosplay",
+     "summary": "12/5(토) 승리의 날개호에서 일반 코스플레이어도 참여하는 코스프레 미니 퍼레이드 개최",
+     "url": "https://www.playforum.net/news/articleView.html?idxno=636029",
+     "source": "플레이포럼 기사",
+     "via": "search",
+     "first_seen": "2026-12-04T22:41:57+09:00"
+    },
     {
      "id": "49f2313a84bd",
      "date": "2026-11-30",
@@ -14,16 +24,46 @@
      "first_seen": "2026-12-01T07:22:19+09:00"
     }
    ],
-   "checked_at": "2026-12-04T20:01:50+09:00",
-   "status": "no_news"
+   "checked_at": "2026-12-04T22:41:57+09:00",
+   "status": "ok"
   },
   "A02": {
    "items": [],
-   "checked_at": "2026-12-04T20:01:50+09:00",
+   "checked_at": "2026-12-04T22:41:57+09:00",
    "status": "no_news"
   },
   "A11": {
    "items": [
+    {
+     "id": "5c5e8719d6bf",
+     "date": "2026-12-04",
+     "kind": "schedule",
+     "summary": "12/5·12/6 OST 밴드 공연 출연진은 도비비와 CielA로 확정",
+     "url": "https://www.inven.co.kr/webzine/news/?news=324213",
+     "source": "인벤 기사",
+     "via": "search",
+     "first_seen": "2026-12-04T22:41:57+09:00"
+    },
+    {
+     "id": "f931026860bd",
+     "date": "2026-12-04",
+     "kind": "schedule",
+     "summary": "5일 작곡가 Mitsukiyo의 DJ 공연 진행, 사인회 데이트는 1분간 1:1 무대",
+     "url": "https://www.betanews.net/article/view/beta202612040046",
+     "source": "베타뉴스 기사",
+     "via": "search",
+     "first_seen": "2026-12-04T22:41:57+09:00"
+    },
+    {
+     "id": "a399c3cdc117",
+     "date": "2026-12-04",
+     "kind": "notice",
+     "summary": "미래시 글로벌 1차 CBT 테스터 모집 시작, 현장 신청도 가능",
+     "url": "https://www.inven.co.kr/webzine/news/?news=324230",
+     "source": "인벤 기사",
+     "via": "search",
+     "first_seen": "2026-12-04T22:41:57+09:00"
+    },
     {
      "id": "fd68f6624569",
      "date": "2026-12-04",
@@ -43,23 +83,33 @@
      "source": "노션 정리",
      "via": "notion",
      "first_seen": "2026-12-04T09:57:44+09:00"
-    },
-    {
-     "id": "f9d58acbdad2",
-     "date": "2026-12-04",
-     "kind": "notice",
-     "summary": "꿈의 무대 설치 공사 중이며 정상 운영은 12/4~12/6",
-     "url": "https://broad-fibula-299.notion.site/3ff1c2ec54b28010acfed51e84aa6e48",
-     "source": "노션 정리",
-     "via": "notion",
-     "first_seen": "2026-12-04T09:57:44+09:00"
     }
    ],
-   "checked_at": "2026-12-04T20:01:50+09:00",
-   "status": "no_news"
+   "checked_at": "2026-12-04T22:41:57+09:00",
+   "status": "ok"
   },
   "A12": {
    "items": [
+    {
+     "id": "5c992aeb3502",
+     "date": "2026-12-04",
+     "kind": "goods",
+     "summary": "AULA 협업 기계식 키보드와 입체 마우스패드가 굿즈 매대에 진열됨",
+     "url": "https://m.news.nate.com/view/20261204n25163",
+     "source": "네이트 뉴스",
+     "via": "search",
+     "first_seen": "2026-12-04T22:41:57+09:00"
+    },
+    {
+     "id": "874b999fe4f7",
+     "date": "2026-12-04",
+     "kind": "cosplay",
+     "summary": "코스프레 포토타임이 행사 기간 매일 오전·오후로 나뉘어 운영됨",
+     "url": "https://www.gameple.co.kr/news/articleView.html?idxno=217151",
+     "source": "게임플 기사",
+     "via": "search",
+     "first_seen": "2026-12-04T22:41:57+09:00"
+    },
     {
      "id": "dc1b0c39e2c4",
      "date": "2026-12-03",
@@ -91,11 +141,41 @@
      "first_seen": "2026-12-03T20:26:50+09:00"
     }
    ],
-   "checked_at": "2026-12-04T20:01:50+09:00",
-   "status": "no_news"
+   "checked_at": "2026-12-04T22:41:57+09:00",
+   "status": "ok"
   },
   "A15": {
    "items": [
+    {
+     "id": "765942e1bcca",
+     "date": "2026-12-04",
+     "kind": "gift",
+     "summary": "로스트 소드 2주년 사전예약 인증 시 특별 쿠폰, 설문 참여 시 미니 아크릴 키링 지급",
+     "url": "https://www.inven.co.kr/webzine/news/?news=324224",
+     "source": "인벤 기사",
+     "via": "search",
+     "first_seen": "2026-12-04T22:41:57+09:00"
+    },
+    {
+     "id": "c5235db3894a",
+     "date": "2026-12-04",
+     "kind": "gift",
+     "summary": "오즈 부스 키오스크 심리테스트 후 결과 캐릭터 포토카드를 받을 수 있음",
+     "url": "https://www.khgames.co.kr/news/articleView.html?idxno=311091",
+     "source": "경향게임스 기사",
+     "via": "search",
+     "first_seen": "2026-12-04T22:41:57+09:00"
+    },
+    {
+     "id": "c2dd2870791a",
+     "date": "2026-12-04",
+     "kind": "goods",
+     "summary": "로소샵 행사 한정 상품 일부는 하루 10개씩만 판매",
+     "url": "https://www.ddaily.co.kr/page/view/2026120413585198892",
+     "source": "디지털데일리 기사",
+     "via": "search",
+     "first_seen": "2026-12-04T22:41:57+09:00"
+    },
     {
      "id": "6f63284f071a",
      "date": "2026-12-04",
@@ -115,20 +195,10 @@
      "source": "공식 카페",
      "via": "notion",
      "first_seen": "2026-12-04T09:57:44+09:00"
-    },
-    {
-     "id": "7d690d60de9e",
-     "date": "2026-12-04",
-     "kind": "notice",
-     "summary": "메이크 드라마 D-1 안내 공지 올라옴, 설문 참여 시 쿠폰 지급",
-     "url": "https://cafe.naver.com/makedrama/10909",
-     "source": "공식 카페",
-     "via": "notion",
-     "first_seen": "2026-12-04T09:57:44+09:00"
     }
    ],
-   "checked_at": "2026-12-04T20:01:50+09:00",
-   "status": "no_news"
+   "checked_at": "2026-12-04T22:41:57+09:00",
+   "status": "ok"
   },
   "A25": {
    "items": [
@@ -159,6 +229,26 @@
   "A33": {
    "items": [
     {
+     "id": "b70ed8f9e87c",
+     "date": "2026-12-04",
+     "kind": "soldout",
+     "summary": "영지관리회 폴딩 카트 준비 물량이 점심 무렵 모두 소진됐고 시연 대기도 일시 마감",
+     "url": "https://www.pointdaily.co.kr/news/articleView.html?idxno=328817",
+     "source": "포인트데일리 기사",
+     "via": "search",
+     "first_seen": "2026-12-04T22:41:57+09:00"
+    },
+    {
+     "id": "544375792d16",
+     "date": "2026-12-04",
+     "kind": "soldout",
+     "summary": "하프컷 스티커가 곧 품절될 예정이라는 안내가 올라옴(실제 품절 여부는 미확인)",
+     "url": "https://x.com/Asora_KR",
+     "source": "공식 X",
+     "via": "search",
+     "first_seen": "2026-12-04T22:41:57+09:00"
+    },
+    {
      "id": "bb9086c7e0c8",
      "date": "2026-12-04",
      "kind": "soldout",
@@ -169,7 +259,7 @@
      "first_seen": "2026-12-04T20:01:50+09:00"
     }
    ],
-   "checked_at": "2026-12-04T20:01:50+09:00",
+   "checked_at": "2026-12-04T22:41:57+09:00",
    "status": "ok"
   },
   "A34": {
@@ -636,14 +726,14 @@
   }
  },
  "last_run": {
-  "at": "2026-12-04T22:25:21+09:00",
+  "at": "2026-12-04T22:41:57+09:00",
   "source": "schedule",
-  "run_id": 47343568210,
-  "search": false,
-  "requested_search": false,
+  "run_id": 47346280063,
+  "search": true,
+  "requested_search": true,
   "skipped": null,
-  "new_items": 0,
-  "community_new": 0,
+  "new_items": 11,
+  "community_new": 1,
   "notion_changed": 0
  }
 }

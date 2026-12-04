@@ -1,6 +1,17 @@
 {
- "generated_at": "2026-12-04T20:01:50+09:00",
- "items": [],
- "status": "no_news",
+ "generated_at": "2026-12-04T22:41:57+09:00",
+ "items": [
+  {
+   "id": "a837b382a76d",
+   "date": "2026-12-04",
+   "code": "A17",
+   "topic": "line",
+   "summary": "새벽 5시 도착에도 굿즈 대기번호가 300번대, 이벤트 줄도 길었다는 후기",
+   "url": "https://bbs.ruliweb.com/community/board/300143/read/77618210",
+   "source": "루리웹",
+   "first_seen": "2026-12-04T22:41:57+09:00"
+  }
+ ],
+ "status": "ok",
  "window_hours": 48
 }
